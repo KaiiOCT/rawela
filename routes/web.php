@@ -38,6 +38,8 @@ Route::get('tracking', fn () => Inertia::render('tracking', [
     'trip' => Demo::trackingTrip(),
 ]))->name('tracking');
 
+Route::get('akun', fn () => Inertia::render('akun/dashboard', Demo::userDashboard()))->name('akun.dashboard');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
 });

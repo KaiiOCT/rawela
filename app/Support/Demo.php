@@ -154,4 +154,29 @@ final class Demo
             ['label' => 'Selesai', 'description' => 'Laporan kunjungan dikirim via WhatsApp', 'time' => null, 'state' => 'upcoming'],
         ];
     }
+
+    /** Dashboard pengguna (frame "Dashboard Pengguna"): profil Rina Kartika; kunjungan aktif = pesanan yang dilacak. */
+    public static function userDashboard(): array
+    {
+        $order = self::trackingOrder();
+
+        return [
+            'user' => ['name' => 'Rina Kartika', 'subtitle' => '0812-8890-1123'],
+            'dateLine' => 'Selasa, 22 Desember 2026 · 2 kunjungan minggu ini',
+            'activeVisit' => [...$order, 'patient' => 'Bapak Hendra Wijaya', 'address' => 'Jl. Kemang Raya No. 12', 'paid' => true, 'eta' => 'Ners Budi tiba ± 18 menit'],
+            'upcoming' => [
+                ['code' => 'RW-20498', 'service' => 'Fisioterapi', 'nurse' => 'Rina Maharani, S.Ft', 'patient' => 'Ibu Sri Lestari', 'patientShort' => 'Ibu Sri Lestari', 'date' => '2026-12-24', 'time' => '08.00', 'status' => 'scheduled', 'amount' => 275000, 'paid' => true],
+                ['code' => 'RW-20503', 'service' => 'Cek lab di rumah', 'nurse' => '', 'patient' => 'Bapak Hendra Wijaya', 'patientShort' => 'Pak Hendra', 'date' => '2026-12-26', 'time' => '07.00', 'status' => 'scheduled', 'amount' => 120000, 'paid' => false],
+            ],
+            'patients' => [
+                ['id' => 1, 'name' => 'Hendra Wijaya', 'age' => 64, 'relation' => 'Ayah', 'note' => 'Diabetes tipe 2 · pasca operasi lutut'],
+                ['id' => 2, 'name' => 'Sri Lestari', 'age' => 61, 'relation' => 'Ibu', 'note' => 'Pasca stroke · fisioterapi rutin'],
+            ],
+            'history' => [
+                ['code' => 'RW-20377', 'service' => 'Perawatan luka', 'nurse' => 'Ners Budi Santoso', 'patient' => 'Bapak Hendra', 'date' => '2026-12-18', 'time' => '09.00', 'status' => 'done', 'amount' => 185000, 'reviewed' => false],
+                ['code' => 'RW-20341', 'service' => 'Fisioterapi', 'nurse' => 'Rina Maharani, S.Ft', 'patient' => 'Ibu Sri', 'date' => '2026-12-15', 'time' => '08.00', 'status' => 'done', 'amount' => 275000, 'reviewed' => true],
+                ['code' => 'RW-20299', 'service' => 'Home visit dokter', 'nurse' => 'dr. Anisa Putri', 'patient' => 'Bapak Hendra', 'date' => '2026-12-11', 'time' => '14.00', 'status' => 'done', 'amount' => 250000, 'reviewed' => true],
+            ],
+        ];
+    }
 }

@@ -1,3 +1,5 @@
+import type { LucideIcon } from 'lucide-react';
+
 export type Service = {
     slug: string;
     name: string;
@@ -67,12 +69,26 @@ export type Visit = {
     time: string;
     status: VisitStatus;
     amount: number;
+    patient?: string; // pen: "Ibu Sri Lestari" / "Bapak Hendra"
+    patientShort?: string; // label pasien versi mobile (pen: "Pak Hendra")
+    paid?: boolean; // kunjungan mendatang: badge pembayaran + tombol Bayar
+    address?: string;
+    reviewed?: boolean; // riwayat: sudah diulas → aksi "Lihat laporan"
+    eta?: string; // judul kartu kunjungan aktif
+};
+export type NavItem = {
+    label: string;
+    icon: LucideIcon;
+    href?: string; // tanpa href = belum ada tujuan (tampil nonaktif)
+    active?: boolean;
+    badge?: string;
 };
 export type Patient = {
     id: number;
     name: string;
     age: number;
     relation: string;
+    note?: string; // catatan kondisi (pen: "Pasca stroke · fisioterapi rutin")
 };
 export type TrackingStep = {
     label: string;
