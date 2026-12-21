@@ -1,14 +1,23 @@
-import { CalendarCheck, Check, Navigation, Stethoscope, X } from 'lucide-react';
+import {
+    CalendarCheck,
+    Check,
+    CircleCheck,
+    Navigation,
+    Stethoscope,
+    UserCheck,
+    Wallet,
+    X,
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import type { VisitStatus } from '@/types/rawela';
+import type { OrderStatus } from '@/types/rawela';
 
-type Tone = 'info' | 'success' | 'danger' | 'default';
+type Tone = 'info' | 'success' | 'warning' | 'danger' | 'default';
 
 // Label dan ikon mengikuti komponen "Status Badge" di pen; in_progress memakai gaya solid primary-800.
 const map: Record<
-    VisitStatus,
+    OrderStatus,
     { label: string; tone: Tone; icon: LucideIcon }
 > = {
     scheduled: { label: 'Terjadwal', tone: 'info', icon: CalendarCheck },
@@ -20,13 +29,20 @@ const map: Record<
     },
     done: { label: 'Selesai', tone: 'success', icon: Check },
     cancelled: { label: 'Dibatalkan', tone: 'danger', icon: X },
+    unpaid: { label: 'Menunggu pembayaran', tone: 'warning', icon: Wallet },
+    paid: { label: 'Pembayaran berhasil', tone: 'info', icon: CircleCheck },
+    assigned: {
+        label: 'Tenaga medis ditugaskan',
+        tone: 'info',
+        icon: UserCheck,
+    },
 };
 
 export default function VisitStatusBadge({
     status,
     className,
 }: {
-    status: VisitStatus;
+    status: OrderStatus;
     className?: string;
 }) {
     const { label, tone, icon: Icon } = map[status];

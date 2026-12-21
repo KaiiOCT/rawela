@@ -23,10 +23,12 @@ export default function DashboardLayout({
     user,
     badge,
     greeting,
+    title,
     showHelp,
     mobileTabs,
     headerAction,
     navLabel = 'Menu akun',
+    tabsLabel = 'Menu utama',
     sidebarLabel = 'Navigasi samping',
     children,
 }: {
@@ -34,10 +36,12 @@ export default function DashboardLayout({
     user: { name: string; subtitle: string };
     badge?: string;
     greeting?: string;
+    title?: string; // judul h1 header mobile; bila ada, avatar & sapaan tidak ditampilkan (halaman memakai h1 desktop sendiri)
     showHelp?: boolean;
     mobileTabs?: NavItem[];
     headerAction?: ReactNode; // aksi di kanan header mobile (mis. tombol notifikasi)
     navLabel?: string;
+    tabsLabel?: string;
     sidebarLabel?: string;
     children: ReactNode;
 }) {
@@ -93,22 +97,30 @@ export default function DashboardLayout({
                             </SheetContent>
                         </Sheet>
                     )}
-                    <span
-                        aria-hidden="true"
-                        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-100 text-[15px] font-bold text-primary-800"
-                    >
-                        {getInitials(user.name)}
-                    </span>
-                    <div className="flex min-w-0 flex-1 flex-col">
-                        {greeting && (
-                            <span className="text-[13px] text-slate-600">
-                                {greeting}
-                            </span>
-                        )}
-                        <h1 className="truncate font-heading text-lg leading-tight font-bold text-slate-900">
-                            {user.name}
+                    {title ? (
+                        <h1 className="min-w-0 flex-1 truncate font-heading text-lg leading-tight font-bold text-slate-900">
+                            {title}
                         </h1>
-                    </div>
+                    ) : (
+                        <>
+                            <span
+                                aria-hidden="true"
+                                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-100 text-[15px] font-bold text-primary-800"
+                            >
+                                {getInitials(user.name)}
+                            </span>
+                            <div className="flex min-w-0 flex-1 flex-col">
+                                {greeting && (
+                                    <span className="text-[13px] text-slate-600">
+                                        {greeting}
+                                    </span>
+                                )}
+                                <h1 className="truncate font-heading text-lg leading-tight font-bold text-slate-900">
+                                    {user.name}
+                                </h1>
+                            </div>
+                        </>
+                    )}
                     {headerAction}
                 </header>
 
@@ -122,7 +134,7 @@ export default function DashboardLayout({
                 </main>
                 {mobileTabs && (
                     <nav
-                        aria-label="Menu utama"
+                        aria-label={tabsLabel}
                         className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-slate-200 bg-white px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden"
                     >
                         {mobileTabs.map(

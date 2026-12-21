@@ -179,4 +179,42 @@ final class Demo
             ],
         ];
     }
+
+    /** Dashboard admin (frame "Dashboard Admin"): Dewi Wulandari, Selasa 22 Desember 2026. */
+    public static function adminDashboard(): array
+    {
+        return [
+            'user' => ['name' => 'Dewi Wulandari', 'subtitle' => 'Admin operasional'],
+            'dateLine' => 'Selasa, 22 Desember 2026 · diperbarui 08.42',
+            'stats' => [
+                ['label' => 'Pendapatan bulan ini', 'value' => 'Rp248,6 jt', 'delta' => '12,4% dari Nov', 'trend' => 'up', 'icon' => 'arrow-up'],
+                ['label' => 'Pesanan hari ini', 'value' => '46', 'delta' => '8 dari kemarin', 'trend' => 'up', 'icon' => 'arrow-up'],
+                ['label' => 'Tenaga medis bertugas', 'value' => '38 / 52', 'delta' => '73% kapasitas', 'trend' => 'up', 'icon' => 'activity'],
+                ['label' => 'Rating rata-rata', 'value' => '4,87', 'delta' => '0,1 dari Nov', 'trend' => 'up', 'icon' => 'arrow-up'],
+            ],
+            // Jumlah pesanan per hari (batang grafik "Pesanan 7 hari terakhir").
+            'revenue' => [
+                ['label' => 'Rab 16', 'amount' => 38],
+                ['label' => 'Kam 17', 'amount' => 42],
+                ['label' => 'Jum 18', 'amount' => 40],
+                ['label' => 'Sab 19', 'amount' => 51],
+                ['label' => 'Min 20', 'amount' => 47],
+                ['label' => 'Sen 21', 'amount' => 44],
+                ['label' => 'Sel 22', 'amount' => 46],
+            ],
+            'alerts' => [
+                ['title' => '3 pesanan belum ditugaskan', 'description' => 'Jadwal paling awal 10.30 · Infus & injeksi', 'tone' => 'warning', 'action' => 'Tugaskan'],
+                ['title' => '2 pembayaran gagal', 'description' => 'Hubungi pasien sebelum 12.00', 'tone' => 'danger', 'action' => 'Lihat'],
+                ['title' => 'STR 2 perawat habis bulan ini', 'description' => 'Ners Dimas P. · Ners Yuni A.', 'tone' => 'info', 'action' => 'Ingatkan'],
+            ],
+            'orders' => [
+                ['code' => 'RW-20512', 'patient' => 'Hendra Wijaya', 'service' => 'Perawatan luka', 'nurse' => 'Ners Budi Santoso', 'date' => '22 Des · 09.00', 'status' => 'on_the_way', 'amount' => 185000],
+                ['code' => 'RW-20511', 'patient' => 'Sri Lestari', 'service' => 'Fisioterapi', 'nurse' => 'Rina Maharani, S.Ft', 'date' => '22 Des · 08.00', 'status' => 'in_progress', 'amount' => 275000],
+                ['code' => 'RW-20509', 'patient' => 'Ahmad Fauzi', 'service' => 'Infus & injeksi', 'nurse' => null, 'date' => '22 Des · 10.30', 'status' => 'assigned', 'amount' => 210000],
+                ['code' => 'RW-20508', 'patient' => 'Maria Wulandari', 'service' => 'Home visit dokter', 'nurse' => null, 'date' => '22 Des · 13.00', 'status' => 'paid', 'amount' => 250000],
+                ['code' => 'RW-20506', 'patient' => 'Bambang Sutrisno', 'service' => 'Cek lab di rumah', 'nurse' => null, 'date' => '22 Des · 14.00', 'status' => 'unpaid', 'amount' => 120000],
+                ['code' => 'RW-20503', 'patient' => 'Lina Marlina', 'service' => 'Perawat lansia', 'nurse' => 'Ners Yuni A.', 'date' => '22 Des · 07.00', 'status' => 'done', 'amount' => 320000],
+            ],
+        ];
+    }
 }

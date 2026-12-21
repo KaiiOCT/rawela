@@ -198,3 +198,25 @@
         opacity: 0;
     }
 }
+
+/* Batang grafik admin tumbuh dari bawah saat tampil; diam bila reduced-motion. */
+@keyframes bar-grow {
+    from {
+        transform: scaleY(0);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+}
+
+.bar-grow {
+    transform-origin: bottom;
+    animation: bar-grow 400ms var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bar-grow {
+        animation: none;
+    }
+}

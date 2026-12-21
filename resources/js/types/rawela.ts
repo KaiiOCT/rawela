@@ -61,6 +61,8 @@ export type VisitStatus =
     | 'in_progress'
     | 'done'
     | 'cancelled';
+// Status pesanan di sisi admin: status kunjungan + tahap sebelum berangkat (pen: "Status Badge").
+export type OrderStatus = VisitStatus | 'unpaid' | 'paid' | 'assigned';
 export type Visit = {
     code: string;
     service: string;
@@ -117,6 +119,7 @@ export type AdminAlert = {
     title: string;
     description: string;
     tone: 'warning' | 'danger' | 'info';
+    action: string; // label tombol (pen: Tugaskan / Lihat / Ingatkan)
 };
 export type Order = {
     code: string;
@@ -124,6 +127,7 @@ export type Order = {
     service: string;
     nurse: string | null;
     date: string;
-    status: VisitStatus;
+    status: OrderStatus;
     amount: number;
 };
+export type ChartBar = { label: string; amount: number };
