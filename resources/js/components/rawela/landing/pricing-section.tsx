@@ -1,3 +1,4 @@
+import { jadwal } from '@/routes/booking';
 import { Link } from '@inertiajs/react';
 import { ArrowRight, CircleCheck, ReceiptText, Sparkles } from 'lucide-react';
 import Reveal from '@/components/rawela/reveal';
@@ -65,7 +66,7 @@ export default function PricingSection({ services }: { services: Service[] }) {
                                 variant="inverse"
                                 className="w-full"
                             >
-                                <Link href="/booking/jadwal">
+                                <Link href={jadwal().url}>
                                     Pilih paket
                                     <ArrowRight />
                                 </Link>

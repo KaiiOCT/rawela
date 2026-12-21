@@ -16,6 +16,7 @@ test('formatTanggal', () => {
 
 test('formatJam', () => {
     expect(formatJam('09:00')).toBe('09.00 WIB');
+    expect(formatJam('09:00', { wib: false })).toBe('09.00');
 });
 
 test('formatRating', () => {

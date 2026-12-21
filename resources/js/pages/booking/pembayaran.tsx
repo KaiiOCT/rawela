@@ -1,3 +1,5 @@
+import { jadwal } from '@/routes/booking';
+import { tracking } from '@/routes';
 import { Head, Link, router } from '@inertiajs/react';
 import {
     ArrowRight,
@@ -28,8 +30,8 @@ import { formatRupiah } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { BookingSummary, PaymentMethod } from '@/types/rawela';
 
-const BACK_HREF = '/booking/jadwal';
-const NEXT_HREF = '/tracking';
+const BACK_HREF = jadwal().url;
+const NEXT_HREF = tracking().url;
 const INITIAL_CODE = 'SEHAT15'; // pen: promo sudah terpasang saat halaman dibuka
 
 const methodIcons: Record<PaymentMethod['id'], LucideIcon> = {
@@ -90,7 +92,7 @@ export default function Pembayaran({
     const [methodId, setMethodId] = useState<string>(
         () => paymentMethods[0]?.id ?? '',
     );
-    const [consent, setConsent] = useState(true);
+    const [consent, setConsent] = useState(false);
     const [code, setCode] = useState(INITIAL_CODE);
     const [promo, setPromo] = useState(() =>
         applyPromo(INITIAL_CODE, subtotal),

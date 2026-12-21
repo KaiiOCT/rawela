@@ -5,6 +5,7 @@
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
+/* Load-bearing: pins `dark:` to a `.dark` class (never set) so leftover starter-kit `dark:` utilities ignore the OS dark preference. */
 @custom-variant dark (&:is(.dark *));
 
 @theme {

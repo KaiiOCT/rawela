@@ -1,3 +1,4 @@
+import { home } from '@/routes';
 import { Link } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
@@ -75,7 +76,7 @@ export default function AuthBrandLayout({
                             <ArrowLeft className="size-[22px]" />
                         </Link>
                     )}
-                    <Link href="/" className="flex items-center">
+                    <Link href={home().url} className="flex items-center">
                         <AppLogo />
                     </Link>
                 </div>

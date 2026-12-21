@@ -1,3 +1,4 @@
+import { jadwal } from '@/routes/booking';
 import { Link } from '@inertiajs/react';
 import {
     ArrowRight,
@@ -45,7 +46,7 @@ export default function Hero() {
                     </p>
                     <div className="flex flex-col gap-3 md:flex-row">
                         <Button asChild size="lg">
-                            <Link href="/booking/jadwal">
+                            <Link href={jadwal().url}>
                                 Pesan kunjungan
                                 <ArrowRight />
                             </Link>

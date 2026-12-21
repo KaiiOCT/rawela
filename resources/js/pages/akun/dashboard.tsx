@@ -1,3 +1,6 @@
+import { dashboard as akunDashboard } from '@/routes/akun';
+import { tracking } from '@/routes';
+import { jadwal, pembayaran } from '@/routes/booking';
 import { Head, Link } from '@inertiajs/react';
 import {
     ArrowRight,
@@ -21,7 +24,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useInitials } from '@/hooks/use-initials';
 import DashboardLayout from '@/layouts/dashboard-layout';
-import { formatTanggal } from '@/lib/format';
+import { formatJam, formatTanggal } from '@/lib/format';
 import type { NavItem, Patient, Visit } from '@/types/rawela';
 
 type Props = {
@@ -34,11 +37,11 @@ type Props = {
 };
 
 const nav: NavItem[] = [
-    { label: 'Beranda', icon: Home, href: '/akun', active: true },
+    { label: 'Beranda', icon: Home, href: akunDashboard().url, active: true },
     {
         label: 'Pesanan saya',
         icon: CalendarDays,
-        href: '/tracking',
+        href: tracking().url,
         badge: '2',
     },
     { label: 'Riwayat', icon: History },
@@ -47,8 +50,8 @@ const nav: NavItem[] = [
 ];
 
 const mobileTabs: NavItem[] = [
-    { label: 'Beranda', icon: Home, href: '/akun', active: true },
-    { label: 'Pesanan', icon: CalendarDays, href: '/tracking' },
+    { label: 'Beranda', icon: Home, href: akunDashboard().url, active: true },
+    { label: 'Pesanan', icon: CalendarDays, href: tracking().url },
     { label: 'Riwayat', icon: History },
     { label: 'Profil', icon: UserRound },
 ];
@@ -105,7 +108,7 @@ function EmptyState({ text, action }: { text: string; action?: ReactNode }) {
 
 const orderButton = (
     <Button asChild variant="outline" size="sm">
-        <Link href="/booking/jadwal">Pesan layanan</Link>
+        <Link href={jadwal().url}>Pesan layanan</Link>
     </Button>
 );
 
@@ -190,7 +193,7 @@ function ActiveVisit({ visit }: { visit: Visit | null }) {
                 variant="inverse"
                 className="h-11 w-full px-5 lg:h-[52px] lg:w-auto lg:px-7"
             >
-                <Link href="/tracking">
+                <Link href={tracking().url}>
                     Lacak perawat
                     <ArrowRight aria-hidden="true" />
                 </Link>
@@ -201,7 +204,7 @@ function ActiveVisit({ visit }: { visit: Visit | null }) {
 
 function QuickActions() {
     const items: { label: string; icon: LucideIcon; href: string }[] = [
-        { label: 'Pesan', icon: CalendarPlus, href: '/booking/jadwal' },
+        { label: 'Pesan', icon: CalendarPlus, href: jadwal().url },
         { label: 'Riwayat', icon: History, href: '#riwayat' },
         { label: 'Pasien', icon: Users, href: '#pasien' },
         { label: 'Bantuan', icon: Headset, href: 'tel:081122334455' },
@@ -275,11 +278,19 @@ function Upcoming({ visits }: { visits: Visit[] }) {
                                         <span className="lg:hidden">
                                             {[
                                                 v.patientShort ?? v.patient,
-                                                v.time,
+                                                formatJam(v.time, {
+                                                    wib: false,
+                                                }),
                                             ].join(' · ')}
                                         </span>
                                         <span className="max-lg:hidden">
-                                            {[v.patient, v.time, v.nurse]
+                                            {[
+                                                v.patient,
+                                                formatJam(v.time, {
+                                                    wib: false,
+                                                }),
+                                                v.nurse,
+                                            ]
                                                 .filter(Boolean)
                                                 .join(' · ')}
                                         </span>
@@ -292,7 +303,7 @@ function Upcoming({ visits }: { visits: Visit[] }) {
                                                 size="sm"
                                                 className="h-11 lg:h-9"
                                             >
-                                                <Link href="/booking/pembayaran">
+                                                <Link href={pembayaran().url}>
                                                     Bayar
                                                     <ArrowRight
                                                         className="size-4"
@@ -490,7 +501,7 @@ export default function Dashboard({
                         <Bell className="size-5" aria-hidden="true" />
                     </button>
                     <Button asChild>
-                        <Link href="/booking/jadwal">
+                        <Link href={jadwal().url}>
                             Pesan kunjungan
                             <ArrowRight aria-hidden="true" />
                         </Link>

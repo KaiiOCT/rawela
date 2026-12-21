@@ -20,4 +20,9 @@ class LandingPageTest extends TestCase
                 ->has('testimonials')
                 ->has('faqs'));
     }
+
+    public function test_page_language_is_indonesian(): void
+    {
+        $this->get('/')->assertOk()->assertSee('lang="id"', false);
+    }
 }

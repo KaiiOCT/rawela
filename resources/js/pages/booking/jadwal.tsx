@@ -1,3 +1,5 @@
+import { pembayaran } from '@/routes/booking';
+import { home } from '@/routes';
 import { Head, Link } from '@inertiajs/react';
 import { ArrowRight, Package, Star } from 'lucide-react';
 import { useState } from 'react';
@@ -7,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { useInitials } from '@/hooks/use-initials';
 import BookingLayout from '@/layouts/booking-layout';
 import { ringkasWaktu } from '@/lib/booking';
-import { formatRating, formatTanggal } from '@/lib/format';
+import { formatJam, formatRating, formatTanggal } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type {
     BookingDate,
@@ -16,7 +18,7 @@ import type {
     TimeSlot,
 } from '@/types/rawela';
 
-const NEXT_HREF = '/booking/pembayaran';
+const NEXT_HREF = pembayaran().url;
 
 // Nama di ringkasan tanpa gelar belakang ("Ners Budi Santoso, S.Kep" -> "Ners Budi Santoso").
 const shortName = (name: string) => name.split(',')[0];
@@ -247,7 +249,9 @@ export default function Jadwal({
                                             <span className="sr-only">
                                                 {g.label},{' '}
                                             </span>
-                                            {s.time}
+                                            {formatJam(s.time, {
+                                                wib: false,
+                                            })}
                                         </span>
                                         {!s.available && (
                                             <span className="text-[13px] font-medium text-slate-400">
@@ -264,7 +268,7 @@ export default function Jadwal({
 
             <Card
                 title="Tenaga medis pilihan Anda"
-                description="Jadwal di atas mengikuti ketersediaan Ners Budi. Ganti perawat jika jamnya tidak cocok."
+                description={`Jadwal di atas mengikuti ketersediaan ${shortName(selectedNurse.name).split(' ').slice(0, 2).join(' ')}. Ganti perawat jika jamnya tidak cocok.`}
             >
                 <fieldset className="flex min-w-0 flex-col gap-3 lg:gap-4">
                     <legend className="sr-only">Tenaga medis</legend>
@@ -336,7 +340,7 @@ export default function Jadwal({
 
             <div className="hidden items-center justify-between pt-2 lg:flex">
                 <Button asChild variant="outline" size="lg">
-                    <Link href="/">Kembali</Link>
+                    <Link href={home().url}>Kembali</Link>
                 </Button>
                 <Button asChild size="lg">
                     <Link href={NEXT_HREF}>

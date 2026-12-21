@@ -1,3 +1,4 @@
+import { home } from '@/routes';
 import { Link } from '@inertiajs/react';
 import { ArrowLeft, Headset } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -21,7 +22,7 @@ export default function BookingLayout({
     summary,
     discount,
     mobileTitle,
-    mobileBackHref = '/',
+    mobileBackHref = home().url,
     mobileBarCaption,
     mobileBar,
     children,
@@ -43,7 +44,7 @@ export default function BookingLayout({
             <header className="hidden border-b border-slate-200 bg-white lg:block">
                 <div className="mx-auto flex max-w-[1440px] items-center justify-between px-12 py-[18px] xl:px-[120px]">
                     <Link
-                        href="/"
+                        href={home().url}
                         className="flex items-center gap-1"
                         aria-label="Rawela, ke beranda"
                     >
@@ -58,7 +59,7 @@ export default function BookingLayout({
                             Butuh bantuan? 0811-2233-4455
                         </span>
                         <Button asChild variant="outline" size="sm">
-                            <Link href="/">Simpan &amp; keluar</Link>
+                            <Link href={home().url}>Simpan &amp; keluar</Link>
                         </Button>
                     </div>
                 </div>
@@ -79,9 +80,9 @@ export default function BookingLayout({
                     >
                         <ArrowLeft className="size-[22px]" aria-hidden="true" />
                     </Link>
-                    <p className="flex-1 font-heading text-[17px] font-semibold text-slate-900">
+                    <h1 className="flex-1 font-heading text-[17px] font-semibold text-slate-900">
                         {mobileTitle}
-                    </p>
+                    </h1>
                     <p className="pr-2 text-[13px] font-medium text-slate-600">
                         Langkah {step} / {bookingSteps.length}
                     </p>

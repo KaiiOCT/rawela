@@ -1,3 +1,4 @@
+import { jadwal } from '@/routes/booking';
 import { Link } from '@inertiajs/react';
 import type { LucideIcon } from 'lucide-react';
 import {
@@ -206,7 +207,7 @@ function ServiceCard({ service }: { service: Service }) {
                         </Button>
                         <Button asChild size="sm">
                             <Link
-                                href="/booking/jadwal"
+                                href={jadwal().url}
                                 aria-label={`Pesan ${service.name}`}
                             >
                                 Pesan

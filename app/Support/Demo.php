@@ -52,8 +52,8 @@ final class Demo
 
     public static function timeSlots(): array
     {
-        $open = ['07.00' => 'pagi', '08.00' => 'pagi', '09.00' => 'pagi', '10.00' => 'pagi', '13.00' => 'siang', '14.00' => 'siang'];
-        $full = ['15.00' => 'siang', '16.00' => 'siang'];
+        $open = ['07:00' => 'pagi', '08:00' => 'pagi', '09:00' => 'pagi', '10:00' => 'pagi', '13:00' => 'siang', '14:00' => 'siang'];
+        $full = ['15:00' => 'siang', '16:00' => 'siang'];
 
         return [
             ...array_map(fn ($t, $p) => ['time' => $t, 'period' => $p, 'available' => true], array_keys($open), $open),
@@ -74,7 +74,7 @@ final class Demo
             'subtitleShort' => 'Bapak Hendra Wijaya · Kemang, Jaksel',
             'patient' => 'Hendra Wijaya, 64 th',
             'date' => '2026-12-22',
-            'time' => '09.00',
+            'time' => '09:00',
             'nurse' => 'Ners Budi Santoso',
             'address' => 'Jl. Kemang Raya No. 12, Jaksel',
             'fees' => [
@@ -119,7 +119,7 @@ final class Demo
     /** Pesanan yang dilacak = pesanan RW-20512 dari Pembayaran (nominal setelah promo SEHAT15). */
     public static function trackingOrder(): array
     {
-        return ['code' => 'RW-20512', 'service' => 'Perawatan luka', 'nurse' => 'Ners Budi Santoso', 'date' => '2026-12-22', 'time' => '09.00', 'status' => 'on_the_way', 'amount' => 157250];
+        return ['code' => 'RW-20512', 'service' => 'Perawatan luka', 'nurse' => 'Ners Budi Santoso', 'date' => '2026-12-22', 'time' => '09:00', 'status' => 'on_the_way', 'amount' => 157250];
     }
 
     /** Teks ETA di frame tracking; versi mobile menghilangkan " lagi". */
@@ -165,17 +165,17 @@ final class Demo
             'dateLine' => 'Selasa, 22 Desember 2026 · 2 kunjungan minggu ini',
             'activeVisit' => [...$order, 'patient' => 'Bapak Hendra Wijaya', 'address' => 'Jl. Kemang Raya No. 12', 'paid' => true, 'eta' => 'Ners Budi tiba ± 18 menit'],
             'upcoming' => [
-                ['code' => 'RW-20498', 'service' => 'Fisioterapi', 'nurse' => 'Rina Maharani, S.Ft', 'patient' => 'Ibu Sri Lestari', 'patientShort' => 'Ibu Sri Lestari', 'date' => '2026-12-24', 'time' => '08.00', 'status' => 'scheduled', 'amount' => 275000, 'paid' => true],
-                ['code' => 'RW-20503', 'service' => 'Cek lab di rumah', 'nurse' => '', 'patient' => 'Bapak Hendra Wijaya', 'patientShort' => 'Pak Hendra', 'date' => '2026-12-26', 'time' => '07.00', 'status' => 'scheduled', 'amount' => 120000, 'paid' => false],
+                ['code' => 'RW-20498', 'service' => 'Fisioterapi', 'nurse' => 'Rina Maharani, S.Ft', 'patient' => 'Ibu Sri Lestari', 'patientShort' => 'Ibu Sri Lestari', 'date' => '2026-12-24', 'time' => '08:00', 'status' => 'scheduled', 'amount' => 275000, 'paid' => true],
+                ['code' => 'RW-20503', 'service' => 'Cek lab di rumah', 'nurse' => '', 'patient' => 'Bapak Hendra Wijaya', 'patientShort' => 'Pak Hendra', 'date' => '2026-12-26', 'time' => '07:00', 'status' => 'scheduled', 'amount' => 120000, 'paid' => false],
             ],
             'patients' => [
                 ['id' => 1, 'name' => 'Hendra Wijaya', 'age' => 64, 'relation' => 'Ayah', 'note' => 'Diabetes tipe 2 · pasca operasi lutut'],
                 ['id' => 2, 'name' => 'Sri Lestari', 'age' => 61, 'relation' => 'Ibu', 'note' => 'Pasca stroke · fisioterapi rutin'],
             ],
             'history' => [
-                ['code' => 'RW-20377', 'service' => 'Perawatan luka', 'nurse' => 'Ners Budi Santoso', 'patient' => 'Bapak Hendra', 'date' => '2026-12-18', 'time' => '09.00', 'status' => 'done', 'amount' => 185000, 'reviewed' => false],
-                ['code' => 'RW-20341', 'service' => 'Fisioterapi', 'nurse' => 'Rina Maharani, S.Ft', 'patient' => 'Ibu Sri', 'date' => '2026-12-15', 'time' => '08.00', 'status' => 'done', 'amount' => 275000, 'reviewed' => true],
-                ['code' => 'RW-20299', 'service' => 'Home visit dokter', 'nurse' => 'dr. Anisa Putri', 'patient' => 'Bapak Hendra', 'date' => '2026-12-11', 'time' => '14.00', 'status' => 'done', 'amount' => 250000, 'reviewed' => true],
+                ['code' => 'RW-20377', 'service' => 'Perawatan luka', 'nurse' => 'Ners Budi Santoso', 'patient' => 'Bapak Hendra', 'date' => '2026-12-18', 'time' => '09:00', 'status' => 'done', 'amount' => 185000, 'reviewed' => false],
+                ['code' => 'RW-20341', 'service' => 'Fisioterapi', 'nurse' => 'Rina Maharani, S.Ft', 'patient' => 'Ibu Sri', 'date' => '2026-12-15', 'time' => '08:00', 'status' => 'done', 'amount' => 275000, 'reviewed' => true],
+                ['code' => 'RW-20299', 'service' => 'Home visit dokter', 'nurse' => 'dr. Anisa Putri', 'patient' => 'Bapak Hendra', 'date' => '2026-12-11', 'time' => '14:00', 'status' => 'done', 'amount' => 250000, 'reviewed' => true],
             ],
         ];
     }
@@ -208,12 +208,12 @@ final class Demo
                 ['title' => 'STR 2 perawat habis bulan ini', 'description' => 'Ners Dimas P. · Ners Yuni A.', 'tone' => 'info', 'action' => 'Ingatkan'],
             ],
             'orders' => [
-                ['code' => 'RW-20512', 'patient' => 'Hendra Wijaya', 'service' => 'Perawatan luka', 'nurse' => 'Ners Budi Santoso', 'date' => '22 Des · 09.00', 'status' => 'on_the_way', 'amount' => 185000],
-                ['code' => 'RW-20511', 'patient' => 'Sri Lestari', 'service' => 'Fisioterapi', 'nurse' => 'Rina Maharani, S.Ft', 'date' => '22 Des · 08.00', 'status' => 'in_progress', 'amount' => 275000],
-                ['code' => 'RW-20509', 'patient' => 'Ahmad Fauzi', 'service' => 'Infus & injeksi', 'nurse' => null, 'date' => '22 Des · 10.30', 'status' => 'assigned', 'amount' => 210000],
-                ['code' => 'RW-20508', 'patient' => 'Maria Wulandari', 'service' => 'Home visit dokter', 'nurse' => null, 'date' => '22 Des · 13.00', 'status' => 'paid', 'amount' => 250000],
-                ['code' => 'RW-20506', 'patient' => 'Bambang Sutrisno', 'service' => 'Cek lab di rumah', 'nurse' => null, 'date' => '22 Des · 14.00', 'status' => 'unpaid', 'amount' => 120000],
-                ['code' => 'RW-20503', 'patient' => 'Lina Marlina', 'service' => 'Perawat lansia', 'nurse' => 'Ners Yuni A.', 'date' => '22 Des · 07.00', 'status' => 'done', 'amount' => 320000],
+                ['code' => 'RW-20512', 'patient' => 'Hendra Wijaya', 'service' => 'Perawatan luka', 'nurse' => 'Ners Budi Santoso', 'date' => '2026-12-22', 'time' => '09:00', 'status' => 'on_the_way', 'amount' => 185000],
+                ['code' => 'RW-20511', 'patient' => 'Sri Lestari', 'service' => 'Fisioterapi', 'nurse' => 'Rina Maharani, S.Ft', 'date' => '2026-12-22', 'time' => '08:00', 'status' => 'in_progress', 'amount' => 275000],
+                ['code' => 'RW-20509', 'patient' => 'Ahmad Fauzi', 'service' => 'Infus & injeksi', 'nurse' => null, 'date' => '2026-12-22', 'time' => '10:30', 'status' => 'assigned', 'amount' => 210000],
+                ['code' => 'RW-20508', 'patient' => 'Maria Wulandari', 'service' => 'Home visit dokter', 'nurse' => null, 'date' => '2026-12-22', 'time' => '13:00', 'status' => 'paid', 'amount' => 250000],
+                ['code' => 'RW-20506', 'patient' => 'Bambang Sutrisno', 'service' => 'Cek lab di rumah', 'nurse' => null, 'date' => '2026-12-22', 'time' => '14:00', 'status' => 'unpaid', 'amount' => 120000],
+                ['code' => 'RW-20503', 'patient' => 'Lina Marlina', 'service' => 'Perawat lansia', 'nurse' => 'Ners Yuni A.', 'date' => '2026-12-22', 'time' => '07:00', 'status' => 'done', 'amount' => 320000],
             ],
         ];
     }

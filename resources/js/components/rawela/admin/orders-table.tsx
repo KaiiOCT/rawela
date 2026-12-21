@@ -1,5 +1,6 @@
 import { Ellipsis, Search } from 'lucide-react';
 import VisitStatusBadge from '@/components/rawela/dashboard/visit-status-badge';
+import { formatJam, formatTanggal } from '@/lib/format';
 import type { Order } from '@/types/rawela';
 
 const th = 'px-4 py-3 text-left text-[13px] font-semibold text-slate-600';
@@ -93,7 +94,11 @@ export default function OrdersTable({ orders }: { orders: Order[] }) {
                                 <td
                                     className={`${td} whitespace-nowrap text-slate-600`}
                                 >
-                                    {order.date}
+                                    {formatTanggal(order.date).replace(
+                                        / \d{4}$/,
+                                        '',
+                                    )}{' '}
+                                    · {formatJam(order.time, { wib: false })}
                                 </td>
                                 <td className={td}>
                                     <VisitStatusBadge status={order.status} />

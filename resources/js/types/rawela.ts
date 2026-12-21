@@ -126,7 +126,8 @@ export type Order = {
     patient: string;
     service: string;
     nurse: string | null;
-    date: string;
+    date: string; // ISO YYYY-MM-DD
+    time: string; // HH:mm
     status: OrderStatus;
     amount: number;
 };

@@ -1,3 +1,5 @@
+import { masuk, home } from '@/routes';
+import { jadwal } from '@/routes/booking';
 import { Link } from '@inertiajs/react';
 import { Menu } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
@@ -26,7 +28,7 @@ export default function SiteHeader() {
         <header className="sticky top-0 z-40 border-b border-slate-200 bg-white md:top-6 md:mx-auto md:mt-6 md:w-[calc(100%-3rem)] md:max-w-[1200px] md:rounded-full md:border">
             <div className="flex h-16 items-center justify-between px-4 md:h-[72px] md:px-6">
                 <Link
-                    href="/"
+                    href={home().url}
                     className="flex items-center gap-1"
                     aria-label="Rawela, ke beranda"
                 >
@@ -59,10 +61,10 @@ export default function SiteHeader() {
 
                 <div className="hidden items-center gap-2 md:flex">
                     <Button asChild variant="ghost">
-                        <Link href="/masuk">Masuk</Link>
+                        <Link href={masuk().url}>Masuk</Link>
                     </Button>
                     <Button asChild>
-                        <Link href="/booking/jadwal">Pesan sekarang</Link>
+                        <Link href={jadwal().url}>Pesan sekarang</Link>
                     </Button>
                 </div>
 
@@ -105,12 +107,10 @@ export default function SiteHeader() {
                         </nav>
                         <div className="mt-6 flex flex-col gap-3">
                             <Button asChild variant="outline">
-                                <Link href="/masuk">Masuk</Link>
+                                <Link href={masuk().url}>Masuk</Link>
                             </Button>
                             <Button asChild>
-                                <Link href="/booking/jadwal">
-                                    Pesan sekarang
-                                </Link>
+                                <Link href={jadwal().url}>Pesan sekarang</Link>
                             </Button>
                         </div>
                     </SheetContent>

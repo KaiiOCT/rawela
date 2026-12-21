@@ -32,8 +32,11 @@ export function formatTanggal(
         : text;
 }
 
-export function formatJam(hhmm: string): string {
-    return `${hhmm.replace(':', '.')} WIB`;
+/** "09:00" → "09.00 WIB" (atau "09.00" dengan `wib: false`). */
+export function formatJam(hhmm: string, opts: { wib?: boolean } = {}): string {
+    const jam = hhmm.replace(':', '.');
+
+    return opts.wib === false ? jam : `${jam} WIB`;
 }
 
 export function formatRating(rating: number): string {

@@ -1,5 +1,5 @@
-import { House, LocateFixed, Minus, Plus } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { House, LocateFixed, Minus, Plus } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 type Block = {
     x: number;
@@ -25,7 +25,7 @@ function makeBlocks(
             h,
             park: parks.some(([pi, pj]) => pi === i && pj === j),
             tone:
-                (i * 2 + j * 3) % 4 === 0 ? "fill-slate-200" : "fill-slate-100",
+                (i * 2 + j * 3) % 4 === 0 ? 'fill-slate-200' : 'fill-slate-100',
         })),
     );
 }
@@ -53,7 +53,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
             width={b.w}
             height={b.h}
             rx={10}
-            className={b.park ? "fill-success-bg" : b.tone}
+            className={b.park ? 'fill-success-bg' : b.tone}
         />
     ));
 }
@@ -122,7 +122,7 @@ function HomePin({ cx, cy, r }: { cx: number; cy: number; r: number }) {
 }
 
 const mapButton =
-    "flex size-11 items-center justify-center text-slate-900 transition-colors duration-200 ease-out hover:bg-slate-100 focus-visible:ring-4 focus-visible:ring-blue-500/40 focus-visible:outline-none";
+    'flex size-11 items-center justify-center text-slate-900 transition-colors duration-200 ease-out hover:bg-slate-100 focus-visible:ring-4 focus-visible:ring-blue-500/40 focus-visible:outline-none';
 
 /**
  * Peta ilustrasi (bukan peta sungguhan). Gambar `aria-hidden`; padanan teksnya
@@ -146,7 +146,7 @@ export default function RouteMap({
             {/* Desktop */}
             <div
                 className={cn(
-                    "relative hidden min-h-[1130px] overflow-hidden rounded-xl border border-slate-200 bg-white lg:block",
+                    'relative hidden min-h-[1130px] overflow-hidden rounded-xl border border-slate-200 bg-white lg:block',
                     className,
                 )}
             >

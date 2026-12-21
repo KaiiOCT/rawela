@@ -1,3 +1,4 @@
+import { jadwal } from '@/routes/booking';
 import { Link } from '@inertiajs/react';
 import { ArrowRight, Phone } from 'lucide-react';
 import Reveal from '@/components/rawela/reveal';
@@ -20,7 +21,7 @@ export default function CtaSection() {
                     </div>
                     <div className="flex flex-col gap-3 lg:items-end">
                         <Button asChild size="lg" variant="inverse">
-                            <Link href="/booking/jadwal">
+                            <Link href={jadwal().url}>
                                 Pesan kunjungan
                                 <ArrowRight />
                             </Link>

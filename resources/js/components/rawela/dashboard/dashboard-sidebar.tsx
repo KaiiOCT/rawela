@@ -1,3 +1,4 @@
+import { home } from '@/routes';
 import { Link } from '@inertiajs/react';
 import AppLogo from '@/components/app-logo';
 import SidebarItem from '@/components/rawela/dashboard/sidebar-item';
@@ -26,7 +27,7 @@ export default function DashboardSidebar({
         <div className="flex h-full flex-col gap-6 overflow-y-auto bg-white p-6">
             <div className="flex items-center gap-2.5">
                 <Link
-                    href="/"
+                    href={home().url}
                     aria-label="Rawela, ke beranda"
                     className="flex items-center gap-1 rounded-sm outline-none focus-visible:ring-4 focus-visible:ring-blue-500/40"
                 >
@@ -65,7 +66,8 @@ export default function DashboardSidebar({
                         size="sm"
                         className="self-start"
                     >
-                        <a href="https://wa.me/6281122334455">Chat WhatsApp</a>
+                        {/* Belum ada nomor WhatsApp di desain: tampil sebagai label tombol, sama seperti landing. */}
+                        <span>Chat WhatsApp</span>
                     </Button>
                 </div>
             )}

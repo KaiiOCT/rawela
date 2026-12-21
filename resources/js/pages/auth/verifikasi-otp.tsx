@@ -1,3 +1,4 @@
+import { dashboard as akunDashboard } from '@/routes/akun';
 import { Head, router } from '@inertiajs/react';
 import { MessageCircle, Timer } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -9,6 +10,7 @@ import {
     InputOTPSlot,
 } from '@/components/ui/input-otp';
 import AuthBrandLayout from '@/layouts/auth-brand-layout';
+import { formatCountdown } from '@/lib/booking';
 import { formatPhoneDisplay } from '@/lib/phone';
 import { masuk } from '@/routes';
 
@@ -35,11 +37,11 @@ export default function VerifikasiOtp({ phone }: { phone: string }) {
         e.preventDefault();
 
         if (code.length === 6) {
-            router.visit('/akun');
+            router.visit(akunDashboard().url);
         }
     };
 
-    const timer = `00:${String(seconds).padStart(2, '0')}`;
+    const timer = formatCountdown(seconds);
 
     return (
         <AuthBrandLayout

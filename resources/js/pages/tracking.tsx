@@ -1,4 +1,7 @@
-import { Head, Link } from "@inertiajs/react";
+import { dashboard as akunDashboard } from '@/routes/akun';
+import { home } from '@/routes';
+import { jadwal } from '@/routes/booking';
+import { Head, Link } from '@inertiajs/react';
 import {
     ArrowLeft,
     ArrowRight,
@@ -10,41 +13,41 @@ import {
     Star,
     StickyNote,
     Wallet,
-} from "lucide-react";
-import type { ReactNode } from "react";
-import AppLogo from "@/components/app-logo";
-import RouteMap from "@/components/rawela/tracking/route-map";
-import TrackingTimeline from "@/components/rawela/tracking/tracking-timeline";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { useInitials } from "@/hooks/use-initials";
-import { formatRating, formatTanggal } from "@/lib/format";
+} from 'lucide-react';
+import type { ReactNode } from 'react';
+import AppLogo from '@/components/app-logo';
+import RouteMap from '@/components/rawela/tracking/route-map';
+import TrackingTimeline from '@/components/rawela/tracking/tracking-timeline';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { useInitials } from '@/hooks/use-initials';
+import { formatJam, formatRating, formatTanggal } from '@/lib/format';
 import type {
     Nurse,
     TrackingStep,
     TrackingTrip,
     Visit,
     VisitStatus,
-} from "@/types/rawela";
+} from '@/types/rawela';
 
-const HELP_NUMBER = "0811-2233-4455";
-const HELP_HREF = "tel:081122334455";
+const HELP_NUMBER = '0811-2233-4455';
+const HELP_HREF = 'tel:081122334455';
 
 const statusLabel: Record<VisitStatus, string> = {
-    scheduled: "Terjadwal",
-    on_the_way: "Dalam perjalanan",
-    in_progress: "Sedang berlangsung",
-    done: "Selesai",
-    cancelled: "Dibatalkan",
+    scheduled: 'Terjadwal',
+    on_the_way: 'Dalam perjalanan',
+    in_progress: 'Sedang berlangsung',
+    done: 'Selesai',
+    cancelled: 'Dibatalkan',
 };
 
 const iconButton =
-    "flex size-11 items-center justify-center rounded-full transition-colors duration-200 ease-out focus-visible:ring-4 focus-visible:ring-blue-500/40 focus-visible:outline-none";
+    'flex size-11 items-center justify-center rounded-full transition-colors duration-200 ease-out focus-visible:ring-4 focus-visible:ring-blue-500/40 focus-visible:outline-none';
 
 function StatusBadge({ status }: { status: VisitStatus }) {
     return (
-        <Badge variant={status === "cancelled" ? "danger" : "info"}>
-            {status === "on_the_way" && <Navigation aria-hidden="true" />}
+        <Badge variant={status === 'cancelled' ? 'danger' : 'info'}>
+            {status === 'on_the_way' && <Navigation aria-hidden="true" />}
             {statusLabel[status]}
         </Badge>
     );
@@ -86,14 +89,14 @@ export default function Tracking({
     trip: TrackingTrip;
 }) {
     const getInitials = useInitials();
-    const shortName = nurse.name.split(",")[0];
+    const shortName = nurse.name.split(',')[0];
     // Gelar tidak dihitung sebagai inisial (sama seperti kartu perawat di landing).
-    const initials = getInitials(shortName.replace(/^(dr\.|Ners)\s+/, ""));
-    const plate = trip.vehicle.split(" · ")[1] ?? trip.vehicle;
-    const etaShort = eta.replace(/ lagi$/, "");
+    const initials = getInitials(shortName.replace(/^(dr\.|Ners)\s+/, ''));
+    const plate = trip.vehicle.split(' · ')[1] ?? trip.vehicle;
+    const etaShort = eta.replace(/ lagi$/, '');
     const when = formatTanggal(order.date, { weekday: true }).replace(
         / \d{4}$/,
-        "",
+        '',
     );
 
     return (
@@ -104,7 +107,7 @@ export default function Tracking({
                 <header className="hidden border-b border-slate-200 bg-white lg:block">
                     <div className="mx-auto flex max-w-[1440px] items-center justify-between px-12 py-[18px] xl:px-[120px]">
                         <Link
-                            href="/"
+                            href={home().url}
                             className="flex items-center gap-1"
                             aria-label="Rawela, ke beranda"
                         >
@@ -119,7 +122,9 @@ export default function Tracking({
                                 Butuh bantuan? {HELP_NUMBER}
                             </span>
                             <Button asChild variant="outline" size="sm">
-                                <Link href="/">Pesanan saya</Link>
+                                <Link href={akunDashboard().url}>
+                                    Pesanan saya
+                                </Link>
                             </Button>
                         </div>
                     </div>
@@ -128,7 +133,7 @@ export default function Tracking({
                 {/* Mobile: top row */}
                 <header className="sticky top-0 z-30 flex h-14 items-center gap-1 bg-white px-2 lg:hidden">
                     <Link
-                        href="/booking/pembayaran"
+                        href={akunDashboard().url}
                         aria-label="Kembali"
                         className={`${iconButton} text-slate-900 hover:bg-slate-100`}
                     >
@@ -185,7 +190,8 @@ export default function Tracking({
                         >
                             <div className="flex items-center justify-between gap-3">
                                 <p className="text-[13px] font-medium text-slate-600">
-                                    #{order.code} · {when} · {order.time}
+                                    #{order.code} · {when} ·{' '}
+                                    {formatJam(order.time, { wib: false })}
                                 </p>
                                 <StatusBadge status={order.status} />
                             </div>
@@ -231,15 +237,15 @@ export default function Tracking({
                                         />
                                         <span>
                                             <span className="sr-only">
-                                                Rating{" "}
+                                                Rating{' '}
                                             </span>
                                             {formatRating(nurse.rating)}
                                             <span className="hidden lg:inline">
-                                                {" "}
+                                                {' '}
                                                 ({nurse.reviews})
                                             </span>
                                             <span className="lg:hidden">
-                                                {" "}
+                                                {' '}
                                                 · {plate}
                                             </span>
                                         </span>
@@ -337,7 +343,7 @@ export default function Tracking({
                                 size="sm"
                                 className="min-h-11"
                             >
-                                <Link href="/booking/jadwal">
+                                <Link href={jadwal().url}>
                                     Ubah jadwal
                                     <ArrowRight aria-hidden="true" />
                                 </Link>

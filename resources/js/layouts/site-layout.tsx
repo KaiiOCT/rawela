@@ -1,3 +1,4 @@
+import { jadwal } from '@/routes/booking';
 import { usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import MobileStickyCta from '@/components/rawela/mobile-sticky-cta';
@@ -16,16 +17,13 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
             <SiteFooter />
             {first ? (
                 <MobileStickyCta
-                    href="/booking/jadwal"
+                    href={jadwal().url}
                     label="Pesan kunjungan"
                     caption={`${first.name} · mulai`}
                     price={first.price}
                 />
             ) : (
-                <MobileStickyCta
-                    href="/booking/jadwal"
-                    label="Pesan sekarang"
-                />
+                <MobileStickyCta href={jadwal().url} label="Pesan sekarang" />
             )}
         </div>
     );

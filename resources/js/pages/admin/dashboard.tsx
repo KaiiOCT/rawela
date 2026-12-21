@@ -1,3 +1,4 @@
+import { dashboard as adminDashboard } from '@/routes/admin';
 import { Head } from '@inertiajs/react';
 import {
     ArrowRight,
@@ -38,7 +39,12 @@ type Props = {
 };
 
 const nav: NavItem[] = [
-    { label: 'Ringkasan', icon: LayoutDashboard, href: '/admin', active: true },
+    {
+        label: 'Ringkasan',
+        icon: LayoutDashboard,
+        href: adminDashboard().url,
+        active: true,
+    },
     { label: 'Pesanan', icon: ClipboardList, badge: '12' },
     { label: 'Jadwal', icon: CalendarDays },
     { label: 'Tenaga medis', icon: Stethoscope, badge: '3' },

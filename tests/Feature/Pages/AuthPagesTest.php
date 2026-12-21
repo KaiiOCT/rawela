@@ -38,4 +38,18 @@ class AuthPagesTest extends TestCase
                 ->component('auth/verifikasi-otp')
                 ->where('phone', '+6281111111111'));
     }
+
+    public function test_otp_array_phone_falls_back_to_default(): void
+    {
+        $this->get('/verifikasi-otp?phone[]=x')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->where('phone', '+6281234567890'));
+    }
+
+    public function test_otp_junk_phone_falls_back_to_default(): void
+    {
+        $this->get('/verifikasi-otp?phone='.urlencode('<b>hai</b>'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->where('phone', '+6281234567890'));
+    }
 }
