@@ -1,33 +1,13 @@
-import { dashboard as adminDashboard } from '@/routes';
 import { Head } from '@inertiajs/react';
-import {
-    ArrowRight,
-    ClipboardList,
-    CalendarDays,
-    CreditCard,
-    IdCard,
-    LayoutDashboard,
-    Settings,
-    Star,
-    Stethoscope,
-    UserRoundX,
-    Users,
-    Wallet,
-} from 'lucide-react';
+import { ArrowRight, CreditCard, IdCard, UserRoundX } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import OrdersTable from '@/components/rawela/admin/orders-table';
 import RevenueChart from '@/components/rawela/admin/revenue-chart';
 import StatCard from '@/components/rawela/admin/stat-card';
 import { Button } from '@/components/ui/button';
-import DashboardLayout from '@/layouts/dashboard-layout';
+import AdminLayout from '@/layouts/admin-layout';
 import { cn } from '@/lib/utils';
-import type {
-    AdminAlert,
-    AdminStat,
-    ChartBar,
-    NavItem,
-    Order,
-} from '@/types/rawela';
+import type { AdminAlert, AdminStat, ChartBar, Order } from '@/types/rawela';
 
 type Props = {
     user: { name: string; subtitle: string };
@@ -37,22 +17,6 @@ type Props = {
     alerts: AdminAlert[];
     orders: Order[];
 };
-
-const nav: NavItem[] = [
-    {
-        label: 'Ringkasan',
-        icon: LayoutDashboard,
-        href: adminDashboard().url,
-        active: true,
-    },
-    { label: 'Pesanan', icon: ClipboardList, badge: '12' },
-    { label: 'Jadwal', icon: CalendarDays },
-    { label: 'Tenaga medis', icon: Stethoscope, badge: '3' },
-    { label: 'Pasien', icon: Users },
-    { label: 'Keuangan', icon: Wallet },
-    { label: 'Ulasan', icon: Star },
-    { label: 'Pengaturan', icon: Settings },
-];
 
 const alertStyle: Record<
     AdminAlert['tone'],
@@ -75,14 +39,10 @@ export default function AdminDashboard({
     const average = revenue.length ? Math.round(total / revenue.length) : 0;
 
     return (
-        <DashboardLayout
-            nav={nav}
+        <AdminLayout
             user={user}
-            badge="Admin"
             title="Ringkasan operasional"
-            showHelp={false}
-            navLabel="Menu admin"
-            sidebarLabel="Navigasi admin"
+            active="ringkasan"
         >
             <Head title="Dashboard admin" />
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -177,6 +137,6 @@ export default function AdminDashboard({
             </div>
 
             <OrdersTable orders={orders} />
-        </DashboardLayout>
+        </AdminLayout>
     );
 }

@@ -8,11 +8,14 @@ export default function RevenueChart({
     subtitle,
     data,
     unit,
+    format = String,
 }: {
     title: string;
     subtitle: string;
     data: ChartBar[];
     unit: string;
+    /** Format nilai batang (default angka apa adanya). */
+    format?: (amount: number) => string;
 }) {
     const heights = barHeights(data.map((d) => d.amount));
 
@@ -40,7 +43,7 @@ export default function RevenueChart({
                             className="flex min-w-0 flex-1 flex-col items-center gap-2"
                         >
                             <span className="sr-only">
-                                {`${bar.label}: ${bar.amount} ${unit}`}
+                                {`${bar.label}: ${format(bar.amount)} ${unit}`.trim()}
                             </span>
                             <span
                                 aria-hidden="true"
@@ -51,7 +54,7 @@ export default function RevenueChart({
                                         : 'text-slate-600',
                                 )}
                             >
-                                {bar.amount}
+                                {format(bar.amount)}
                             </span>
                             <div
                                 aria-hidden="true"

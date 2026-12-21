@@ -190,7 +190,7 @@ final class Demo
     public static function adminDashboard(): array
     {
         return [
-            'user' => ['name' => 'Dewi Wulandari', 'subtitle' => 'Admin operasional'],
+            'user' => self::adminUser(),
             'dateLine' => 'Selasa, 22 Desember 2026 · diperbarui 08.42',
             'stats' => [
                 ['label' => 'Pendapatan bulan ini', 'value' => 'Rp248,6 jt', 'delta' => '12,4% dari Nov', 'trend' => 'up', 'icon' => 'arrow-up'],
@@ -221,6 +221,177 @@ final class Demo
                 ['code' => 'RW-20506', 'patient' => 'Bambang Sutrisno', 'service' => 'Cek lab di rumah', 'nurse' => null, 'date' => '2026-12-22', 'time' => '14:00', 'status' => 'unpaid', 'amount' => 120000],
                 ['code' => 'RW-20503', 'patient' => 'Lina Marlina', 'service' => 'Perawat lansia', 'nurse' => 'Ners Yuni A.', 'date' => '2026-12-22', 'time' => '07:00', 'status' => 'done', 'amount' => 320000],
             ],
+        ];
+    }
+
+    public static function adminUser(): array
+    {
+        return ['name' => 'Dewi Wulandari', 'subtitle' => 'Admin operasional'];
+    }
+
+    public static function adminOrders(): array
+    {
+        $o = fn (string $code, string $patient, string $service, ?string $nurse, string $date, string $time, string $status, int $amount) => compact('code', 'patient', 'service', 'nurse', 'date', 'time', 'status', 'amount');
+
+        return [
+            $o('RW-20512', 'Hendra Wijaya', 'Perawatan luka', 'Ners Budi Santoso', '2026-12-22', '09:00', 'on_the_way', 185000),
+            $o('RW-20511', 'Sri Lestari', 'Fisioterapi', 'Rina Maharani, S.Ft', '2026-12-22', '08:00', 'in_progress', 275000),
+            $o('RW-20509', 'Ahmad Fauzi', 'Infus vitamin', 'Ners Siti Aminah', '2026-12-22', '10:30', 'assigned', 350000),
+            $o('RW-20508', 'Maria Wulandari', 'Home visit dokter', null, '2026-12-22', '13:00', 'paid', 250000),
+            $o('RW-20506', 'Bambang Sutrisno', 'Cek lab di rumah', null, '2026-12-22', '14:00', 'unpaid', 120000),
+            $o('RW-20503', 'Lina Marlina', 'Perawat lansia', 'Ners Yuni Astuti', '2026-12-22', '07:00', 'done', 450000),
+            $o('RW-20501', 'Dedi Kurniawan', 'Injeksi IM/IV', 'Ners Dimas Pratama', '2026-12-21', '16:00', 'done', 150000),
+            $o('RW-20499', 'Ratna Sari', 'Perawatan luka', 'Ners Siti Aminah', '2026-12-21', '11:00', 'done', 185000),
+            $o('RW-20497', 'Yusuf Hidayat', 'Fisioterapi', null, '2026-12-23', '09:00', 'paid', 275000),
+            $o('RW-20495', 'Wati Susilawati', 'Home visit dokter', 'dr. Anisa Putri', '2026-12-23', '15:30', 'assigned', 250000),
+            $o('RW-20493', 'Hasan Basri', 'Infus vitamin', null, '2026-12-24', '10:00', 'unpaid', 350000),
+            $o('RW-20490', 'Endang Pratiwi', 'Perawat lansia', null, '2026-12-21', '08:00', 'cancelled', 450000),
+        ];
+    }
+
+    /** 7 hari 22–28 Des; hari tanpa kunjungan (27 Des) memicu state kosong. */
+    public static function adminSchedule(): array
+    {
+        $v = fn (string $time, string $patient, string $service, string $nurse, string $area, string $status) => compact('time', 'patient', 'service', 'nurse', 'area', 'status');
+        $visits = [
+            22 => [
+                $v('13:00', 'Maria Wulandari', 'Home visit dokter', 'dr. Anisa Putri', 'Kebayoran Baru', 'paid'),
+                $v('09:00', 'Hendra Wijaya', 'Perawatan luka', 'Ners Budi Santoso', 'Kemang', 'on_the_way'),
+                $v('08:00', 'Sri Lestari', 'Fisioterapi', 'Rina Maharani, S.Ft', 'Bekasi Selatan', 'in_progress'),
+                $v('10:30', 'Ahmad Fauzi', 'Infus vitamin', 'Ners Siti Aminah', 'Cilandak', 'assigned'),
+                $v('07:00', 'Lina Marlina', 'Perawat lansia', 'Ners Yuni Astuti', 'Pasar Minggu', 'done'),
+                $v('14:00', 'Bambang Sutrisno', 'Cek lab di rumah', 'Ners Dimas Pratama', 'Tebet', 'unpaid'),
+            ],
+            23 => [
+                $v('09:00', 'Yusuf Hidayat', 'Fisioterapi', 'Rina Maharani, S.Ft', 'Bekasi Barat', 'paid'),
+                $v('15:30', 'Wati Susilawati', 'Home visit dokter', 'dr. Anisa Putri', 'Kebayoran Lama', 'assigned'),
+                $v('11:00', 'Ratna Sari', 'Perawatan luka', 'Ners Budi Santoso', 'Kemang', 'scheduled'),
+            ],
+            24 => [
+                $v('10:00', 'Hasan Basri', 'Infus vitamin', 'Ners Siti Aminah', 'Cilandak', 'unpaid'),
+                $v('08:30', 'Dedi Kurniawan', 'Injeksi IM/IV', 'Ners Dimas Pratama', 'Tebet', 'scheduled'),
+                $v('13:30', 'Nur Aini', 'Perawatan luka', 'Ners Budi Santoso', 'Pondok Indah', 'scheduled'),
+                $v('16:00', 'Agus Salim', 'Fisioterapi', 'Rina Maharani, S.Ft', 'Bekasi Selatan', 'paid'),
+            ],
+            25 => [
+                $v('09:00', 'Endang Pratiwi', 'Perawat lansia', 'Ners Yuni Astuti', 'Pasar Minggu', 'scheduled'),
+            ],
+            26 => [
+                $v('10:00', 'Hendra Wijaya', 'Perawatan luka', 'Ners Budi Santoso', 'Kemang', 'scheduled'),
+                $v('14:00', 'Sri Lestari', 'Fisioterapi', 'Rina Maharani, S.Ft', 'Bekasi Selatan', 'scheduled'),
+            ],
+            27 => [],
+            28 => [
+                $v('09:30', 'Maria Wulandari', 'Home visit dokter', 'dr. Anisa Putri', 'Kebayoran Baru', 'scheduled'),
+                $v('11:00', 'Lina Marlina', 'Perawat lansia', 'Ners Yuni Astuti', 'Pasar Minggu', 'scheduled'),
+            ],
+        ];
+
+        $days = [];
+        foreach ($visits as $day => $list) {
+            // Pesanan belum dibayar / baru dibayar belum punya tenaga medis (sama dengan adminOrders).
+            $list = array_map(fn ($x) => in_array($x['status'], ['unpaid', 'paid'], true) ? [...$x, 'nurse' => null] : $x, $list);
+            $days[] = ['date' => sprintf('2026-12-%02d', $day), 'today' => $day === 22, 'visits' => $list];
+        }
+
+        return $days;
+    }
+
+    public static function adminNurses(): array
+    {
+        $n = fn (string $id, string $name, string $profession, string $str, string $strExpiry, string $area, float $rating, int $visitsThisMonth, string $status) => compact('id', 'name', 'profession', 'str', 'strExpiry', 'area', 'rating', 'visitsThisMonth', 'status');
+
+        return [
+            $n('N-01', 'Ners Budi Santoso', 'Perawat', '3174-2019-0412', '2028-05-14', 'Kemang', 4.9, 42, 'active'),
+            $n('N-02', 'Rina Maharani, S.Ft', 'Fisioterapis', '3216-2020-0087', '2029-02-20', 'Bekasi Selatan', 4.8, 38, 'active'),
+            $n('N-03', 'Ners Siti Aminah', 'Perawat', '3171-2018-0233', '2027-08-09', 'Cilandak', 4.9, 40, 'active'),
+            $n('N-04', 'dr. Anisa Putri', 'Dokter umum', '3173-2017-1180', '2027-11-30', 'Kebayoran Baru', 4.7, 25, 'active'),
+            $n('N-05', 'Ners Yuni Astuti', 'Perawat', '3175-2018-0560', '2027-01-03', 'Pasar Minggu', 4.8, 36, 'active'),
+            $n('N-06', 'Ners Dimas Pratama', 'Perawat', '3174-2019-0991', '2026-12-29', 'Tebet', 4.6, 33, 'active'),
+            $n('N-07', 'Ners Fitri Handayani', 'Perawat', '3276-2024-0144', '2029-06-18', 'Depok', 0.0, 0, 'pending'),
+            $n('N-08', 'Agung Setiawan, S.Ft', 'Fisioterapis', '3173-2024-0271', '2029-09-02', 'Pondok Indah', 0.0, 0, 'pending'),
+            $n('N-09', 'dr. Rizky Hakim', 'Dokter umum', '3171-2024-0309', '2029-10-11', 'Menteng', 0.0, 0, 'pending'),
+            $n('N-10', 'Ners Lestari Ningsih', 'Perawat', '3172-2016-0720', '2028-11-15', 'Jakarta Timur', 4.4, 0, 'inactive'),
+        ];
+    }
+
+    public static function adminPatients(): array
+    {
+        $p = fn (string $id, string $name, int $age, string $phone, string $area, int $visits, string $lastVisit, string $note) => compact('id', 'name', 'age', 'phone', 'area', 'visits', 'lastVisit', 'note');
+
+        return [
+            $p('P-01', 'Hendra Wijaya', 67, '0812-3456-7801', 'Kemang', 14, '2026-12-22', 'Perawatan luka pasca operasi'),
+            $p('P-02', 'Sri Lestari', 72, '0813-2211-4590', 'Bekasi Selatan', 22, '2026-12-22', 'Fisioterapi stroke ringan'),
+            $p('P-03', 'Ahmad Fauzi', 45, '0857-9012-3345', 'Cilandak', 6, '2026-12-22', 'Alergi penisilin'),
+            $p('P-04', 'Maria Wulandari', 58, '0811-8800-2231', 'Kebayoran Baru', 9, '2026-12-22', 'Hipertensi, kontrol rutin'),
+            $p('P-05', 'Bambang Sutrisno', 63, '0821-4455-6672', 'Tebet', 3, '2026-12-14', ''),
+            $p('P-06', 'Lina Marlina', 81, '0878-1234-9008', 'Pasar Minggu', 31, '2026-12-22', 'Perawatan lansia harian'),
+            $p('P-07', 'Dedi Kurniawan', 39, '0896-7788-1203', 'Tebet', 4, '2026-12-21', ''),
+            $p('P-08', 'Ratna Sari', 52, '0815-6677-8890', 'Kemang', 7, '2026-12-21', 'Diabetes, luka kaki'),
+            $p('P-09', 'Yusuf Hidayat', 69, '0852-3300-1176', 'Bekasi Barat', 11, '2026-12-10', 'Terapi pasca patah tulang'),
+            $p('P-10', 'Wati Susilawati', 74, '0819-2468-1357', 'Kebayoran Lama', 5, '2026-12-05', 'Perlu pendamping keluarga'),
+        ];
+    }
+
+    /** Keuangan Desember 2026. Uang dalam rupiah bulat. */
+    public static function adminFinance(): array
+    {
+        $t = fn (string $date, string $code, string $patient, string $method, int $amount, string $status) => compact('date', 'code', 'patient', 'method', 'amount', 'status');
+
+        return [
+            'stats' => [
+                ['label' => 'Pendapatan bulan ini', 'value' => 'Rp248,6 jt', 'delta' => '12,4% dari Nov', 'trend' => 'up', 'icon' => 'arrow-up'],
+                ['label' => 'Dibayarkan ke tenaga medis', 'value' => 'Rp173,2 jt', 'delta' => '70% dari pendapatan', 'trend' => 'up', 'icon' => 'activity'],
+                ['label' => 'Pendapatan bersih Rawela', 'value' => 'Rp75,4 jt', 'delta' => '9,8% dari Nov', 'trend' => 'up', 'icon' => 'arrow-up'],
+                ['label' => 'Menunggu pembayaran', 'value' => 'Rp4,3 jt', 'delta' => '2 transaksi gagal', 'trend' => 'down', 'icon' => 'arrow-down'],
+            ],
+            'revenue' => [
+                ['label' => 'Rab 16', 'amount' => 8200000],
+                ['label' => 'Kam 17', 'amount' => 9100000],
+                ['label' => 'Jum 18', 'amount' => 8600000],
+                ['label' => 'Sab 19', 'amount' => 11300000],
+                ['label' => 'Min 20', 'amount' => 10400000],
+                ['label' => 'Sen 21', 'amount' => 9400000],
+                ['label' => 'Sel 22', 'amount' => 10100000],
+            ],
+            'transactions' => [
+                $t('2026-12-22', 'RW-20512', 'Hendra Wijaya', 'QRIS', 185000, 'success'),
+                $t('2026-12-22', 'RW-20511', 'Sri Lestari', 'Transfer bank', 275000, 'success'),
+                $t('2026-12-22', 'RW-20509', 'Ahmad Fauzi', 'GoPay', 350000, 'success'),
+                $t('2026-12-22', 'RW-20508', 'Maria Wulandari', 'Kartu kredit', 250000, 'success'),
+                $t('2026-12-22', 'RW-20506', 'Bambang Sutrisno', 'QRIS', 120000, 'pending'),
+                $t('2026-12-22', 'RW-20505', 'Rudi Hartono', 'Transfer bank', 210000, 'failed'),
+                $t('2026-12-21', 'RW-20501', 'Dedi Kurniawan', 'OVO', 150000, 'success'),
+                $t('2026-12-21', 'RW-20490', 'Endang Pratiwi', 'QRIS', 450000, 'refunded'),
+                $t('2026-12-21', 'RW-20488', 'Tuti Handayani', 'GoPay', 185000, 'failed'),
+                $t('2026-12-20', 'RW-20480', 'Ratna Sari', 'Transfer bank', 185000, 'pending'),
+            ],
+            'payouts' => [
+                ['nurse' => 'Ners Budi Santoso', 'visits' => 42, 'amount' => 12600000, 'status' => 'paid'],
+                ['nurse' => 'Ners Siti Aminah', 'visits' => 40, 'amount' => 12000000, 'status' => 'paid'],
+                ['nurse' => 'Rina Maharani, S.Ft', 'visits' => 38, 'amount' => 11400000, 'status' => 'scheduled'],
+                ['nurse' => 'Ners Yuni Astuti', 'visits' => 36, 'amount' => 10800000, 'status' => 'scheduled'],
+                ['nurse' => 'Ners Dimas Pratama', 'visits' => 33, 'amount' => 9900000, 'status' => 'scheduled'],
+                ['nurse' => 'dr. Anisa Putri', 'visits' => 25, 'amount' => 11250000, 'status' => 'paid'],
+            ],
+        ];
+    }
+
+    public static function adminReviews(): array
+    {
+        $r = fn (string $id, string $patient, string $nurse, string $service, int $rating, string $text, string $date, bool $replied) => compact('id', 'patient', 'nurse', 'service', 'rating', 'text', 'date', 'replied');
+
+        return [
+            $r('R-01', 'Sri Lestari', 'Rina Maharani, S.Ft', 'Fisioterapi', 5, 'Sangat sabar dan telaten. Ibu saya jadi semangat latihan setiap hari.', '2026-12-21', true),
+            $r('R-02', 'Hendra Wijaya', 'Ners Budi Santoso', 'Perawatan luka', 5, 'Penanganan luka rapi, penjelasannya mudah dipahami.', '2026-12-20', false),
+            $r('R-03', 'Lina Marlina', 'Ners Yuni Astuti', 'Perawat lansia', 5, 'Ramah dan tepat waktu, keluarga kami sangat terbantu.', '2026-12-19', true),
+            $r('R-04', 'Maria Wulandari', 'dr. Anisa Putri', 'Home visit dokter', 4, 'Dokter datang sesuai jadwal dan menjelaskan dengan jelas.', '2026-12-18', false),
+            $r('R-05', 'Dedi Kurniawan', 'Ners Dimas Pratama', 'Injeksi IM/IV', 4, 'Cepat dan tidak sakit. Hanya sedikit terlambat dari jadwal.', '2026-12-17', true),
+            $r('R-06', 'Ratna Sari', 'Ners Siti Aminah', 'Perawatan luka', 5, 'Sudah beberapa kali dirawat, selalu memuaskan.', '2026-12-16', true),
+            $r('R-07', 'Ahmad Fauzi', 'Ners Siti Aminah', 'Infus vitamin', 3, 'Layanan baik, tetapi alat datang terlambat 30 menit.', '2026-12-15', false),
+            $r('R-08', 'Bambang Sutrisno', 'Ners Dimas Pratama', 'Cek lab di rumah', 2, 'Hasil lab keluar lebih lama dari yang dijanjikan.', '2026-12-13', false),
+            $r('R-09', 'Wati Susilawati', 'dr. Anisa Putri', 'Home visit dokter', 4, 'Dokter komunikatif, obat dijelaskan satu per satu.', '2026-12-12', true),
+            $r('R-10', 'Yusuf Hidayat', 'Rina Maharani, S.Ft', 'Fisioterapi', 1, 'Kunjungan dibatalkan sepihak tanpa pemberitahuan.', '2026-12-10', true),
         ];
     }
 }
