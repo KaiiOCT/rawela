@@ -24,6 +24,11 @@ Route::get('booking/jadwal', fn () => Inertia::render('booking/jadwal', [
     'nurses' => Demo::scheduleNurses(),
     'summary' => Demo::bookingSummary(),
 ]))->name('booking.jadwal');
+Route::get('booking/pembayaran', fn () => Inertia::render('booking/pembayaran', [
+    'paymentMethods' => Demo::paymentMethods(),
+    'summary' => Demo::bookingSummary(),
+    'holdSeconds' => 1721,
+]))->name('booking.pembayaran');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');

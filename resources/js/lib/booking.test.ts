@@ -1,5 +1,10 @@
 import { expect, test } from 'vite-plus/test';
-import { sumFees } from './booking';
+import {
+    applyPromo,
+    feesWithDiscount,
+    formatCountdown,
+    sumFees,
+} from './booking';
 
 test('sumFees menjumlah amount non-null (diskon negatif)', () => {
     expect(
@@ -13,4 +18,44 @@ test('sumFees menjumlah amount non-null (diskon negatif)', () => {
 
 test('sumFees kosong', () => {
     expect(sumFees([])).toBe(0);
+});
+
+test('applyPromo SEHAT15 (trim + huruf besar) → diskon 15%', () => {
+    expect(applyPromo(' sehat15 ', 185000)).toEqual({
+        valid: true,
+        discount: 27750,
+        message: 'SEHAT15 terpasang · hemat Rp27.750',
+    });
+});
+
+test('applyPromo kode tak dikenal dan kosong', () => {
+    expect(applyPromo('XYZ', 185000)).toEqual({
+        valid: false,
+        discount: 0,
+        message: 'Kode promo tidak ditemukan',
+    });
+    expect(applyPromo('', 185000).message).toBe('');
+    expect(applyPromo('   ', 185000).valid).toBe(false);
+});
+
+test('formatCountdown', () => {
+    expect(formatCountdown(1721)).toBe('28:41');
+    expect(formatCountdown(0)).toBe('00:00');
+    expect(formatCountdown(-5)).toBe('00:00');
+    expect(formatCountdown(65)).toBe('01:05');
+});
+
+test('feesWithDiscount menambah satu baris promo bila ada diskon', () => {
+    const fees = [{ label: 'Perawatan luka', amount: 185000 }];
+
+    expect(feesWithDiscount(fees)).toBe(fees);
+    expect(feesWithDiscount(fees, 0)).toBe(fees);
+
+    const withPromo = feesWithDiscount(fees, -27750);
+
+    expect(withPromo).toEqual([
+        ...fees,
+        { label: 'Promo SEHAT15 (15%)', amount: -27750 },
+    ]);
+    expect(sumFees(withPromo)).toBe(157250);
 });

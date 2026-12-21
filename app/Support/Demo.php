@@ -68,6 +68,7 @@ final class Demo
 
         return [
             'service' => $service,
+            'orderCode' => 'RW-20512',
             'serviceMeta' => '45–60 menit · alat steril',
             'subtitle' => 'Bapak Hendra Wijaya (64 th) · Kemang, Jakarta Selatan',
             'subtitleShort' => 'Bapak Hendra Wijaya · Kemang, Jaksel',
@@ -81,6 +82,16 @@ final class Demo
                 ['label' => 'Transport', 'amount' => null, 'note' => 'Gratis'],
                 ['label' => 'Alat medis dasar', 'amount' => null, 'note' => 'Termasuk'],
             ],
+        ];
+    }
+
+    /** Metode pembayaran; `shortDescription` = teks versi mobile di pen. */
+    public static function paymentMethods(): array
+    {
+        return [
+            ['id' => 'qris', 'label' => 'QRIS', 'description' => 'GoPay, OVO, DANA, ShopeePay, m-banking', 'shortDescription' => 'GoPay, OVO, DANA, dll.'],
+            ['id' => 'va', 'label' => 'Virtual Account', 'description' => 'BCA · Mandiri · BNI · BRI'],
+            ['id' => 'card', 'label' => 'Kartu debit/kredit', 'description' => 'Visa · Mastercard · JCB'],
         ];
     }
 

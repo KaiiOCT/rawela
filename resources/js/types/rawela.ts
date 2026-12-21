@@ -36,6 +36,7 @@ export type Fee = { label: string; amount: number | null; note?: string }; // am
 export type BookingDate = { date: string; available: boolean; today: boolean };
 export type BookingSummary = {
     service: Service;
+    orderCode?: string; // nomor pesanan (pen: RW-20512), tampil di langkah pembayaran
     serviceMeta?: string; // keterangan singkat di kartu ringkasan (pen: "45–60 menit · alat steril")
     subtitle?: string; // konteks pesanan di kepala halaman (desktop)
     subtitleShort?: string; // versi mobile
@@ -50,6 +51,7 @@ export type PaymentMethod = {
     id: 'qris' | 'va' | 'card';
     label: string;
     description: string;
+    shortDescription?: string; // versi mobile bila berbeda (pen: QRIS)
 };
 export type VisitStatus =
     | 'scheduled'

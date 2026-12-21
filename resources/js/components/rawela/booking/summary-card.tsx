@@ -1,5 +1,5 @@
 import { CalendarCheck, Package } from 'lucide-react';
-import { sumFees } from '@/lib/booking';
+import { feesWithDiscount, sumFees } from '@/lib/booking';
 import { formatJam, formatRupiah, formatTanggal } from '@/lib/format';
 import type { BookingSummary } from '@/types/rawela';
 
@@ -25,9 +25,7 @@ export default function SummaryCard({
     summary: BookingSummary;
     discount?: number;
 }) {
-    const fees = discount
-        ? [...summary.fees, { label: 'Promo SEHAT15', amount: discount }]
-        : summary.fees;
+    const fees = feesWithDiscount(summary.fees, discount);
 
     return (
         <div className="flex flex-col gap-4">

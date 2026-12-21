@@ -21,4 +21,16 @@ class BookingPagesTest extends TestCase
                 ->where('summary.date', '2026-12-22')
                 ->where('summary.time', '09.00'));
     }
+
+    public function test_pembayaran(): void
+    {
+        $this->get('/booking/pembayaran')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('booking/pembayaran')
+                ->has('paymentMethods', 3)
+                ->where('paymentMethods.0.id', 'qris')
+                ->where('holdSeconds', 1721)
+                ->where('summary.service.name', 'Perawatan luka'));
+    }
 }

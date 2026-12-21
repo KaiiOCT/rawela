@@ -7,7 +7,7 @@ import BookingStepper, {
 } from '@/components/rawela/booking/booking-stepper';
 import SummaryCard from '@/components/rawela/booking/summary-card';
 import { Button } from '@/components/ui/button';
-import { sumFees } from '@/lib/booking';
+import { feesWithDiscount, sumFees } from '@/lib/booking';
 import { formatRupiah } from '@/lib/format';
 import type { BookingSummary } from '@/types/rawela';
 
@@ -35,11 +35,7 @@ export default function BookingLayout({
     mobileBar: ReactNode;
     children: ReactNode;
 }) {
-    const total = sumFees(
-        discount
-            ? [...summary.fees, { label: 'Promo', amount: discount }]
-            : summary.fees,
-    );
+    const total = sumFees(feesWithDiscount(summary.fees, discount));
 
     return (
         <div className="min-h-screen bg-slate-50 pb-40 lg:pb-0">
