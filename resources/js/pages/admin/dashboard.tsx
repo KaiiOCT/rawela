@@ -1,4 +1,4 @@
-import { dashboard as adminDashboard } from '@/routes/admin';
+import { dashboard as adminDashboard } from '@/routes';
 import { Head } from '@inertiajs/react';
 import {
     ArrowRight,

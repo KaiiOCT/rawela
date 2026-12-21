@@ -38,10 +38,8 @@ Route::get('tracking', fn () => Inertia::render('tracking', [
 
 Route::get('akun', fn () => Inertia::render('akun/dashboard', Demo::userDashboard()))->name('akun.dashboard');
 
-Route::get('admin', fn () => Inertia::render('admin/dashboard', Demo::adminDashboard()))->name('admin.dashboard');
-
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', fn () => Inertia::render('admin/dashboard', Demo::adminDashboard()))->name('dashboard');
 });
 
 require __DIR__.'/settings.php';
