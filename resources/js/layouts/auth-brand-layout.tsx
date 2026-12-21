@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
 import AppLogo from '@/components/app-logo';
 import AppLogoIcon from '@/components/app-logo-icon';
+import SkipLink from '@/components/rawela/skip-link';
 
 const proofs = [
     { value: '± 2 jam', label: 'rata-rata perawat tiba' },
@@ -30,19 +31,21 @@ export default function AuthBrandLayout({
 }>) {
     return (
         <div className="flex min-h-dvh bg-white">
+            <SkipLink />
             <aside className="relative hidden w-[44%] max-w-[640px] shrink-0 flex-col justify-between overflow-hidden bg-linear-to-br from-primary-800 via-primary-900 to-primary-950 p-14 text-white lg:flex">
                 <div className="flex items-center gap-2.5">
                     <div className="flex size-9 items-center justify-center rounded-md bg-white text-primary-800">
                         <AppLogoIcon className="size-5" />
                     </div>
-                    <span className="font-heading text-[22px] font-bold">
+                    <span className="font-heading text-title font-bold">
                         Rawela
                     </span>
                 </div>
                 <div className="flex max-w-[528px] flex-col gap-5">
-                    <h2 className="font-heading text-4xl leading-tight font-bold">
+                    {/* Bukan heading: aside ini muncul sebelum h1 halaman di urutan DOM. */}
+                    <p className="font-heading text-4xl leading-tight font-bold">
                         Perawatan medis di rumah, tanpa antre.
-                    </h2>
+                    </p>
                     <p className="text-base text-primary-100">
                         Pesan perawat, dokter, atau fisioterapis ber-STR. Pantau
                         kedatangannya langsung dari ponsel.
@@ -53,10 +56,10 @@ export default function AuthBrandLayout({
                                 key={p.value}
                                 className="flex flex-col gap-0.5"
                             >
-                                <dt className="font-heading text-[22px] font-bold">
+                                <dt className="font-heading text-title font-bold">
                                     {p.value}
                                 </dt>
-                                <dd className="text-[13px] text-primary-100">
+                                <dd className="text-caption text-primary-100">
                                     {p.label}
                                 </dd>
                             </div>
@@ -65,15 +68,22 @@ export default function AuthBrandLayout({
                 </div>
             </aside>
 
-            <main className="flex min-w-0 flex-1 flex-col lg:items-center lg:justify-center lg:px-16 lg:py-12">
+            <main
+                id="konten"
+                tabIndex={-1}
+                className="flex min-w-0 flex-1 flex-col outline-none lg:items-center lg:justify-center lg:px-16 lg:py-12"
+            >
                 <div className="flex h-14 items-center gap-1 px-5 lg:hidden">
                     {backHref && (
                         <Link
                             href={backHref}
                             aria-label="Kembali"
-                            className="-ml-3 flex size-11 items-center justify-center rounded-full text-foreground transition-colors duration-200 hover:bg-slate-100 focus-visible:ring-4 focus-visible:ring-blue-500/40 focus-visible:outline-none"
+                            className="-ml-3 flex size-11 items-center justify-center rounded-full text-foreground focus-ring transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-none"
                         >
-                            <ArrowLeft className="size-[22px]" />
+                            <ArrowLeft
+                                className="size-[22px]"
+                                aria-hidden="true"
+                            />
                         </Link>
                     )}
                     <Link href={home().url} className="flex items-center">
@@ -95,15 +105,18 @@ export default function AuthBrandLayout({
                             href={backHref}
                             className="-mb-2 hidden w-fit items-center gap-1.5 text-sm font-semibold text-primary-800 hover:underline lg:flex"
                         >
-                            <ArrowLeft className="size-[18px]" />
+                            <ArrowLeft
+                                className="size-[18px]"
+                                aria-hidden="true"
+                            />
                             {backLabel}
                         </Link>
                     )}
                     <div className="flex flex-col gap-2">
-                        <h1 className="font-heading text-[26px] font-bold text-foreground lg:text-[30px]">
+                        <h1 className="font-heading text-heading-sm font-bold text-foreground lg:text-heading">
                             {title}
                         </h1>
-                        <p className="text-[15px] text-slate-600">
+                        <p className="text-body-sm text-slate-600">
                             {description}
                         </p>
                     </div>

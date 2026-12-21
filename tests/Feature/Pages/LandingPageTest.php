@@ -21,6 +21,21 @@ class LandingPageTest extends TestCase
                 ->has('faqs'));
     }
 
+    public function test_landing_gambar_layanan_dan_perawat_ada_di_public(): void
+    {
+        $props = $this->get('/')->assertOk()->viewData('page')['props'];
+
+        foreach ($props['services'] as $service) {
+            $this->assertFileExists(public_path($service['image']), $service['slug']);
+        }
+
+        $photos = array_filter(array_column($props['nurses'], 'photo'));
+        $this->assertCount(2, $photos);
+        foreach ($photos as $photo) {
+            $this->assertFileExists(public_path($photo));
+        }
+    }
+
     public function test_page_language_is_indonesian(): void
     {
         $this->get('/')->assertOk()->assertSee('lang="id"', false);

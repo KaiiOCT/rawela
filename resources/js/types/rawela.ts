@@ -4,7 +4,7 @@ export type Service = {
     slug: string;
     name: string;
     description: string;
-    icon: string;
+    image: string;
     duration: string;
     price: number;
 };
@@ -16,7 +16,6 @@ export type Nurse = {
     rating: number;
     reviews: number;
     experienceYears: number;
-    specialties: string[];
     str: string;
     area: string;
     availability: string;
@@ -34,7 +33,12 @@ export type TimeSlot = {
     period: 'pagi' | 'siang';
     available: boolean;
 };
-export type Fee = { label: string; amount: number | null; note?: string }; // amount null → tampil note ("Gratis"/"Termasuk")
+export type Fee = {
+    label: string;
+    amount: number | null;
+    note?: string;
+    hideOnMobile?: boolean;
+}; // amount null → tampil note ("Gratis"/"Termasuk")
 export type BookingDate = { date: string; available: boolean; today: boolean };
 export type BookingSummary = {
     service: Service;
@@ -46,6 +50,7 @@ export type BookingSummary = {
     date: string;
     time: string;
     nurse: string;
+    nurseId?: number; // id perawat terpilih (dipakai untuk query tautan antar langkah)
     address: string;
     fees: Fee[];
 };
@@ -75,7 +80,6 @@ export type Visit = {
     patientShort?: string; // label pasien versi mobile (pen: "Pak Hendra")
     paid?: boolean; // kunjungan mendatang: badge pembayaran + tombol Bayar
     address?: string;
-    reviewed?: boolean; // riwayat: sudah diulas → aksi "Lihat laporan"
     eta?: string; // judul kartu kunjungan aktif
 };
 export type NavItem = {
@@ -106,7 +110,6 @@ export type TrackingTrip = {
     addressShort: string; // label di peta
     notes: string;
     payment: string;
-    etaChip: string;
 };
 export type AdminStat = {
     label: string;
@@ -186,4 +189,6 @@ export type AdminReview = {
     replied: boolean;
 };
 export type ChartBar = { label: string; amount: number };
+/** Pengguna di sidebar/header dashboard; `subtitle` = email atau peran. */
+export type DashboardUser = { name: string; subtitle: string };
 export type GoogleAccount = { name: string; email: string };

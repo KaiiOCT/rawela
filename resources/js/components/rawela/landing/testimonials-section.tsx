@@ -1,11 +1,10 @@
-import { ArrowRight, Star } from 'lucide-react';
-import { useState } from 'react';
+import CarouselDots from '@/components/rawela/landing/carousel-dots';
 import Reveal from '@/components/rawela/reveal';
 import SectionHeading from '@/components/rawela/section-heading';
-import { Button } from '@/components/ui/button';
+import Stars from '@/components/rawela/stars';
+import { useCarouselIndex } from '@/hooks/use-carousel-index';
 import { useInitials } from '@/hooks/use-initials';
 import { formatRating } from '@/lib/format';
-import { cn } from '@/lib/utils';
 import type { Testimonial } from '@/types/rawela';
 
 export default function TestimonialsSection({
@@ -13,29 +12,18 @@ export default function TestimonialsSection({
 }: {
     testimonials: Testimonial[];
 }) {
-    const [active, setActive] = useState(0);
+    const { active, onScroll } = useCarouselIndex(testimonials.length);
     const getInitials = useInitials();
 
     return (
         <section>
-            <Reveal className="mx-auto flex w-full max-w-[1248px] flex-col gap-5 px-5 py-10 md:gap-10 md:px-6 md:py-24">
+            <Reveal className="mx-auto flex w-full max-w-site flex-col gap-5 px-5 py-10 md:gap-10 md:px-6 md:py-24">
                 <div className="flex items-end justify-between gap-6">
                     <SectionHeading
                         eyebrow="Kata keluarga pasien"
                         title="4,9 dari 12.400 ulasan terverifikasi"
                         className="max-w-[640px]"
                     />
-                    {/* Halaman ulasan belum ada: tampil sebagai label tombol. */}
-                    <Button
-                        asChild
-                        variant="ghost"
-                        className="hidden shrink-0 px-1 text-primary-700 md:inline-flex"
-                    >
-                        <span>
-                            Baca semua ulasan
-                            <ArrowRight />
-                        </span>
-                    </Button>
                 </div>
 
                 {/* < md: carousel satu kartu per layar; ≥ md: grid. */}
@@ -43,16 +31,8 @@ export default function TestimonialsSection({
                     role="region"
                     aria-label="Ulasan pasien"
                     tabIndex={0}
-                    onScroll={(e) => {
-                        const el = e.currentTarget;
-                        setActive(
-                            Math.round(
-                                el.scrollLeft /
-                                    (el.scrollWidth / testimonials.length),
-                            ),
-                        );
-                    }}
-                    className="flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary-800/40 md:grid md:grid-cols-2 md:items-start md:gap-6 md:overflow-visible lg:grid-cols-3"
+                    onScroll={onScroll}
+                    className="scrollbar-none flex snap-x snap-mandatory gap-3 overflow-x-auto rounded-lg focus-ring outline-none md:grid md:grid-cols-2 md:items-start md:gap-6 md:overflow-visible lg:grid-cols-3"
                 >
                     {testimonials.map((t) => (
                         <div
@@ -61,17 +41,10 @@ export default function TestimonialsSection({
                         >
                             <figure className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-6">
                                 <div className="flex items-center gap-2">
-                                    <span
-                                        className="flex gap-0.5"
-                                        aria-hidden="true"
-                                    >
-                                        {Array.from({ length: 5 }, (_, i) => (
-                                            <Star
-                                                key={i}
-                                                className="size-[18px] fill-rating text-rating"
-                                            />
-                                        ))}
-                                    </span>
+                                    <Stars
+                                        rating={t.rating}
+                                        className="size-[18px]"
+                                    />
                                     <span className="text-sm font-semibold text-slate-900">
                                         {formatRating(t.rating)}
                                     </span>
@@ -90,7 +63,7 @@ export default function TestimonialsSection({
                                         <span className="text-sm font-semibold text-slate-900">
                                             {t.name}
                                         </span>
-                                        <span className="text-[13px] text-slate-600">
+                                        <span className="text-caption text-slate-600">
                                             {t.service} · {t.city}
                                         </span>
                                     </span>
@@ -100,22 +73,7 @@ export default function TestimonialsSection({
                     ))}
                 </div>
 
-                <div
-                    className="flex justify-center gap-1.5 md:hidden"
-                    aria-hidden="true"
-                >
-                    {testimonials.map((t, i) => (
-                        <span
-                            key={t.name}
-                            className={cn(
-                                'h-2 rounded-full transition-[width,background-color] duration-200 ease-out',
-                                i === active
-                                    ? 'w-5 bg-primary-800'
-                                    : 'w-2 bg-slate-300',
-                            )}
-                        />
-                    ))}
-                </div>
+                <CarouselDots count={testimonials.length} active={active} />
             </Reveal>
         </section>
     );

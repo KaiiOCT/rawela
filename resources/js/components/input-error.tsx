@@ -7,12 +7,13 @@ export default function InputError({
     className = '',
     ...props
 }: HTMLAttributes<HTMLParagraphElement> & { message?: string }) {
+    // Tanpa role="alert" bawaan: form Rawela memindahkan fokus + aria-describedby (atau live region).
+    // Form kit yang tidak mengelola fokus mengoper role="alert" sendiri.
     return message ? (
         <p
-            role="alert"
             {...props}
             className={cn(
-                'flex animate-in items-center gap-1.5 text-[13px] font-medium text-danger duration-200 fade-in',
+                'flex animate-in items-center gap-1.5 text-caption font-medium text-danger duration-200 fade-in',
                 className,
             )}
         >

@@ -10,7 +10,7 @@ export default function SearchBox({
     onChange: (value: string) => void;
 }) {
     return (
-        <label className="flex h-12 w-full items-center gap-2.5 rounded-md border border-slate-300 bg-white px-4 focus-within:ring-4 focus-within:ring-blue-500/40 sm:max-w-[360px]">
+        <label className="flex h-12 w-full items-center gap-2.5 rounded-md border border-slate-300 bg-white px-4 focus-ring-within sm:max-w-[360px]">
             <Search
                 className="size-5 shrink-0 text-slate-500"
                 aria-hidden="true"

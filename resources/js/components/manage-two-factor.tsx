@@ -1,4 +1,5 @@
 import { Form } from '@inertiajs/react';
+import { settingsCard } from '@/layouts/settings-layout';
 import { ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import Heading from '@/components/heading';
@@ -45,18 +46,17 @@ export default function ManageTwoFactor(props: Props) {
     }
 
     return (
-        <div className="space-y-6">
+        <div className={settingsCard}>
             <Heading
-                variant="small"
-                title="Two-factor authentication"
-                description="Manage your two-factor authentication settings"
+                title="Autentikasi dua faktor"
+                description="Kelola pengaturan autentikasi dua faktor"
             />
             {twoFactorEnabled ? (
                 <div className="flex flex-col items-start justify-start space-y-4">
                     <p className="text-sm text-muted-foreground">
-                        You will be prompted for a secure, random pin during
-                        login, which you can retrieve from the TOTP-supported
-                        application on your phone.
+                        Anda akan diminta memasukkan PIN acak saat masuk. PIN
+                        itu bisa diambil dari aplikasi autentikator (TOTP) di
+                        ponsel Anda.
                     </p>
 
                     <div className="relative inline">
@@ -67,7 +67,7 @@ export default function ManageTwoFactor(props: Props) {
                                     type="submit"
                                     disabled={processing}
                                 >
-                                    Disable 2FA
+                                    Nonaktifkan 2FA
                                 </Button>
                             )}
                         </Form>
@@ -82,17 +82,16 @@ export default function ManageTwoFactor(props: Props) {
             ) : (
                 <div className="flex flex-col items-start justify-start space-y-4">
                     <p className="text-sm text-muted-foreground">
-                        When you enable two-factor authentication, you will be
-                        prompted for a secure pin during login. This pin can be
-                        retrieved from a TOTP-supported application on your
-                        phone.
+                        Jika autentikasi dua faktor diaktifkan, Anda akan
+                        diminta memasukkan PIN saat masuk. PIN itu bisa diambil
+                        dari aplikasi autentikator (TOTP) di ponsel Anda.
                     </p>
 
                     <div>
                         {hasSetupData ? (
                             <Button onClick={() => setShowSetupModal(true)}>
                                 <ShieldCheck />
-                                Continue setup
+                                Lanjutkan penyiapan
                             </Button>
                         ) : (
                             <Form
@@ -101,7 +100,7 @@ export default function ManageTwoFactor(props: Props) {
                             >
                                 {({ processing }) => (
                                     <Button type="submit" disabled={processing}>
-                                        Enable 2FA
+                                        Aktifkan 2FA
                                     </Button>
                                 )}
                             </Form>

@@ -32,7 +32,7 @@ export default function OptionCard({
         <label
             aria-disabled={disabled || undefined}
             className={cn(
-                'relative block cursor-pointer border transition-[color,background-color,border-color,box-shadow] duration-150 ease-out has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-blue-500/40',
+                'relative block cursor-pointer border focus-ring-within transition-[color,background-color,border-color,box-shadow] duration-150 ease-out',
                 disabled
                     ? cn('cursor-not-allowed', disabledClassName)
                     : checked

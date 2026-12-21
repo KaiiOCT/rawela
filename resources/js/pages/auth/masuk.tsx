@@ -14,7 +14,7 @@ export default function Masuk() {
         >
             <Head title="Masuk" />
             <div className="flex flex-1 flex-col gap-5 lg:flex-none lg:gap-6">
-                <p className="order-1 flex gap-2.5 rounded-md bg-primary-50 px-3.5 py-3 text-[13px] text-slate-600 lg:order-2">
+                <p className="order-1 flex gap-2.5 rounded-md bg-primary-50 px-3.5 py-3 text-caption text-slate-600 lg:order-2">
                     <ShieldCheck
                         aria-hidden="true"
                         className="mt-0.5 size-[18px] shrink-0 text-primary-800"
@@ -37,7 +37,7 @@ export default function Masuk() {
                     </Link>
                 </Button>
 
-                <p className="order-3 text-center text-[13px] text-slate-500">
+                <p className="order-3 text-center text-caption text-slate-500">
                     Dengan masuk, Anda menyetujui Syarat & Ketentuan dan
                     Kebijakan Privasi Rawela.
                 </p>

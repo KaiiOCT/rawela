@@ -114,7 +114,7 @@ export default function Daftar({
                     </Link>
                 </div>
 
-                <div className="flex flex-col gap-5 sm:flex-row sm:gap-4 lg:gap-4">
+                <div className="flex flex-col gap-5 sm:flex-row sm:gap-4">
                     <FormField
                         id="name"
                         label="Nama lengkap"
@@ -203,9 +203,9 @@ export default function Daftar({
                             setAddress(e.target.value);
                             clear('address');
                         }}
-                        className="min-h-24 w-full resize-none rounded-md border border-input bg-white px-4 py-3 text-base text-foreground transition-[color,border-color,box-shadow] duration-200 outline-none placeholder:text-slate-400 focus-visible:border-[1.5px] focus-visible:border-primary-800 focus-visible:ring-4 focus-visible:ring-blue-500/30 aria-invalid:border-[1.5px] aria-invalid:border-danger-solid"
+                        className="min-h-24 w-full resize-none rounded-md border border-input bg-white px-4 py-3 text-base text-foreground focus-ring transition-[color,border-color,box-shadow] duration-200 outline-none placeholder:text-slate-400 focus-visible:border-[1.5px] focus-visible:border-primary-800 aria-invalid:border-[1.5px] aria-invalid:border-danger-solid"
                     />
-                    <p className="-mt-1 text-right text-[13px] text-slate-500 tabular-nums">
+                    <p className="-mt-1 text-right text-caption text-slate-500 tabular-nums">
                         {address.length}/{ADDRESS_MAX}
                     </p>
                 </FormField>
@@ -214,6 +214,7 @@ export default function Daftar({
                     <div className="flex items-start gap-3">
                         <Checkbox
                             id="consent"
+                            aria-required
                             checked={consent}
                             aria-invalid={!!errors.consent}
                             aria-describedby={describe('consent', 'consent')}

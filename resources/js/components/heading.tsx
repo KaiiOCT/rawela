@@ -1,25 +1,17 @@
 export default function Heading({
     title,
     description,
-    variant = 'default',
 }: {
     title: string;
     description?: string;
-    variant?: 'default' | 'small';
 }) {
     return (
-        <header className={variant === 'small' ? '' : 'mb-8 space-y-0.5'}>
-            <h2
-                className={
-                    variant === 'small'
-                        ? 'mb-0.5 text-base font-medium'
-                        : 'text-xl font-semibold tracking-tight'
-                }
-            >
+        <header>
+            <h2 className="mb-0.5 font-heading text-lg font-semibold text-slate-900">
                 {title}
             </h2>
             {description && (
-                <p className="text-sm text-muted-foreground">{description}</p>
+                <p className="text-sm text-slate-600">{description}</p>
             )}
         </header>
     );

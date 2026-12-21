@@ -38,9 +38,6 @@ export function countBy(items: { status: string }[]): Record<string, number> {
     return counts;
 }
 
-export const countByStatus = (orders: Order[]): Record<string, number> =>
-    countBy(orders);
-
 /** Kunjungan satu hari urut jam (HH:mm urut leksikal); input tidak diubah. */
 export function visitsForDay(visits: AdminVisit[]): AdminVisit[] {
     return [...visits].sort((a, b) => a.time.localeCompare(b.time));

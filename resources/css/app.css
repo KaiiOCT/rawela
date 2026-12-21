@@ -15,13 +15,29 @@
     --font-heading:
         'Figtree', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
 
+    /* Skala teks Rawela (ukuran saja; line-height tetap lewat leading-*). h1 halaman: landing heading-lg→display,
+       booking heading-lg, tracking text-2xl, dashboard (akun/admin/pengaturan) heading, auth heading-sm→heading. */
+    --text-caption: 13px;
+    --text-body-sm: 15px;
+    --text-body-lg: 17px;
+    --text-title: 22px;
+    --text-heading-sm: 26px;
+    --text-heading: 28px;
+    --text-heading-lg: 32px;
+    --text-display-sm: 40px;
+    --text-display: 52px;
+
+    /* Lebar konten: site = landing, app = booking & tracking; page-x = padding horizontal app di xl. */
+    --container-site: 1248px;
+    --container-app: 1440px;
+    --spacing-page-x: 120px;
+
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
     --radius-xl: 24px;
 
     --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-    --animate-page-in: page-in 0.4s var(--ease-out-soft) both;
 
     --color-primary-50: var(--color-blue-50);
     --color-primary-100: var(--color-blue-100);
@@ -32,6 +48,8 @@
     --color-primary-900: var(--color-blue-900);
     --color-primary-950: var(--color-blue-950);
 
+    /* Netral memakai palet slate-* bawaan Tailwind secara langsung (text-slate-900/600, border-slate-200, dst.);
+       itu palet netral resmi, token semantik di bawah dipakai komponen shadcn. */
     --color-success: var(--color-green-700);
     --color-success-bg: var(--color-green-100);
     --color-warning: var(--color-amber-700);
@@ -73,31 +91,28 @@
     --color-border: var(--border);
     --color-input: var(--input);
     --color-ring: var(--ring);
-
-    --color-chart-1: var(--chart-1);
-    --color-chart-2: var(--chart-2);
-    --color-chart-3: var(--chart-3);
-    --color-chart-4: var(--chart-4);
-    --color-chart-5: var(--chart-5);
-
-    --color-sidebar: var(--sidebar);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-ring: var(--sidebar-ring);
 }
 
-@keyframes page-in {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
+/* Satu gaya fokus keyboard untuk semua kontrol (pasangkan dengan outline-none). */
+@utility focus-ring {
+    &:focus-visible {
+        @apply ring-4 ring-ring/40;
     }
-    to {
-        opacity: 1;
-        transform: none;
+}
+
+/* Sama, untuk pembungkus (label berisi input) saat input di dalamnya fokus keyboard. */
+@utility focus-ring-within {
+    &:has(:focus-visible) {
+        @apply ring-4 ring-ring/40;
+    }
+}
+
+/* Scrollbar tak terlihat, isi tetap bisa digeser (tab filter, carousel). */
+@utility scrollbar-none {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
     }
 }
 
@@ -120,21 +135,8 @@
     --destructive-foreground: #ffffff;
     --border: #e2e8f0;
     --input: #cbd5e1;
-    --ring: #1e40af;
-    --chart-1: #1e40af;
-    --chart-2: #3b82f6;
-    --chart-3: #15803d;
-    --chart-4: #f59e0b;
-    --chart-5: #dc2626;
+    --ring: #3b82f6; /* blue-500; focus-ring memakai 40% */
     --radius: 12px;
-    --sidebar: #ffffff;
-    --sidebar-foreground: #475569;
-    --sidebar-primary: #1e40af;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #eff6ff;
-    --sidebar-accent-foreground: #1e40af;
-    --sidebar-border: #e2e8f0;
-    --sidebar-ring: #1e40af;
 }
 
 @layer base {

@@ -56,7 +56,7 @@ export default function BookingStepper({ step }: { step: number }) {
                                         state === 'todo'
                                             ? 'font-medium text-slate-500'
                                             : state === 'active'
-                                              ? 'font-bold text-slate-900'
+                                              ? 'font-heading font-bold text-slate-900'
                                               : 'font-semibold text-slate-900',
                                     )}
                                 >

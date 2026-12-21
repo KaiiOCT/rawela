@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import { ArrowRight, CreditCard, IdCard, UserRoundX } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import OrdersTable from '@/components/rawela/admin/orders-table';
@@ -6,11 +6,12 @@ import RevenueChart from '@/components/rawela/admin/revenue-chart';
 import StatCard from '@/components/rawela/admin/stat-card';
 import { Button } from '@/components/ui/button';
 import AdminLayout from '@/layouts/admin-layout';
+import { jadwal as bookingJadwal } from '@/routes/booking';
+import { keuangan, pesanan, tenagaMedis } from '@/routes/admin';
 import { cn } from '@/lib/utils';
 import type { AdminAlert, AdminStat, ChartBar, Order } from '@/types/rawela';
 
 type Props = {
-    user: { name: string; subtitle: string };
     dateLine: string;
     stats: AdminStat[];
     revenue: ChartBar[];
@@ -20,15 +21,29 @@ type Props = {
 
 const alertStyle: Record<
     AdminAlert['tone'],
-    { icon: LucideIcon; box: string; text: string }
+    { icon: LucideIcon; box: string; text: string; href: string }
 > = {
-    warning: { icon: UserRoundX, box: 'bg-warning-bg', text: 'text-warning' },
-    danger: { icon: CreditCard, box: 'bg-danger-bg', text: 'text-danger' },
-    info: { icon: IdCard, box: 'bg-info-bg', text: 'text-info' },
+    warning: {
+        icon: UserRoundX,
+        box: 'bg-warning-bg',
+        text: 'text-warning',
+        href: pesanan().url,
+    },
+    danger: {
+        icon: CreditCard,
+        box: 'bg-danger-bg',
+        text: 'text-danger',
+        href: keuangan().url,
+    },
+    info: {
+        icon: IdCard,
+        box: 'bg-info-bg',
+        text: 'text-info',
+        href: tenagaMedis().url,
+    },
 };
 
 export default function AdminDashboard({
-    user,
     dateLine,
     stats,
     revenue,
@@ -40,32 +55,19 @@ export default function AdminDashboard({
 
     return (
         <AdminLayout
-            user={user}
             title="Ringkasan operasional"
+            subtitle={dateLine}
+            actions={
+                <Button asChild>
+                    <Link href={bookingJadwal().url}>
+                        Buat pesanan
+                        <ArrowRight aria-hidden="true" />
+                    </Link>
+                </Button>
+            }
             active="ringkasan"
         >
             <Head title="Dashboard admin" />
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex flex-col gap-1">
-                    <h1 className="hidden font-heading text-[28px] leading-tight font-bold text-slate-900 lg:block">
-                        Ringkasan operasional
-                    </h1>
-                    <p className="text-[15px] text-slate-600">{dateLine}</p>
-                </div>
-                <div className="flex items-center gap-3">
-                    <Button
-                        type="button"
-                        variant="outline"
-                        className="border-slate-300 bg-white text-slate-900 hover:bg-slate-50"
-                    >
-                        Hari ini
-                    </Button>
-                    <Button type="button">
-                        Buat pesanan
-                        <ArrowRight aria-hidden="true" />
-                    </Button>
-                </div>
-            </div>
 
             <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {stats.map((stat) => (
@@ -95,6 +97,7 @@ export default function AdminDashboard({
                             icon: Icon,
                             box,
                             text,
+                            href,
                         } = alertStyle[alert.tone];
 
                         return (
@@ -118,17 +121,17 @@ export default function AdminDashboard({
                                     >
                                         {alert.title}
                                     </p>
-                                    <p className="text-[13px] text-slate-600">
+                                    <p className="text-caption text-slate-600">
                                         {alert.description}
                                     </p>
                                 </div>
                                 <Button
-                                    type="button"
+                                    asChild
                                     variant="outline"
                                     size="sm"
                                     className="h-11 shrink-0 border-slate-300 bg-white text-slate-900 hover:bg-slate-50 lg:h-9"
                                 >
-                                    {alert.action}
+                                    <Link href={href}>{alert.action}</Link>
                                 </Button>
                             </div>
                         );

@@ -18,22 +18,22 @@ final class Demo
     public static function services(): array
     {
         return [
-            ['slug' => 'perawatan-luka', 'name' => 'Perawatan luka', 'description' => 'Pembersihan dan ganti balutan luka operasi, diabetes, atau luka bakar ringan.', 'icon' => 'bandage', 'duration' => '45–60 menit · per kunjungan', 'price' => 185000],
-            ['slug' => 'infus-vitamin', 'name' => 'Infus vitamin', 'description' => 'Pemasangan infus vitamin atau cairan sesuai resep dokter, dipantau sampai selesai.', 'icon' => 'droplets', 'duration' => '90–120 menit · termasuk cairan', 'price' => 350000],
-            ['slug' => 'injeksi-im-iv', 'name' => 'Injeksi IM/IV', 'description' => 'Injeksi IM/IV dengan obat dari resep Anda.', 'icon' => 'syringe', 'duration' => '± 20 menit · obat dari resep Anda', 'price' => 150000],
-            ['slug' => 'fisioterapi', 'name' => 'Fisioterapi', 'description' => 'Latihan gerak pasca stroke, operasi lutut, atau nyeri punggung oleh fisioterapis.', 'icon' => 'activity', 'duration' => '60 menit · per sesi', 'price' => 275000],
-            ['slug' => 'home-visit-dokter', 'name' => 'Home visit dokter', 'description' => 'Dokter umum memeriksa, memberi diagnosis, dan resep di rumah Anda.', 'icon' => 'stethoscope', 'duration' => '30–45 menit · termasuk resep digital', 'price' => 250000],
-            ['slug' => 'cek-lab', 'name' => 'Cek lab di rumah', 'description' => 'Ambil sampel darah untuk gula, kolesterol, asam urat, dan lainnya. Hasil via WhatsApp.', 'icon' => 'test-tube', 'duration' => 'Mulai dari 1 parameter', 'price' => 120000],
-            ['slug' => 'perawat-lansia', 'name' => 'Perawat lansia', 'description' => 'Pendampingan harian: mandi, makan, minum obat, dan cek tanda vital.', 'icon' => 'heart-handshake', 'duration' => '8 jam · per hari', 'price' => 450000],
+            ['slug' => 'perawatan-luka', 'name' => 'Perawatan luka', 'description' => 'Pembersihan dan ganti balutan luka operasi, diabetes, atau luka bakar ringan.', 'image' => '/images/layanan-perawatan-luka.webp', 'duration' => '45–60 menit · per kunjungan', 'price' => 185000],
+            ['slug' => 'infus-vitamin', 'name' => 'Infus vitamin', 'description' => 'Pemasangan infus vitamin atau cairan sesuai resep dokter, dipantau sampai selesai.', 'image' => '/images/layanan-infus.webp', 'duration' => '90–120 menit · termasuk cairan', 'price' => 350000],
+            ['slug' => 'injeksi-im-iv', 'name' => 'Injeksi IM/IV', 'description' => 'Injeksi IM/IV dengan obat dari resep Anda.', 'image' => '/images/layanan-infus.webp', 'duration' => '± 20 menit · obat dari resep Anda', 'price' => 150000],
+            ['slug' => 'fisioterapi', 'name' => 'Fisioterapi', 'description' => 'Latihan gerak pasca stroke, operasi lutut, atau nyeri punggung oleh fisioterapis.', 'image' => '/images/layanan-fisioterapi.webp', 'duration' => '60 menit · per sesi', 'price' => 275000],
+            ['slug' => 'home-visit-dokter', 'name' => 'Home visit dokter', 'description' => 'Dokter umum memeriksa, memberi diagnosis, dan resep di rumah Anda.', 'image' => '/images/layanan-home-visit-dokter.webp', 'duration' => '30–45 menit · termasuk resep digital', 'price' => 250000],
+            ['slug' => 'cek-lab', 'name' => 'Cek lab di rumah', 'description' => 'Ambil sampel darah untuk gula, kolesterol, asam urat, dan lainnya. Hasil via WhatsApp.', 'image' => '/images/layanan-cek-lab.webp', 'duration' => 'Mulai dari 1 parameter', 'price' => 120000],
+            ['slug' => 'perawat-lansia', 'name' => 'Perawat lansia', 'description' => 'Pendampingan harian: mandi, makan, minum obat, dan cek tanda vital.', 'image' => '/images/layanan-perawat-lansia.webp', 'duration' => '8 jam · per hari', 'price' => 450000],
         ];
     }
 
     public static function nurses(): array
     {
         return [
-            ['id' => 1, 'name' => 'dr. Anisa Putri', 'title' => 'Dokter umum', 'photo' => null, 'rating' => 4.9, 'reviews' => 312, 'experienceYears' => 8, 'specialties' => ['Home visit dokter'], 'str' => 'STR 3171-2019-0042', 'area' => 'Jakarta Selatan', 'availability' => 'Tersedia hari ini · 14.00, 16.30'],
-            ['id' => 2, 'name' => 'Ners Budi Santoso, S.Kep', 'title' => 'Perawat luka', 'photo' => null, 'rating' => 4.9, 'reviews' => 208, 'experienceYears' => 6, 'specialties' => ['Perawatan luka'], 'str' => 'STR 3174-2018-1187', 'area' => 'Jakarta Selatan', 'availability' => 'Tersedia hari ini · 09.00, 13.00'],
-            ['id' => 3, 'name' => 'Rina Maharani, S.Ft', 'title' => 'Fisioterapis', 'photo' => null, 'rating' => 4.8, 'reviews' => 164, 'experienceYears' => 5, 'specialties' => ['Fisioterapi'], 'str' => 'STR 3275-2020-0316', 'area' => 'Bekasi', 'availability' => 'Tersedia besok · 08.00, 10.00'],
+            ['id' => 1, 'name' => 'dr. Anisa Putri', 'title' => 'Dokter umum', 'photo' => null, 'rating' => 4.9, 'reviews' => 312, 'experienceYears' => 8, 'str' => 'STR 3171-2019-0042', 'area' => 'Jakarta Selatan', 'availability' => 'Tersedia hari ini · 14.00, 16.30'],
+            ['id' => 2, 'name' => 'Ners Budi Santoso, S.Kep', 'title' => 'Perawat luka', 'photo' => '/images/perawat-budi-santoso.webp', 'rating' => 4.9, 'reviews' => 208, 'experienceYears' => 6, 'str' => 'STR 3174-2018-1187', 'area' => 'Jakarta Selatan', 'availability' => 'Tersedia hari ini · 09.00, 13.00'],
+            ['id' => 3, 'name' => 'Rina Maharani, S.Ft', 'title' => 'Fisioterapis', 'photo' => '/images/fisioterapis-rina-maharani.webp', 'rating' => 4.8, 'reviews' => 164, 'experienceYears' => 5, 'str' => 'STR 3275-2020-0316', 'area' => 'Bekasi', 'availability' => 'Tersedia besok · 08.00, 10.00'],
         ];
     }
 
@@ -42,17 +42,17 @@ final class Demo
     {
         return [
             self::nurses()[1],
-            ['id' => 4, 'name' => 'Ners Siti Aminah, S.Kep', 'title' => 'Perawat luka & lansia', 'photo' => null, 'rating' => 4.9, 'reviews' => 341, 'experienceYears' => 9, 'specialties' => ['Perawatan luka', 'Perawat lansia'], 'str' => 'STR 3171-2015-0921', 'area' => 'Jakarta Selatan', 'availability' => 'Tersedia hari ini'],
-            ['id' => 5, 'name' => 'Ners Dimas Pratama, A.Md.Kep', 'title' => 'Perawat umum', 'photo' => null, 'rating' => 4.7, 'reviews' => 96, 'experienceYears' => 4, 'specialties' => ['Perawatan luka'], 'str' => 'STR 3174-2021-0458', 'area' => 'Jakarta Selatan', 'availability' => 'Tersedia hari ini'],
+            ['id' => 4, 'name' => 'Ners Siti Aminah, S.Kep', 'title' => 'Perawat luka & lansia', 'photo' => null, 'rating' => 4.9, 'reviews' => 341, 'experienceYears' => 9, 'str' => 'STR 3171-2015-0921', 'area' => 'Jakarta Selatan', 'availability' => 'Tersedia hari ini'],
+            ['id' => 5, 'name' => 'Ners Dimas Pratama, A.Md.Kep', 'title' => 'Perawat umum', 'photo' => null, 'rating' => 4.7, 'reviews' => 96, 'experienceYears' => 4, 'str' => 'STR 3174-2021-0458', 'area' => 'Jakarta Selatan', 'availability' => 'Tersedia hari ini'],
         ];
     }
 
-    /** 7 hari di frame Jadwal: 21 Des = hari ini, 25 Des penuh. */
+    /** 7 hari di frame Jadwal: 22 Des = hari ini, 25 Des penuh. */
     public static function bookingDates(): array
     {
         return array_map(
-            fn (int $day) => ['date' => sprintf('2026-12-%02d', $day), 'available' => $day !== 25, 'today' => $day === 21],
-            range(21, 27),
+            fn (int $day) => ['date' => sprintf('2026-12-%02d', $day), 'available' => $day !== 25, 'today' => $day === 22],
+            range(22, 28),
         );
     }
 
@@ -68,9 +68,14 @@ final class Demo
     }
 
     /** Biaya tanpa promo; Task Pembayaran menambah baris SEHAT15 lewat prop discount. */
-    public static function bookingSummary(): array
+    public static function bookingSummary(mixed $tanggal = null, mixed $jam = null, ?int $perawat = null): array
     {
         $service = self::services()[0];
+
+        // Pilihan tidak valid (tidak ada / penuh) diam-diam jatuh ke default.
+        $dateOk = collect(self::bookingDates())->contains(fn ($d) => $d['date'] === $tanggal && $d['available']);
+        $timeOk = collect(self::timeSlots())->contains(fn ($t) => $t['time'] === $jam && $t['available']);
+        $nurse = collect(self::scheduleNurses())->firstWhere('id', $perawat) ?? self::scheduleNurses()[0];
 
         return [
             'service' => $service,
@@ -79,14 +84,15 @@ final class Demo
             'subtitle' => 'Bapak Hendra Wijaya (64 th) · Kemang, Jakarta Selatan',
             'subtitleShort' => 'Bapak Hendra Wijaya · Kemang, Jaksel',
             'patient' => 'Hendra Wijaya, 64 th',
-            'date' => '2026-12-22',
-            'time' => '09:00',
-            'nurse' => 'Ners Budi Santoso',
+            'date' => $dateOk ? $tanggal : '2026-12-22',
+            'time' => $timeOk ? $jam : '09:00',
+            'nurse' => explode(',', $nurse['name'])[0],
+            'nurseId' => $nurse['id'],
             'address' => 'Jl. Kemang Raya No. 12, Jaksel',
             'fees' => [
                 ['label' => 'Perawatan luka', 'amount' => $service['price']],
                 ['label' => 'Transport', 'amount' => null, 'note' => 'Gratis'],
-                ['label' => 'Alat medis dasar', 'amount' => null, 'note' => 'Termasuk'],
+                ['label' => 'Alat medis dasar', 'amount' => null, 'note' => 'Termasuk', 'hideOnMobile' => true],
             ],
         ];
     }
@@ -145,7 +151,6 @@ final class Demo
             'addressShort' => 'Jl. Kemang Raya No. 12',
             'notes' => 'Pagar hitam, bel di sebelah kiri pintu',
             'payment' => 'QRIS · Rp157.250 · Lunas',
-            'etaChip' => 'Tiba ± 18 menit',
         ];
     }
 
@@ -155,7 +160,7 @@ final class Demo
         return [
             ['label' => 'Pembayaran berhasil', 'description' => 'Sen, 21 Des · 20.14', 'time' => null, 'state' => 'done'],
             ['label' => 'Tenaga medis ditugaskan', 'description' => 'Ners Budi Santoso · 08.05', 'time' => null, 'state' => 'done'],
-            ['label' => 'Dalam perjalanan', 'description' => 'Berangkat 08.31', 'time' => self::trackingTrip()['etaChip'], 'state' => 'current'],
+            ['label' => 'Dalam perjalanan', 'description' => 'Berangkat 08.31', 'time' => 'Tiba ± 18 menit', 'state' => 'current'],
             ['label' => 'Sedang berlangsung', 'description' => 'Perkiraan mulai 09.00', 'time' => null, 'state' => 'upcoming'],
             ['label' => 'Selesai', 'description' => 'Laporan kunjungan dikirim via WhatsApp', 'time' => null, 'state' => 'upcoming'],
         ];
@@ -169,6 +174,8 @@ final class Demo
         return [
             'user' => ['name' => 'Rina Kartika', 'subtitle' => '0812-8890-1123'],
             'dateLine' => 'Selasa, 22 Desember 2026 · 2 kunjungan minggu ini',
+            // Jam WIB dari server untuk sapaan, supaya render server dan klien sama.
+            'hour' => (int) now('Asia/Jakarta')->format('G'),
             'activeVisit' => [...$order, 'patient' => 'Bapak Hendra Wijaya', 'address' => 'Jl. Kemang Raya No. 12', 'paid' => true, 'eta' => 'Ners Budi tiba ± 18 menit'],
             'upcoming' => [
                 ['code' => 'RW-20498', 'service' => 'Fisioterapi', 'nurse' => 'Rina Maharani, S.Ft', 'patient' => 'Ibu Sri Lestari', 'patientShort' => 'Ibu Sri Lestari', 'date' => '2026-12-24', 'time' => '08:00', 'status' => 'scheduled', 'amount' => 275000, 'paid' => true],
@@ -179,18 +186,17 @@ final class Demo
                 ['id' => 2, 'name' => 'Sri Lestari', 'age' => 61, 'relation' => 'Ibu', 'note' => 'Pasca stroke · fisioterapi rutin'],
             ],
             'history' => [
-                ['code' => 'RW-20377', 'service' => 'Perawatan luka', 'nurse' => 'Ners Budi Santoso', 'patient' => 'Bapak Hendra', 'date' => '2026-12-18', 'time' => '09:00', 'status' => 'done', 'amount' => 185000, 'reviewed' => false],
-                ['code' => 'RW-20341', 'service' => 'Fisioterapi', 'nurse' => 'Rina Maharani, S.Ft', 'patient' => 'Ibu Sri', 'date' => '2026-12-15', 'time' => '08:00', 'status' => 'done', 'amount' => 275000, 'reviewed' => true],
-                ['code' => 'RW-20299', 'service' => 'Home visit dokter', 'nurse' => 'dr. Anisa Putri', 'patient' => 'Bapak Hendra', 'date' => '2026-12-11', 'time' => '14:00', 'status' => 'done', 'amount' => 250000, 'reviewed' => true],
+                ['code' => 'RW-20377', 'service' => 'Perawatan luka', 'nurse' => 'Ners Budi Santoso', 'patient' => 'Bapak Hendra', 'date' => '2026-12-18', 'time' => '09:00', 'status' => 'done', 'amount' => 185000],
+                ['code' => 'RW-20341', 'service' => 'Fisioterapi', 'nurse' => 'Rina Maharani, S.Ft', 'patient' => 'Ibu Sri', 'date' => '2026-12-15', 'time' => '08:00', 'status' => 'done', 'amount' => 275000],
+                ['code' => 'RW-20299', 'service' => 'Home visit dokter', 'nurse' => 'dr. Anisa Putri', 'patient' => 'Bapak Hendra', 'date' => '2026-12-11', 'time' => '14:00', 'status' => 'done', 'amount' => 250000],
             ],
         ];
     }
 
-    /** Dashboard admin (frame "Dashboard Admin"): Dewi Wulandari, Selasa 22 Desember 2026. */
+    /** Dashboard admin (frame "Dashboard Admin"), Selasa 22 Desember 2026. */
     public static function adminDashboard(): array
     {
         return [
-            'user' => self::adminUser(),
             'dateLine' => 'Selasa, 22 Desember 2026 · diperbarui 08.42',
             'stats' => [
                 ['label' => 'Pendapatan bulan ini', 'value' => 'Rp248,6 jt', 'delta' => '12,4% dari Nov', 'trend' => 'up', 'icon' => 'arrow-up'],
@@ -222,11 +228,6 @@ final class Demo
                 ['code' => 'RW-20503', 'patient' => 'Lina Marlina', 'service' => 'Perawat lansia', 'nurse' => 'Ners Yuni A.', 'date' => '2026-12-22', 'time' => '07:00', 'status' => 'done', 'amount' => 320000],
             ],
         ];
-    }
-
-    public static function adminUser(): array
-    {
-        return ['name' => 'Dewi Wulandari', 'subtitle' => 'Admin operasional'];
     }
 
     public static function adminOrders(): array

@@ -1,6 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { CircleAlert, ShieldCheck, UserCheck } from 'lucide-react';
 import { useRef, useState } from 'react';
+import AdminTable, { td } from '@/components/rawela/admin/admin-table';
 import EmptyState from '@/components/rawela/admin/empty-state';
 import FilterTabs from '@/components/rawela/admin/filter-tabs';
 import SearchBox from '@/components/rawela/admin/search-box';
@@ -30,14 +31,9 @@ const statusBadge: Record<
     inactive: { label: 'Tidak aktif', tone: 'outline' },
 };
 
-const th = 'px-4 py-3 text-left text-[13px] font-semibold text-slate-600';
-const td = 'px-4 text-sm';
-
 export default function AdminTenagaMedis({
-    user,
     nurses: initial,
 }: {
-    user: { name: string; subtitle: string };
     nurses: AdminNurse[];
 }) {
     const [nurses, setNurses] = useState(initial);
@@ -85,16 +81,12 @@ export default function AdminTenagaMedis({
     ];
 
     return (
-        <AdminLayout user={user} title="Tenaga medis" active="tenaga-medis">
+        <AdminLayout
+            title="Tenaga medis"
+            subtitle={`${nurses.length} tenaga medis terdaftar`}
+            active="tenaga-medis"
+        >
             <Head title="Tenaga medis" />
-            <div className="flex flex-col gap-1">
-                <h1 className="hidden font-heading text-[28px] leading-tight font-bold text-slate-900 lg:block">
-                    Tenaga medis
-                </h1>
-                <p className="text-[15px] text-slate-600">
-                    {nurses.length} tenaga medis terdaftar
-                </p>
-            </div>
 
             <ul className="grid min-w-0 gap-4 sm:grid-cols-3">
                 {cards.map(({ label, value, icon: Icon, box }) => (
@@ -111,7 +103,7 @@ export default function AdminTenagaMedis({
                             <Icon className="size-5" aria-hidden="true" />
                         </span>
                         <div className="flex min-w-0 flex-col">
-                            <span className="font-heading text-[28px] leading-tight font-bold text-slate-900">
+                            <span className="font-heading text-heading leading-tight font-bold text-slate-900">
                                 {value}
                             </span>
                             <span className="text-sm text-slate-600">
@@ -159,130 +151,93 @@ export default function AdminTenagaMedis({
                         onReset={reset}
                     />
                 ) : (
-                    <div
-                        role="region"
-                        aria-label="Tabel tenaga medis"
-                        tabIndex={0}
-                        className="overflow-x-auto rounded-b-lg outline-none focus-visible:ring-4 focus-visible:ring-blue-500/40"
+                    <AdminTable
+                        label="Tabel tenaga medis"
+                        caption={`Daftar tenaga medis, ${rows.length} ditampilkan`}
+                        columns={[
+                            'Nama',
+                            'STR',
+                            'Area',
+                            { label: 'Rating', right: true },
+                            { label: 'Kunjungan bulan ini', right: true },
+                            'Status',
+                            'Aksi',
+                        ]}
                     >
-                        <table className="w-full min-w-[960px] border-collapse">
-                            <caption className="sr-only">
-                                Daftar tenaga medis, {rows.length} ditampilkan
-                            </caption>
-                            <thead className="bg-slate-50">
-                                <tr>
-                                    <th scope="col" className={th}>
-                                        Nama
-                                    </th>
-                                    <th scope="col" className={th}>
-                                        STR
-                                    </th>
-                                    <th scope="col" className={th}>
-                                        Area
-                                    </th>
-                                    <th
-                                        scope="col"
-                                        className={cn(th, 'text-right')}
-                                    >
-                                        Rating
-                                    </th>
-                                    <th
-                                        scope="col"
-                                        className={cn(th, 'text-right')}
-                                    >
-                                        Kunjungan bulan ini
-                                    </th>
-                                    <th scope="col" className={th}>
-                                        Status
-                                    </th>
-                                    <th scope="col" className={th}>
-                                        Aksi
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {rows.map((n) => {
-                                    const soon = strExpiringSoon(n.strExpiry);
-                                    const badge = statusBadge[n.status];
+                        {rows.map((n) => {
+                            const soon = strExpiringSoon(n.strExpiry);
+                            const badge = statusBadge[n.status];
 
-                                    return (
-                                        <tr
-                                            key={n.id}
-                                            className="h-16 border-t border-slate-200"
+                            return (
+                                <tr
+                                    key={n.id}
+                                    className="h-16 border-t border-slate-200"
+                                >
+                                    <th
+                                        scope="row"
+                                        className={`${td} text-left whitespace-nowrap`}
+                                    >
+                                        <span className="block font-semibold text-slate-900">
+                                            {n.name}
+                                        </span>
+                                        <span className="block text-caption font-normal text-slate-600">
+                                            {n.profession}
+                                        </span>
+                                    </th>
+                                    <td className={`${td} whitespace-nowrap`}>
+                                        <span className="block text-slate-900">
+                                            {n.str}
+                                        </span>
+                                        <span
+                                            className={cn(
+                                                'block text-caption',
+                                                soon
+                                                    ? 'font-semibold text-warning'
+                                                    : 'text-slate-600',
+                                            )}
                                         >
-                                            <th
-                                                scope="row"
-                                                className={`${td} text-left whitespace-nowrap`}
+                                            {soon ? 'Habis' : 'Berlaku sampai'}{' '}
+                                            {formatTanggal(n.strExpiry)}
+                                        </span>
+                                    </td>
+                                    <td
+                                        className={`${td} whitespace-nowrap text-slate-900`}
+                                    >
+                                        {n.area}
+                                    </td>
+                                    <td
+                                        className={`${td} text-right whitespace-nowrap text-slate-900`}
+                                    >
+                                        {n.rating > 0
+                                            ? formatRating(n.rating)
+                                            : '-'}
+                                    </td>
+                                    <td
+                                        className={`${td} text-right text-slate-900`}
+                                    >
+                                        {n.visitsThisMonth}
+                                    </td>
+                                    <td className={td}>
+                                        <Badge variant={badge.tone}>
+                                            {badge.label}
+                                        </Badge>
+                                    </td>
+                                    <td className={td}>
+                                        {n.status === 'pending' && (
+                                            <Button
+                                                type="button"
+                                                onClick={() => verify(n)}
+                                                aria-label={`Verifikasi ${n.name}`}
+                                                className="h-11"
                                             >
-                                                <span className="block font-semibold text-slate-900">
-                                                    {n.name}
-                                                </span>
-                                                <span className="block text-[13px] font-normal text-slate-600">
-                                                    {n.profession}
-                                                </span>
-                                            </th>
-                                            <td
-                                                className={`${td} whitespace-nowrap`}
-                                            >
-                                                <span className="block text-slate-900">
-                                                    {n.str}
-                                                </span>
-                                                <span
-                                                    className={cn(
-                                                        'block text-[13px]',
-                                                        soon
-                                                            ? 'font-semibold text-warning'
-                                                            : 'text-slate-600',
-                                                    )}
-                                                >
-                                                    {soon
-                                                        ? 'Habis'
-                                                        : 'Berlaku sampai'}{' '}
-                                                    {formatTanggal(n.strExpiry)}
-                                                </span>
-                                            </td>
-                                            <td
-                                                className={`${td} whitespace-nowrap text-slate-900`}
-                                            >
-                                                {n.area}
-                                            </td>
-                                            <td
-                                                className={`${td} text-right whitespace-nowrap text-slate-900`}
-                                            >
-                                                {n.rating > 0
-                                                    ? formatRating(n.rating)
-                                                    : '-'}
-                                            </td>
-                                            <td
-                                                className={`${td} text-right text-slate-900`}
-                                            >
-                                                {n.visitsThisMonth}
-                                            </td>
-                                            <td className={td}>
-                                                <Badge variant={badge.tone}>
-                                                    {badge.label}
-                                                </Badge>
-                                            </td>
-                                            <td className={td}>
-                                                {n.status === 'pending' && (
-                                                    <Button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            verify(n)
-                                                        }
-                                                        aria-label={`Verifikasi ${n.name}`}
-                                                        className="h-11"
-                                                    >
-                                                        Verifikasi
-                                                    </Button>
-                                                )}
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
-                            </tbody>
-                        </table>
-                    </div>
+                                                Verifikasi
+                                            </Button>
+                                        )}
+                                    </td>
+                                </tr>
+                            );
+                        })}
+                    </AdminTable>
                 )}
             </section>
         </AdminLayout>

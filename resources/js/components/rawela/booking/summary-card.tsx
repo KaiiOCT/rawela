@@ -1,4 +1,5 @@
 import { CalendarCheck, Package } from 'lucide-react';
+import FeeRows from '@/components/rawela/booking/fee-rows';
 import { feesWithDiscount, sumFees } from '@/lib/booking';
 import { formatJam, formatRupiah, formatTanggal } from '@/lib/format';
 import type { BookingSummary } from '@/types/rawela';
@@ -90,28 +91,7 @@ export default function SummaryCard({
                     </Row>
                 </dl>
                 <hr className="border-slate-200" />
-                <dl className="flex flex-col gap-3">
-                    {fees.map((fee) => (
-                        <Row key={fee.label} label={fee.label}>
-                            {fee.amount === null ? (
-                                <span className="font-semibold text-success">
-                                    {fee.note}
-                                </span>
-                            ) : (
-                                <span
-                                    className={
-                                        fee.amount < 0
-                                            ? 'font-semibold text-success'
-                                            : 'font-semibold text-slate-900'
-                                    }
-                                >
-                                    {fee.amount < 0 ? '−' : ''}
-                                    {formatRupiah(Math.abs(fee.amount))}
-                                </span>
-                            )}
-                        </Row>
-                    ))}
-                </dl>
+                <FeeRows fees={fees} />
                 <hr className="border-slate-200" />
                 <div className="flex items-center justify-between">
                     <span className="font-semibold text-slate-900">Total</span>

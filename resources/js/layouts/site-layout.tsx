@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import MobileStickyCta from '@/components/rawela/mobile-sticky-cta';
 import SiteFooter from '@/components/rawela/site-footer';
 import SiteHeader from '@/components/rawela/site-header';
+import SkipLink from '@/components/rawela/skip-link';
 import type { Service } from '@/types/rawela';
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
@@ -12,8 +13,11 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
 
     return (
         <div className="flex min-h-screen flex-col bg-page pb-32 md:pb-0">
+            <SkipLink />
             <SiteHeader />
-            <main className="flex-1">{children}</main>
+            <main id="konten" tabIndex={-1} className="flex-1 outline-none">
+                {children}
+            </main>
             <SiteFooter />
             {first ? (
                 <MobileStickyCta

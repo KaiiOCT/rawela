@@ -11,10 +11,12 @@ import {
     Timer,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import InputError from '@/components/input-error';
+import BookingCard from '@/components/rawela/booking/booking-card';
+import FeeRows from '@/components/rawela/booking/fee-rows';
 import OptionCard from '@/components/rawela/booking/option-card';
+import RadioDot from '@/components/rawela/booking/radio-dot';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
@@ -23,6 +25,8 @@ import {
     applyPromo,
     feesWithDiscount,
     formatCountdown,
+    mobileFees,
+    NO_PROMO,
     ringkasWaktu,
     sumFees,
 } from '@/lib/booking';
@@ -30,7 +34,6 @@ import { formatRupiah } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { BookingSummary, PaymentMethod } from '@/types/rawela';
 
-const BACK_HREF = jadwal().url;
 const NEXT_HREF = tracking().url;
 const INITIAL_CODE = 'SEHAT15'; // pen: promo sudah terpasang saat halaman dibuka
 
@@ -39,45 +42,6 @@ const methodIcons: Record<PaymentMethod['id'], LucideIcon> = {
     va: Landmark,
     card: CreditCard,
 };
-
-function Card({
-    title,
-    description,
-    children,
-}: {
-    title: string;
-    description?: string;
-    children: ReactNode;
-}) {
-    return (
-        <section className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-5 lg:gap-5 lg:p-7">
-            <div className="flex flex-col gap-1">
-                <h2 className="font-heading text-lg font-semibold text-slate-900">
-                    {title}
-                </h2>
-                {description && (
-                    <p className="text-sm text-slate-600">{description}</p>
-                )}
-            </div>
-            {children}
-        </section>
-    );
-}
-
-function MobileRow({
-    label,
-    children,
-}: {
-    label: string;
-    children: ReactNode;
-}) {
-    return (
-        <div className="flex items-center justify-between gap-4 text-sm">
-            <dt className="text-slate-600">{label}</dt>
-            <dd>{children}</dd>
-        </div>
-    );
-}
 
 export default function Pembayaran({
     paymentMethods,
@@ -89,10 +53,19 @@ export default function Pembayaran({
     holdSeconds: number;
 }) {
     const subtotal = sumFees(summary.fees);
+    const backHref = jadwal({
+        query: {
+            tanggal: summary.date,
+            jam: summary.time,
+            perawat: summary.nurseId,
+        },
+    }).url;
     const [methodId, setMethodId] = useState<string>(
         () => paymentMethods[0]?.id ?? '',
     );
     const [consent, setConsent] = useState(false);
+    const [consentTried, setConsentTried] = useState(false);
+    const consentRef = useRef<HTMLButtonElement>(null);
     const [code, setCode] = useState(INITIAL_CODE);
     const [promo, setPromo] = useState(() =>
         applyPromo(INITIAL_CODE, subtotal),
@@ -120,15 +93,28 @@ export default function Pembayaran({
     const total = sumFees(fees);
     const method = paymentMethods.find((m) => m.id === methodId);
     const expired = seconds <= 0;
-    const canPay = Boolean(method) && consent && !expired;
+    const canPay = Boolean(method) && !expired;
+    const consentError =
+        consentTried && !consent
+            ? 'Anda perlu menyetujui syarat & kebijakan pembatalan'
+            : undefined;
     const waktu = ringkasWaktu(summary.date, summary.time);
     const countdown = formatCountdown(seconds);
 
     const applyCode = () => setPromo(applyPromo(code, subtotal));
     const pay = () => {
-        if (canPay) {
-            router.visit(NEXT_HREF);
+        if (!canPay) {
+            return;
         }
+
+        if (!consent) {
+            setConsentTried(true);
+            consentRef.current?.focus();
+
+            return;
+        }
+
+        router.visit(NEXT_HREF);
     };
 
     return (
@@ -137,7 +123,7 @@ export default function Pembayaran({
             summary={summary}
             discount={discount}
             mobileTitle="Pembayaran"
-            mobileBackHref={BACK_HREF}
+            mobileBackHref={backHref}
             mobileBarCaption={
                 method ? `Total bayar · ${method.label}` : 'Total bayar'
             }
@@ -149,14 +135,14 @@ export default function Pembayaran({
                     onClick={pay}
                 >
                     Bayar sekarang
-                    <ArrowRight />
+                    <ArrowRight aria-hidden="true" />
                 </Button>
             }
         >
             <Head title="Pembayaran" />
 
             <div className="hidden flex-col gap-1.5 lg:flex">
-                <h1 className="font-heading text-[32px] font-bold text-slate-900">
+                <h1 className="font-heading text-heading-lg font-bold text-slate-900">
                     Pilih metode pembayaran
                 </h1>
                 <p className="text-base text-slate-600">
@@ -202,42 +188,19 @@ export default function Pembayaran({
                         aria-hidden="true"
                         className="flex size-11 shrink-0 items-center justify-center rounded-md bg-primary-100 text-primary-800"
                     >
-                        <Package className="size-5" />
+                        <Package className="size-5" aria-hidden="true" />
                     </span>
                     <div className="flex min-w-0 flex-col gap-0.5">
-                        <p className="text-[15px] font-semibold text-slate-900">
+                        <p className="text-body-sm font-semibold text-slate-900">
                             {summary.service.name} · #{summary.orderCode}
                         </p>
-                        <p className="text-[13px] text-slate-600">
+                        <p className="text-caption text-slate-600">
                             {waktu} · {summary.nurse}
                         </p>
                     </div>
                 </div>
                 <hr className="border-slate-200" />
-                <dl className="flex flex-col gap-2.5">
-                    {fees
-                        .filter((f) => f.label !== 'Alat medis dasar')
-                        .map((fee) => (
-                            <MobileRow key={fee.label} label={fee.label}>
-                                {fee.amount === null ? (
-                                    <span className="font-semibold text-success">
-                                        {fee.note}
-                                    </span>
-                                ) : (
-                                    <span
-                                        className={
-                                            fee.amount < 0
-                                                ? 'font-semibold text-success'
-                                                : 'font-semibold text-slate-900'
-                                        }
-                                    >
-                                        {fee.amount < 0 ? '−' : ''}
-                                        {formatRupiah(Math.abs(fee.amount))}
-                                    </span>
-                                )}
-                            </MobileRow>
-                        ))}
-                </dl>
+                <FeeRows fees={mobileFees(fees)} className="gap-2.5" />
                 <hr className="border-slate-200" />
                 <div className="flex items-center justify-between">
                     <span className="font-semibold text-slate-900">Total</span>
@@ -247,7 +210,8 @@ export default function Pembayaran({
                 </div>
             </section>
 
-            <Card
+            <BookingCard
+                className="gap-4 lg:gap-5"
                 title="Metode pembayaran"
                 description="Semua pembayaran diproses oleh mitra berizin Bank Indonesia"
             >
@@ -275,10 +239,10 @@ export default function Pembayaran({
                                     <Icon className="size-5" />
                                 </span>
                                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                                    <span className="text-[15px] font-semibold text-slate-900 lg:text-base">
+                                    <span className="text-body-sm font-semibold text-slate-900 lg:text-base">
                                         {m.label}
                                     </span>
-                                    <span className="text-[13px] text-slate-600 lg:text-sm">
+                                    <span className="text-caption text-slate-600 lg:text-sm">
                                         <span
                                             className={
                                                 m.shortDescription
@@ -299,29 +263,14 @@ export default function Pembayaran({
                                         </span>
                                     </span>
                                 </span>
-                                <span
-                                    aria-hidden="true"
-                                    className={cn(
-                                        'flex size-[22px] shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-150',
-                                        selected
-                                            ? 'border-primary-800'
-                                            : 'border-slate-400',
-                                    )}
-                                >
-                                    <span
-                                        className={cn(
-                                            'size-2.5 rounded-full bg-primary-800 transition-transform duration-150 ease-out motion-reduce:transition-none',
-                                            selected ? 'scale-100' : 'scale-0',
-                                        )}
-                                    />
-                                </span>
+                                <RadioDot selected={selected} />
                             </OptionCard>
                         );
                     })}
                 </fieldset>
-            </Card>
+            </BookingCard>
 
-            <Card title="Kode promo">
+            <BookingCard className="gap-4 lg:gap-5" title="Kode promo">
                 <div className="flex flex-col gap-3">
                     <div className="flex items-center gap-3">
                         <Input
@@ -335,7 +284,10 @@ export default function Pembayaran({
                             autoComplete="off"
                             autoCapitalize="characters"
                             value={code}
-                            onChange={(e) => setCode(e.target.value)}
+                            onChange={(e) => {
+                                setCode(e.target.value);
+                                setPromo(NO_PROMO);
+                            }}
                             onKeyDown={(e) => {
                                 if (e.key === 'Enter') {
                                     e.preventDefault();
@@ -372,24 +324,39 @@ export default function Pembayaran({
                         )}
                     </div>
                 </div>
-            </Card>
+            </BookingCard>
 
-            <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-slate-600">
-                <Checkbox
-                    checked={consent}
-                    onCheckedChange={(v) => setConsent(v === true)}
-                />
-                Saya menyetujui syarat &amp; ketentuan serta kebijakan
-                pembatalan Rawela.
-            </label>
+            <div className="flex flex-col gap-2">
+                <div className="flex min-h-11 items-center gap-3">
+                    <Checkbox
+                        ref={consentRef}
+                        id="consent"
+                        aria-required
+                        checked={consent}
+                        aria-invalid={!!consentError}
+                        aria-describedby={
+                            consentError ? 'consent-error' : undefined
+                        }
+                        onCheckedChange={(v) => setConsent(v === true)}
+                    />
+                    <label
+                        htmlFor="consent"
+                        className="cursor-pointer text-sm text-slate-600"
+                    >
+                        Saya menyetujui syarat &amp; ketentuan serta kebijakan
+                        pembatalan Rawela.
+                    </label>
+                </div>
+                <InputError id="consent-error" message={consentError} />
+            </div>
 
             <div className="hidden items-center justify-between pt-2 lg:flex">
                 <Button asChild variant="outline" size="lg">
-                    <Link href={BACK_HREF}>Kembali</Link>
+                    <Link href={backHref}>Kembali</Link>
                 </Button>
                 <Button size="lg" disabled={!canPay} onClick={pay}>
                     Bayar {formatRupiah(total)}
-                    <ArrowRight />
+                    <ArrowRight aria-hidden="true" />
                 </Button>
             </div>
         </BookingLayout>

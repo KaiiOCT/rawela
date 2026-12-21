@@ -48,7 +48,7 @@ export default function RevenueChart({
                             <span
                                 aria-hidden="true"
                                 className={cn(
-                                    'text-[13px] font-semibold',
+                                    'text-caption font-semibold',
                                     last
                                         ? 'text-primary-800'
                                         : 'text-slate-600',
@@ -73,7 +73,7 @@ export default function RevenueChart({
                             <span
                                 aria-hidden="true"
                                 className={cn(
-                                    'text-center text-[13px]',
+                                    'text-center text-caption',
                                     last
                                         ? 'font-semibold text-slate-900'
                                         : 'text-slate-600',

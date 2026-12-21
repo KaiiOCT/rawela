@@ -2,9 +2,9 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-        {{-- Page background, matches --background in app.css --}}
+        {{-- Warna latar sebelum CSS termuat: harus hex (var CSS belum ada di titik ini), samakan dengan --background di app.css --}}
         <style>
             html {
                 background-color: #f8fafc;

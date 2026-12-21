@@ -16,12 +16,12 @@ export default function StatCard({ stat }: { stat: AdminStat }) {
     return (
         <div className="flex min-w-0 flex-col gap-2 rounded-lg border border-slate-200 bg-white p-6">
             <span className="text-sm text-slate-600">{stat.label}</span>
-            <span className="font-heading text-[32px] leading-tight font-bold text-slate-900">
+            <span className="font-heading text-heading-lg leading-tight font-bold text-slate-900">
                 {stat.value}
             </span>
             <span
                 className={cn(
-                    'inline-flex h-[26px] w-fit items-center gap-1 rounded-full px-2 text-[13px] font-semibold',
+                    'inline-flex h-[26px] w-fit items-center gap-1 rounded-full px-2 text-caption font-semibold',
                     stat.trend === 'up'
                         ? 'bg-success-bg text-success'
                         : 'bg-danger-bg text-danger',

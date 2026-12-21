@@ -4,17 +4,11 @@ import { useState } from 'react';
 import VisitStatusBadge from '@/components/rawela/dashboard/visit-status-badge';
 import AdminLayout from '@/layouts/admin-layout';
 import { visitsForDay } from '@/lib/admin';
-import { formatJam, formatTanggal } from '@/lib/format';
+import { formatJam, formatTanggal, hariSingkat } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { AdminDay } from '@/types/rawela';
 
-export default function AdminJadwal({
-    user,
-    days,
-}: {
-    user: { name: string; subtitle: string };
-    days: AdminDay[];
-}) {
+export default function AdminJadwal({ days }: { days: AdminDay[] }) {
     const [selected, setSelected] = useState(
         (days.find((d) => d.today) ?? days[0])?.date,
     );
@@ -25,28 +19,23 @@ export default function AdminJadwal({
         .size;
 
     return (
-        <AdminLayout user={user} title="Jadwal" active="jadwal">
+        <AdminLayout
+            title="Jadwal"
+            subtitle={
+                days.length
+                    ? `Kunjungan ${formatTanggal(days[0].date)} – ${formatTanggal(days[days.length - 1].date)}`
+                    : 'Belum ada jadwal'
+            }
+            active="jadwal"
+        >
             <Head title="Jadwal" />
-            <div className="flex flex-col gap-1">
-                <h1 className="hidden font-heading text-[28px] leading-tight font-bold text-slate-900 lg:block">
-                    Jadwal
-                </h1>
-                <p className="text-[15px] text-slate-600">
-                    {days.length
-                        ? `Kunjungan ${formatTanggal(days[0].date)} – ${formatTanggal(days[days.length - 1].date)}`
-                        : 'Belum ada jadwal'}
-                </p>
-            </div>
 
             <div
                 role="group"
                 aria-label="Pilih hari"
-                className="-mx-5 flex gap-2 overflow-x-auto px-5 py-1 lg:mx-0 lg:px-0"
+                className="-mx-5 scrollbar-none flex gap-2 overflow-x-auto px-5 py-1 lg:mx-0 lg:px-0"
             >
                 {days.map((d) => {
-                    const [weekday, ...rest] = formatTanggal(d.date, {
-                        weekday: true,
-                    }).split(' ');
                     const on = d.date === selected;
 
                     return (
@@ -57,7 +46,7 @@ export default function AdminJadwal({
                             aria-label={`${formatTanggal(d.date, { weekday: true })}${d.today ? ', hari ini' : ''}, ${d.visits.length} kunjungan`}
                             onClick={() => setSelected(d.date)}
                             className={cn(
-                                'flex min-h-[88px] w-[84px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border px-2 outline-none focus-visible:ring-4 focus-visible:ring-blue-500/40 lg:flex-1',
+                                'flex min-h-[88px] w-[84px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border px-2 focus-ring outline-none lg:flex-1',
                                 on
                                     ? 'border-primary-800 bg-primary-800 text-white'
                                     : 'border-slate-300 bg-white text-slate-900 hover:bg-slate-50',
@@ -66,17 +55,17 @@ export default function AdminJadwal({
                             <span
                                 aria-hidden="true"
                                 className={cn(
-                                    'text-[13px]',
+                                    'text-caption',
                                     on ? 'text-white/80' : 'text-slate-600',
                                 )}
                             >
-                                {weekday.replace(',', '')}
+                                {hariSingkat(d.date)}
                             </span>
                             <span
                                 aria-hidden="true"
                                 className="font-heading text-xl font-bold"
                             >
-                                {rest[0]}
+                                {Number(d.date.slice(8))}
                             </span>
                             <span
                                 aria-hidden="true"
@@ -136,7 +125,7 @@ export default function AdminJadwal({
                                     <p className="text-sm font-semibold text-slate-900">
                                         {v.patient} · {v.service}
                                     </p>
-                                    <p className="text-[13px] text-slate-600">
+                                    <p className="text-caption text-slate-600">
                                         {v.nurse ?? 'Belum ditugaskan'} ·{' '}
                                         {v.area}
                                     </p>

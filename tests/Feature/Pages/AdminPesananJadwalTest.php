@@ -18,7 +18,6 @@ class AdminPesananJadwalTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('admin/pesanan')
-                ->where('user.name', 'Dewi Wulandari')
                 ->has('orders', 12)
                 ->has('orders.0', fn (Assert $o) => $o->hasAll(['code', 'patient', 'service', 'nurse', 'date', 'time', 'status', 'amount'])));
     }
@@ -30,7 +29,6 @@ class AdminPesananJadwalTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('admin/jadwal')
-                ->where('user.name', 'Dewi Wulandari')
                 ->has('days', 7)
                 ->where('days.0.date', '2026-12-22')
                 ->where('days.0.today', true)

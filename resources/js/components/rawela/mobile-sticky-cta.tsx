@@ -15,7 +15,7 @@ export default function MobileStickyCta({
     caption?: string;
 }) {
     return (
-        <div className="fixed inset-x-0 bottom-0 z-40 flex flex-col gap-2 border-t border-slate-200 bg-white px-4 pt-3 pb-5 shadow-lg md:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 flex flex-col gap-2 border-t border-slate-200 bg-white px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-lg md:hidden">
             {price !== undefined && (
                 <div className="flex items-center justify-between gap-3">
                     <span className="text-sm text-slate-600">{caption}</span>
@@ -27,7 +27,7 @@ export default function MobileStickyCta({
             <Button asChild size="lg" className="w-full">
                 <Link href={href}>
                     {label}
-                    <ArrowRight />
+                    <ArrowRight aria-hidden="true" />
                 </Link>
             </Button>
         </div>

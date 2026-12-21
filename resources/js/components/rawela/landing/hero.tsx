@@ -1,15 +1,9 @@
 import { jadwal } from '@/routes/booking';
 import { Link } from '@inertiajs/react';
-import {
-    ArrowRight,
-    HeartPulse,
-    ShieldCheck,
-    Star,
-    Stethoscope,
-} from 'lucide-react';
-import Reveal from '@/components/rawela/reveal';
+import { ArrowRight, ShieldCheck, Star, Stethoscope } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { WHATSAPP_URL } from '@/lib/contact';
 
 // `short` = label versi frame mobile.
 const proofs = [
@@ -29,14 +23,14 @@ const proofs = [
 export default function Hero() {
     return (
         <section className="bg-white md:bg-transparent">
-            {/* Grid 4 baris di desktop: copy + bukti di kolom kiri, terpusat vertikal terhadap foto. */}
-            <Reveal className="mx-auto grid w-full max-w-[1248px] gap-5 px-5 pt-7 pb-9 md:px-6 md:pt-14 md:pb-24 lg:grid-cols-[540px_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-16 lg:gap-y-7">
+            {/* Di atas lipatan: tanpa Reveal supaya langsung tampil (LCP). Grid 4 baris di desktop: copy + bukti di kolom kiri, terpusat vertikal terhadap foto. */}
+            <div className="mx-auto grid w-full max-w-site gap-5 px-5 pt-7 pb-9 md:px-6 md:pt-14 md:pb-24 lg:grid-cols-[540px_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-16 lg:gap-y-7">
                 <div className="flex flex-col gap-5 md:gap-7 lg:row-start-2">
-                    <span className="inline-flex items-center gap-2 self-start rounded-full bg-success-bg px-3.5 py-1.5 text-[13px] font-semibold text-success">
-                        <ShieldCheck className="size-4" />
+                    <span className="inline-flex items-center gap-2 self-start rounded-full bg-success-bg px-3.5 py-1.5 text-caption font-semibold text-success">
+                        <ShieldCheck className="size-4" aria-hidden="true" />
                         Klinik homecare berizin Dinkes DKI
                     </span>
-                    <h1 className="font-heading text-[32px] leading-[1.2] font-bold text-slate-900 md:text-[52px] md:leading-[1.12] md:tracking-[-1px]">
+                    <h1 className="font-heading text-heading-lg leading-[1.2] font-bold text-slate-900 md:text-display md:leading-[1.12] md:tracking-[-1px]">
                         Perawat dan dokter datang ke rumah, hari ini juga.
                     </h1>
                     <p className="leading-[1.55] text-slate-600 md:text-lg">
@@ -48,44 +42,65 @@ export default function Hero() {
                         <Button asChild size="lg">
                             <Link href={jadwal().url}>
                                 Pesan kunjungan
-                                <ArrowRight />
+                                <ArrowRight aria-hidden="true" />
                             </Link>
                         </Button>
-                        {/* Belum ada nomor WhatsApp di desain: tampil sebagai label tombol, sama seperti footer. */}
                         <Button
                             asChild
                             size="lg"
                             variant="outline"
                             className="border-slate-300 bg-white text-slate-900 hover:bg-slate-50"
                         >
-                            <span>Chat WhatsApp</span>
+                            <a
+                                href={WHATSAPP_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Chat WhatsApp (tab baru)"
+                            >
+                                Chat WhatsApp
+                            </a>
                         </Button>
                     </div>
                 </div>
 
-                <div
-                    aria-hidden="true"
-                    className="relative flex h-60 items-center justify-center overflow-hidden rounded-xl bg-primary-100 md:h-[600px] lg:col-start-2 lg:row-span-4 lg:row-start-1"
-                >
-                    <HeartPulse className="size-20 text-primary-200 md:size-32" />
-                    <span className="absolute top-7 right-6 hidden items-center gap-2 rounded-full bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 shadow-lg shadow-slate-900/10 md:flex">
-                        <Star className="size-4 fill-rating text-rating" />
+                <div className="relative h-60 overflow-hidden rounded-xl bg-primary-100 md:h-[600px] lg:col-start-2 lg:row-span-4 lg:row-start-1">
+                    <img
+                        src="/images/hero-perawat-lansia.webp"
+                        alt="Perawat berhijab mengukur tekanan darah pria lansia di ruang tamu rumahnya"
+                        width={768}
+                        height={1376}
+                        fetchPriority="high"
+                        loading="eager"
+                        decoding="async"
+                        className="size-full object-cover"
+                    />
+                    <span
+                        aria-hidden="true"
+                        className="absolute top-7 right-6 hidden items-center gap-2 rounded-full bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 shadow-lg shadow-slate-900/10 md:flex"
+                    >
+                        <Star
+                            className="size-4 fill-rating text-rating"
+                            aria-hidden="true"
+                        />
                         4,9 · 12.400 ulasan
                     </span>
-                    <div className="absolute bottom-3 left-3 flex flex-col gap-3 rounded-lg bg-white px-3.5 py-2.5 shadow-lg shadow-slate-900/15 md:bottom-[38px] md:left-7 md:w-[340px] md:p-5 md:shadow-xl md:shadow-slate-900/10">
+                    <div
+                        aria-hidden="true"
+                        className="absolute bottom-3 left-3 flex flex-col gap-3 rounded-lg bg-white px-3.5 py-2.5 shadow-lg shadow-slate-900/15 md:bottom-[38px] md:left-7 md:w-[340px] md:p-5 md:shadow-xl md:shadow-slate-900/10"
+                    >
                         <Badge className="hidden md:inline-flex">
-                            <Stethoscope />
+                            <Stethoscope aria-hidden="true" />
                             Sedang berlangsung
                         </Badge>
                         <div className="flex items-center gap-2.5 md:gap-3">
-                            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-100 font-heading text-[13px] font-bold text-primary-800 md:size-11 md:bg-primary-50 md:text-sm">
+                            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-100 font-heading text-caption font-bold text-primary-800 md:size-11 md:bg-primary-50 md:text-sm">
                                 SA
                             </span>
                             <div className="flex flex-col gap-0.5">
                                 <span className="text-sm font-semibold text-slate-900 md:text-base">
                                     Ners Siti Aminah
                                 </span>
-                                <span className="text-[13px] text-slate-600 md:text-sm">
+                                <span className="text-caption text-slate-600 md:text-sm">
                                     Cek tanda vital · mulai 09.05
                                 </span>
                             </div>
@@ -102,19 +117,19 @@ export default function Hero() {
                             key={p.value}
                             className="flex flex-col-reverse gap-0.5"
                         >
-                            <dt className="text-[13px] text-slate-600 md:text-sm">
+                            <dt className="text-caption text-slate-600 md:text-sm">
                                 <span className="md:hidden">{p.short}</span>
                                 <span className="hidden md:inline">
                                     {p.label}
                                 </span>
                             </dt>
-                            <dd className="font-heading text-xl font-bold text-slate-900 md:text-[26px]">
+                            <dd className="font-heading text-xl font-bold text-slate-900 md:text-heading-sm">
                                 {p.value}
                             </dd>
                         </div>
                     ))}
                 </dl>
-            </Reveal>
+            </div>
         </section>
     );
 }

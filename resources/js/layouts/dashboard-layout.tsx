@@ -3,7 +3,10 @@ import { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { cn } from '@/lib/utils';
 import type { ReactNode } from 'react';
-import DashboardSidebar from '@/components/rawela/dashboard/dashboard-sidebar';
+import SkipLink from '@/components/rawela/skip-link';
+import DashboardSidebar, {
+    type LogoutAction,
+} from '@/components/rawela/dashboard/dashboard-sidebar';
 import {
     Sheet,
     SheetContent,
@@ -12,7 +15,7 @@ import {
     SheetTrigger,
 } from '@/components/ui/sheet';
 import { useInitials } from '@/hooks/use-initials';
-import type { NavItem } from '@/types/rawela';
+import type { DashboardUser, NavItem } from '@/types/rawela';
 
 /**
  * Kerangka dashboard (akun pengguna, dipakai ulang admin): sidebar 280px di desktop,
@@ -25,6 +28,7 @@ export default function DashboardLayout({
     greeting,
     title,
     showHelp,
+    logout,
     mobileTabs,
     headerAction,
     navLabel = 'Menu akun',
@@ -33,11 +37,12 @@ export default function DashboardLayout({
     children,
 }: {
     nav: NavItem[];
-    user: { name: string; subtitle: string };
+    user: DashboardUser;
     badge?: string;
     greeting?: string;
     title?: string; // judul h1 header mobile; bila ada, avatar & sapaan tidak ditampilkan (halaman memakai h1 desktop sendiri)
     showHelp?: boolean;
+    logout?: LogoutAction;
     mobileTabs?: NavItem[];
     headerAction?: ReactNode; // aksi di kanan header mobile (mis. tombol notifikasi)
     navLabel?: string;
@@ -53,6 +58,7 @@ export default function DashboardLayout({
             user={user}
             badge={badge}
             showHelp={showHelp}
+            logout={logout}
             navLabel={navLabel}
             onNavigate={() => setOpen(false)}
         />
@@ -60,6 +66,7 @@ export default function DashboardLayout({
 
     return (
         <div className="flex min-h-screen bg-slate-50">
+            <SkipLink />
             <aside
                 aria-label={sidebarLabel}
                 className="sticky top-0 hidden h-screen w-[280px] shrink-0 border-r border-slate-200 lg:block"
@@ -75,7 +82,7 @@ export default function DashboardLayout({
                                 <button
                                     type="button"
                                     aria-label="Buka menu"
-                                    className="flex size-11 shrink-0 items-center justify-center rounded-full text-slate-900 transition-colors duration-200 ease-out outline-none hover:bg-slate-100 focus-visible:ring-4 focus-visible:ring-blue-500/40"
+                                    className="flex size-11 shrink-0 items-center justify-center rounded-full text-slate-900 focus-ring transition-colors duration-200 ease-out outline-none hover:bg-slate-100"
                                 >
                                     <Menu
                                         className="size-6"
@@ -105,13 +112,13 @@ export default function DashboardLayout({
                         <>
                             <span
                                 aria-hidden="true"
-                                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-100 text-[15px] font-bold text-primary-800"
+                                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-100 font-heading text-body-sm font-bold text-primary-800"
                             >
                                 {getInitials(user.name)}
                             </span>
                             <div className="flex min-w-0 flex-1 flex-col">
                                 {greeting && (
-                                    <span className="text-[13px] text-slate-600">
+                                    <span className="text-caption text-slate-600">
                                         {greeting}
                                     </span>
                                 )}
@@ -125,8 +132,10 @@ export default function DashboardLayout({
                 </header>
 
                 <main
+                    id="konten"
+                    tabIndex={-1}
                     className={cn(
-                        'mx-auto flex w-full max-w-[1160px] min-w-0 flex-1 flex-col gap-6 px-5 pt-5 pb-10 lg:gap-7 lg:p-10',
+                        'mx-auto flex w-full max-w-[1160px] min-w-0 flex-1 flex-col gap-6 px-5 pt-5 pb-10 outline-none lg:gap-7 lg:p-10',
                         mobileTabs && 'pb-28 lg:pb-10',
                     )}
                 >
@@ -140,7 +149,7 @@ export default function DashboardLayout({
                         {mobileTabs.map(
                             ({ label, icon: Icon, href, active }) => {
                                 const cls = cn(
-                                    'flex min-h-11 flex-1 flex-col items-center justify-center gap-1 rounded-md py-1.5 text-xs outline-none focus-visible:ring-4 focus-visible:ring-blue-500/40',
+                                    'flex min-h-11 flex-1 flex-col items-center justify-center gap-1 rounded-md py-1.5 text-xs focus-ring outline-none',
                                     active
                                         ? 'font-semibold text-primary-800'
                                         : 'font-medium text-slate-600',

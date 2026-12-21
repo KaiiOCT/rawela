@@ -6,10 +6,10 @@ import {
     Youtube,
 } from 'lucide-react';
 import AppLogoIcon from '@/components/app-logo-icon';
+import { WHATSAPP_URL } from '@/lib/contact';
 
-type FooterLink = { label: string; href?: string };
+type FooterLink = { label: string; href: string };
 
-// Tanpa href = belum ada tujuan; tampil sebagai teks biasa.
 const columns: { title: string; links: FooterLink[] }[] = [
     {
         title: 'Layanan',
@@ -21,28 +21,22 @@ const columns: { title: string; links: FooterLink[] }[] = [
         ],
     },
     {
-        title: 'Perusahaan',
+        title: 'Jelajahi',
         links: [
-            { label: 'Tentang kami' },
             { label: 'Tenaga medis', href: '/#tenaga-medis' },
-            { label: 'Karier' },
-            { label: 'Artikel kesehatan' },
+            { label: 'Paket & harga', href: '/#harga' },
         ],
     },
     {
         title: 'Bantuan',
-        links: [
-            { label: 'FAQ', href: '/#faq' },
-            { label: 'Kebijakan privasi' },
-            { label: 'Syarat & ketentuan' },
-        ],
+        links: [{ label: 'FAQ', href: '/#faq' }],
     },
 ];
 const socials = [Instagram, Facebook, Youtube, Linkedin];
 
 export default function SiteFooter() {
     return (
-        <footer className="mx-auto w-full max-w-[1248px] px-0 pb-0 md:px-6 md:pb-12">
+        <footer className="mx-auto w-full max-w-site px-0 pb-0 md:px-6 md:pb-12">
             <div className="flex flex-col gap-12 bg-inverse p-6 text-slate-300 md:rounded-xl md:p-16">
                 <div className="flex flex-col gap-10 md:flex-row md:gap-12">
                     <div className="flex flex-col gap-4 md:flex-1">
@@ -50,7 +44,7 @@ export default function SiteFooter() {
                             <div className="flex size-9 items-center justify-center rounded-sm bg-white text-primary-800">
                                 <AppLogoIcon className="size-5" />
                             </div>
-                            <span className="font-heading text-[22px] font-bold text-white">
+                            <span className="font-heading text-title font-bold text-white">
                                 Rawela
                             </span>
                         </div>
@@ -75,31 +69,34 @@ export default function SiteFooter() {
                             <h3 className="text-sm font-semibold text-white">
                                 {col.title}
                             </h3>
-                            {col.links.map((l) =>
-                                l.href ? (
-                                    <a
-                                        key={l.label}
-                                        href={l.href}
-                                        className="text-sm transition-colors duration-200 hover:text-white"
-                                    >
-                                        {l.label}
-                                    </a>
-                                ) : (
-                                    <span key={l.label} className="text-sm">
-                                        {l.label}
-                                    </span>
-                                ),
-                            )}
+                            {col.links.map((l) => (
+                                <a
+                                    key={l.label}
+                                    href={l.href}
+                                    className="py-1 text-sm transition-colors duration-200 hover:text-white"
+                                >
+                                    {l.label}
+                                </a>
+                            ))}
                             {col.title === 'Bantuan' && (
-                                <span className="mt-1 inline-flex h-11 items-center justify-center gap-2 self-start rounded-full border border-white px-[18px] text-[15px] font-semibold text-white">
-                                    <MessageCircle className="size-5" />
+                                <a
+                                    href={WHATSAPP_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Chat WhatsApp (tab baru)"
+                                    className="mt-1 inline-flex h-11 items-center justify-center gap-2 self-start rounded-full border border-white px-[18px] text-body-sm font-semibold text-white transition-colors duration-200 hover:bg-white/10"
+                                >
+                                    <MessageCircle
+                                        className="size-5"
+                                        aria-hidden="true"
+                                    />
                                     Chat WhatsApp
-                                </span>
+                                </a>
                             )}
                         </div>
                     ))}
                 </div>
-                <div className="flex flex-col gap-2 border-t border-slate-700 pt-6 text-[13px] text-slate-500 md:flex-row md:justify-between">
+                <div className="flex flex-col gap-2 border-t border-slate-700 pt-6 text-caption text-slate-400 md:flex-row md:justify-between">
                     <span>
                         © 2026 Rawela. Data pasien dienkripsi dan dilindungi
                         sesuai UU PDP.

@@ -3,6 +3,8 @@ import {
     applyPromo,
     feesWithDiscount,
     formatCountdown,
+    mobileFees,
+    NO_PROMO,
     sumFees,
 } from './booking';
 
@@ -58,4 +60,26 @@ test('feesWithDiscount menambah satu baris promo bila ada diskon', () => {
         { label: 'Promo SEHAT15 (15%)', amount: -27750 },
     ]);
     expect(sumFees(withPromo)).toBe(157250);
+});
+
+test('mobileFees membuang baris bertanda hideOnMobile, bukan berdasarkan label', () => {
+    const fees = [
+        { label: 'Perawatan luka', amount: 185000 },
+        { label: 'Alat medis dasar', amount: null, note: 'Termasuk' },
+        {
+            label: 'Peralatan',
+            amount: null,
+            note: 'Termasuk',
+            hideOnMobile: true,
+        },
+    ];
+
+    expect(mobileFees(fees).map((f) => f.label)).toEqual([
+        'Perawatan luka',
+        'Alat medis dasar',
+    ]);
+});
+
+test('NO_PROMO = hasil kode kosong (tanpa diskon, tanpa pesan)', () => {
+    expect(NO_PROMO).toEqual(applyPromo('', 185000));
 });

@@ -1,10 +1,15 @@
 import { home } from '@/routes';
 import { Link } from '@inertiajs/react';
+import { LogOut } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import SidebarItem from '@/components/rawela/dashboard/sidebar-item';
 import { Button } from '@/components/ui/button';
+import { WHATSAPP_URL } from '@/lib/contact';
 import { useInitials } from '@/hooks/use-initials';
-import type { NavItem } from '@/types/rawela';
+import type { DashboardUser, NavItem } from '@/types/rawela';
+
+/** Aksi "Keluar": admin memakai POST /logout, dashboard demo cukup link biasa. */
+export type LogoutAction = { href: string; method?: 'post' };
 
 export default function DashboardSidebar({
     nav,
@@ -12,13 +17,15 @@ export default function DashboardSidebar({
     badge,
     showHelp = true,
     navLabel = 'Menu akun',
+    logout,
     onNavigate,
 }: {
     nav: NavItem[];
-    user: { name: string; subtitle: string };
+    user: DashboardUser;
     badge?: string;
     showHelp?: boolean;
     navLabel?: string;
+    logout?: LogoutAction;
     onNavigate?: () => void;
 }) {
     const getInitials = useInitials();
@@ -29,7 +36,7 @@ export default function DashboardSidebar({
                 <Link
                     href={home().url}
                     aria-label="Rawela, ke beranda"
-                    className="flex items-center gap-1 rounded-sm outline-none focus-visible:ring-4 focus-visible:ring-blue-500/40"
+                    className="flex items-center gap-1 rounded-sm focus-ring outline-none"
                 >
                     <AppLogo />
                 </Link>
@@ -54,10 +61,10 @@ export default function DashboardSidebar({
 
             {showHelp && (
                 <div className="flex flex-col gap-3 rounded-lg bg-primary-50 p-5">
-                    <p className="font-heading text-[15px] font-semibold text-slate-900">
+                    <p className="font-heading text-body-sm font-semibold text-slate-900">
                         Butuh bantuan?
                     </p>
-                    <p className="text-[13px] text-slate-600">
+                    <p className="text-caption text-slate-600">
                         Admin siap setiap hari 07.00–21.00.
                     </p>
                     <Button
@@ -66,8 +73,14 @@ export default function DashboardSidebar({
                         size="sm"
                         className="self-start"
                     >
-                        {/* Belum ada nomor WhatsApp di desain: tampil sebagai label tombol, sama seperti landing. */}
-                        <span>Chat WhatsApp</span>
+                        <a
+                            href={WHATSAPP_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Chat WhatsApp (tab baru)"
+                        >
+                            Chat WhatsApp
+                        </a>
                     </Button>
                 </div>
             )}
@@ -75,7 +88,7 @@ export default function DashboardSidebar({
             <div className="flex items-center gap-3 p-4">
                 <span
                     aria-hidden="true"
-                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-100 text-sm font-bold text-primary-800"
+                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-100 font-heading text-sm font-bold text-primary-800"
                 >
                     {getInitials(user.name)}
                 </span>
@@ -83,11 +96,23 @@ export default function DashboardSidebar({
                     <span className="truncate text-sm font-semibold text-slate-900">
                         {user.name}
                     </span>
-                    <span className="truncate text-[13px] text-slate-600">
+                    <span className="truncate text-caption text-slate-600">
                         {user.subtitle}
                     </span>
                 </div>
             </div>
+
+            {logout && (
+                <Link
+                    href={logout.href}
+                    method={logout.method}
+                    as={logout.method ? 'button' : undefined}
+                    className="-mt-4 flex h-11 w-full items-center gap-3 rounded-md px-3 text-body-sm font-medium text-slate-600 focus-ring transition-colors duration-200 ease-out outline-none hover:bg-slate-100 hover:text-slate-900"
+                >
+                    <LogOut className="size-5 shrink-0" aria-hidden="true" />
+                    Keluar
+                </Link>
+            )}
         </div>
     );
 }

@@ -16,7 +16,7 @@ const packageFeatures = [
 export default function PricingSection({ services }: { services: Service[] }) {
     return (
         <section id="harga" className="scroll-mt-20 bg-white md:scroll-mt-28">
-            <Reveal className="mx-auto flex w-full max-w-[1248px] flex-col gap-5 px-5 py-10 md:gap-10 md:px-6 md:py-24">
+            <Reveal className="mx-auto flex w-full max-w-site flex-col gap-5 px-5 py-10 md:gap-10 md:px-6 md:py-24">
                 <SectionHeading
                     eyebrow="Paket & harga"
                     title="Harga jelas sebelum Anda pesan"
@@ -32,17 +32,20 @@ export default function PricingSection({ services }: { services: Service[] }) {
                                     <span className="text-xs font-semibold tracking-[0.96px] text-primary-200 uppercase">
                                         Paket pemulihan
                                     </span>
-                                    <span className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full bg-white px-2.5 text-[13px] font-semibold text-primary-800">
-                                        <Sparkles className="size-3.5" />
+                                    <span className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full bg-white px-2.5 text-caption font-semibold text-primary-800">
+                                        <Sparkles
+                                            className="size-3.5"
+                                            aria-hidden="true"
+                                        />
                                         Paling populer
                                     </span>
                                 </div>
-                                <h3 className="font-heading text-[22px] leading-[1.36] font-bold">
+                                <h3 className="font-heading text-title leading-[1.36] font-bold">
                                     4x kunjungan perawat
                                 </h3>
                             </div>
                             <div className="flex items-end gap-2">
-                                <span className="font-heading text-[40px] leading-[1.2] font-bold tracking-[-0.8px]">
+                                <span className="font-heading text-display-sm leading-[1.2] font-bold tracking-[-0.8px]">
                                     {formatRupiah(640000)}
                                 </span>
                                 <span className="pb-1.5 text-sm text-primary-200">
@@ -55,7 +58,10 @@ export default function PricingSection({ services }: { services: Service[] }) {
                                         key={f}
                                         className="flex items-center gap-2.5 leading-normal"
                                     >
-                                        <CircleCheck className="size-5 shrink-0" />
+                                        <CircleCheck
+                                            className="size-5 shrink-0"
+                                            aria-hidden="true"
+                                        />
                                         {f}
                                     </li>
                                 ))}
@@ -68,12 +74,15 @@ export default function PricingSection({ services }: { services: Service[] }) {
                             >
                                 <Link href={jadwal().url}>
                                     Pilih paket
-                                    <ArrowRight />
+                                    <ArrowRight aria-hidden="true" />
                                 </Link>
                             </Button>
                         </div>
                         <p className="hidden gap-3 rounded-lg border border-slate-200 bg-page p-5 text-sm leading-normal text-slate-600 md:flex">
-                            <ReceiptText className="size-[22px] shrink-0 text-primary-800" />
+                            <ReceiptText
+                                className="size-[22px] shrink-0 text-primary-800"
+                                aria-hidden="true"
+                            />
                             Bisa klaim asuransi swasta. Kami kirim kuitansi dan
                             laporan medis untuk reimbursement.
                         </p>

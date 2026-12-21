@@ -2,7 +2,6 @@ import { ArrowRight, CircleCheck, Hourglass } from 'lucide-react';
 import Reveal from '@/components/rawela/reveal';
 import SectionHeading from '@/components/rawela/section-heading';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { formatRupiah } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { Service } from '@/types/rawela';
@@ -55,7 +54,7 @@ export default function HowItWorks({ service }: { service: Service }) {
             id="cara-kerja"
             className="scroll-mt-20 bg-white md:scroll-mt-28"
         >
-            <Reveal className="mx-auto flex w-full max-w-[1248px] items-center gap-20 px-5 py-10 md:px-6 md:py-24">
+            <Reveal className="mx-auto flex w-full max-w-site items-center gap-20 px-5 py-10 md:px-6 md:py-24">
                 <div className="flex w-full flex-col gap-5 md:gap-10 lg:w-[480px] lg:shrink-0">
                     <SectionHeading
                         eyebrow="Cara kerja"
@@ -66,7 +65,7 @@ export default function HowItWorks({ service }: { service: Service }) {
                             <li key={s.title} className="flex gap-3.5 md:gap-4">
                                 <span
                                     className={cn(
-                                        'flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-50 font-heading text-[15px] font-bold text-primary-800 md:size-10 md:text-base',
+                                        'flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-50 font-heading text-body-sm font-bold text-primary-800 md:size-10 md:text-base',
                                         i === 0 &&
                                             'md:bg-primary-800 md:text-white',
                                     )}
@@ -93,15 +92,15 @@ export default function HowItWorks({ service }: { service: Service }) {
                 >
                     <div className="flex items-center justify-between gap-4">
                         <div className="flex flex-col gap-1">
-                            <span className="text-[13px] font-medium text-slate-600">
+                            <span className="text-caption font-medium text-slate-600">
                                 Langkah 4 dari 7 · {service.name}
                             </span>
-                            <span className="font-heading text-[22px] font-semibold text-slate-900">
+                            <span className="font-heading text-title font-semibold text-slate-900">
                                 Pilih jadwal kunjungan
                             </span>
                         </div>
                         <Badge variant="warning">
-                            <Hourglass />
+                            <Hourglass aria-hidden="true" />
                             Slot terbatas hari ini
                         </Badge>
                     </div>
@@ -119,7 +118,7 @@ export default function HowItWorks({ service }: { service: Service }) {
                             >
                                 <span
                                     className={cn(
-                                        'text-[13px] font-medium',
+                                        'text-caption font-medium',
                                         d.state === 'selected'
                                             ? 'text-primary-100'
                                             : d.state === 'disabled'
@@ -129,7 +128,7 @@ export default function HowItWorks({ service }: { service: Service }) {
                                 >
                                     {d.name}
                                 </span>
-                                <span className="text-lg font-bold">
+                                <span className="font-heading text-lg font-bold">
                                     {d.num}
                                 </span>
                                 {d.state !== 'disabled' && (
@@ -153,7 +152,7 @@ export default function HowItWorks({ service }: { service: Service }) {
                             <div
                                 key={s.time}
                                 className={cn(
-                                    'flex h-12 flex-1 flex-col items-center justify-center rounded-md text-[15px] font-semibold',
+                                    'flex h-12 flex-1 flex-col items-center justify-center rounded-md text-body-sm font-semibold',
                                     s.state === 'available' &&
                                         'border border-slate-300 bg-white text-slate-900',
                                     s.state === 'selected' &&
@@ -164,7 +163,7 @@ export default function HowItWorks({ service }: { service: Service }) {
                             >
                                 {s.time}
                                 {s.state === 'full' && (
-                                    <span className="text-[13px] leading-none font-medium">
+                                    <span className="text-caption leading-none font-medium">
                                         Penuh
                                     </span>
                                 )}
@@ -183,23 +182,24 @@ export default function HowItWorks({ service }: { service: Service }) {
                                 Perawat luka · 6 tahun · 4,9 (208 ulasan)
                             </span>
                         </div>
-                        <CircleCheck className="size-6 text-primary-800" />
+                        <CircleCheck
+                            className="size-6 text-primary-800"
+                            aria-hidden="true"
+                        />
                     </div>
                     <div className="flex items-center justify-between border-t border-slate-200 pt-4">
                         <div className="flex flex-col gap-0.5">
-                            <span className="text-[13px] font-medium text-slate-600">
+                            <span className="text-caption font-medium text-slate-600">
                                 Total · Sel, 22 Des · 09.00
                             </span>
-                            <span className="font-heading text-[22px] font-bold text-primary-800">
+                            <span className="font-heading text-title font-bold text-primary-800">
                                 {formatRupiah(service.price)}
                             </span>
                         </div>
-                        <Button asChild>
-                            <span>
-                                Lanjut ke pembayaran
-                                <ArrowRight />
-                            </span>
-                        </Button>
+                        <span className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary-800 px-5 font-semibold whitespace-nowrap text-white">
+                            Lanjut ke pembayaran
+                            <ArrowRight className="size-5" aria-hidden="true" />
+                        </span>
                     </div>
                 </div>
             </Reveal>

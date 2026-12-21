@@ -8,7 +8,7 @@ export function sumFees(fees: Fee[]): number {
 
 /** "Sel, 22 Des · 09.00" untuk bar ringkas mobile. */
 export function ringkasWaktu(date: string, time: string): string {
-    return `${formatTanggal(date, { weekday: true }).replace(/ \d{4}$/, '')} · ${formatJam(time, { wib: false })}`;
+    return `${formatTanggal(date, { weekday: true, year: false })} · ${formatJam(time, { wib: false })}`;
 }
 
 const PROMO_CODE = 'SEHAT15';
@@ -30,12 +30,20 @@ export type PromoResult = {
     message: string;
 };
 
+/** Hasil "belum ada promo": dipakai untuk membuang promo saat kode diubah. */
+export const NO_PROMO: PromoResult = { valid: false, discount: 0, message: '' };
+
+/** Baris biaya untuk ringkasan mobile (baris `hideOnMobile` disembunyikan). */
+export function mobileFees(fees: Fee[]): Fee[] {
+    return fees.filter((fee) => !fee.hideOnMobile);
+}
+
 /** Validasi kode promo demo. `discount` positif (potongan), bukan negatif. */
 export function applyPromo(code: string, subtotal: number): PromoResult {
     const normalized = code.trim().toUpperCase();
 
     if (normalized === '') {
-        return { valid: false, discount: 0, message: '' };
+        return NO_PROMO;
     }
 
     if (normalized === PROMO_CODE) {

@@ -1,5 +1,6 @@
 import { Head } from '@inertiajs/react';
 import { useState } from 'react';
+import AdminTable, { td } from '@/components/rawela/admin/admin-table';
 import EmptyState from '@/components/rawela/admin/empty-state';
 import FilterTabs from '@/components/rawela/admin/filter-tabs';
 import RevenueChart from '@/components/rawela/admin/revenue-chart';
@@ -8,7 +9,6 @@ import { Badge } from '@/components/ui/badge';
 import AdminLayout from '@/layouts/admin-layout';
 import { countBy, filterTransactions } from '@/lib/admin';
 import { formatRupiah, formatTanggal } from '@/lib/format';
-import { cn } from '@/lib/utils';
 import type {
     AdminPayout,
     AdminStat,
@@ -36,20 +36,14 @@ const txBadge: Record<
     failed: { label: 'Gagal', tone: 'danger' },
 };
 
-const th = 'px-4 py-3 text-left text-[13px] font-semibold text-slate-600';
-const td = 'px-4 text-sm';
 const juta = (n: number) => `${(n / 1_000_000).toFixed(1).replace('.', ',')}`;
-const scroller =
-    'overflow-x-auto rounded-b-lg outline-none focus-visible:ring-4 focus-visible:ring-blue-500/40';
 
 export default function AdminKeuangan({
-    user,
     stats,
     revenue,
     transactions,
     payouts,
 }: {
-    user: { name: string; subtitle: string };
     stats: AdminStat[];
     revenue: ChartBar[];
     transactions: AdminTransaction[];
@@ -61,16 +55,12 @@ export default function AdminKeuangan({
     const total = revenue.reduce((sum, b) => sum + b.amount, 0);
 
     return (
-        <AdminLayout user={user} title="Keuangan" active="keuangan">
+        <AdminLayout
+            title="Keuangan"
+            subtitle="Ringkasan Desember 2026"
+            active="keuangan"
+        >
             <Head title="Keuangan" />
-            <div className="flex flex-col gap-1">
-                <h1 className="hidden font-heading text-[28px] leading-tight font-bold text-slate-900 lg:block">
-                    Keuangan
-                </h1>
-                <p className="text-[15px] text-slate-600">
-                    Ringkasan Desember 2026
-                </p>
-            </div>
 
             <div className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {stats.map((s) => (
@@ -113,83 +103,56 @@ export default function AdminKeuangan({
                         onReset={() => setStatus('all')}
                     />
                 ) : (
-                    <div
-                        role="region"
-                        aria-label="Tabel transaksi"
-                        tabIndex={0}
-                        className={scroller}
+                    <AdminTable
+                        label="Tabel transaksi"
+                        caption={`Daftar transaksi, ${rows.length} ditampilkan`}
+                        minWidth="min-w-[800px]"
+                        columns={[
+                            'Tanggal',
+                            'Kode',
+                            'Pasien',
+                            'Metode',
+                            'Status',
+                            { label: 'Jumlah', right: true },
+                        ]}
                     >
-                        <table className="w-full min-w-[800px] border-collapse">
-                            <caption className="sr-only">
-                                Daftar transaksi, {rows.length} ditampilkan
-                            </caption>
-                            <thead className="bg-slate-50">
-                                <tr>
-                                    <th scope="col" className={th}>
-                                        Tanggal
-                                    </th>
-                                    <th scope="col" className={th}>
-                                        Kode
-                                    </th>
-                                    <th scope="col" className={th}>
-                                        Pasien
-                                    </th>
-                                    <th scope="col" className={th}>
-                                        Metode
-                                    </th>
-                                    <th scope="col" className={th}>
-                                        Status
-                                    </th>
-                                    <th
-                                        scope="col"
-                                        className={cn(th, 'text-right')}
-                                    >
-                                        Jumlah
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {rows.map((t) => (
-                                    <tr
-                                        key={t.code}
-                                        className="h-14 border-t border-slate-200"
-                                    >
-                                        <td
-                                            className={`${td} whitespace-nowrap text-slate-600`}
-                                        >
-                                            {formatTanggal(t.date)}
-                                        </td>
-                                        <th
-                                            scope="row"
-                                            className={`${td} text-left font-semibold whitespace-nowrap text-slate-900`}
-                                        >
-                                            #{t.code}
-                                        </th>
-                                        <td className={`${td} text-slate-900`}>
-                                            {t.patient}
-                                        </td>
-                                        <td
-                                            className={`${td} whitespace-nowrap text-slate-900`}
-                                        >
-                                            {t.method}
-                                        </td>
-                                        <td className={td}>
-                                            <Badge
-                                                variant={txBadge[t.status].tone}
-                                            >
-                                                {txBadge[t.status].label}
-                                            </Badge>
-                                        </td>
-                                        <td
-                                            className={`${td} text-right font-semibold whitespace-nowrap text-slate-900`}
-                                        >
-                                            {formatRupiah(t.amount)}
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
+                        {rows.map((t) => (
+                            <tr
+                                key={t.code}
+                                className="h-14 border-t border-slate-200"
+                            >
+                                <td
+                                    className={`${td} whitespace-nowrap text-slate-600`}
+                                >
+                                    {formatTanggal(t.date)}
+                                </td>
+                                <th
+                                    scope="row"
+                                    className={`${td} text-left font-semibold whitespace-nowrap text-slate-900`}
+                                >
+                                    #{t.code}
+                                </th>
+                                <td className={`${td} text-slate-900`}>
+                                    {t.patient}
+                                </td>
+                                <td
+                                    className={`${td} whitespace-nowrap text-slate-900`}
+                                >
+                                    {t.method}
+                                </td>
+                                <td className={td}>
+                                    <Badge variant={txBadge[t.status].tone}>
+                                        {txBadge[t.status].label}
+                                    </Badge>
+                                </td>
+                                <td
+                                    className={`${td} text-right font-semibold whitespace-nowrap text-slate-900`}
+                                >
+                                    {formatRupiah(t.amount)}
+                                </td>
+                            </tr>
+                        ))}
+                    </AdminTable>
                 )}
             </section>
 
@@ -203,78 +166,50 @@ export default function AdminKeuangan({
                 >
                     Pembayaran ke tenaga medis
                 </h2>
-                <div
-                    role="region"
-                    aria-label="Tabel pembayaran tenaga medis"
-                    tabIndex={0}
-                    className={scroller}
+                <AdminTable
+                    label="Tabel pembayaran tenaga medis"
+                    caption="Pembayaran ke tenaga medis bulan ini"
+                    minWidth="min-w-[640px]"
+                    columns={[
+                        'Tenaga medis',
+                        { label: 'Kunjungan', right: true },
+                        { label: 'Jumlah', right: true },
+                        'Status',
+                    ]}
                 >
-                    <table className="w-full min-w-[640px] border-collapse">
-                        <caption className="sr-only">
-                            Pembayaran ke tenaga medis bulan ini
-                        </caption>
-                        <thead className="bg-slate-50">
-                            <tr>
-                                <th scope="col" className={th}>
-                                    Tenaga medis
-                                </th>
-                                <th
-                                    scope="col"
-                                    className={cn(th, 'text-right')}
+                    {payouts.map((p) => (
+                        <tr
+                            key={p.nurse}
+                            className="h-14 border-t border-slate-200"
+                        >
+                            <th
+                                scope="row"
+                                className={`${td} text-left font-semibold whitespace-nowrap text-slate-900`}
+                            >
+                                {p.nurse}
+                            </th>
+                            <td className={`${td} text-right text-slate-900`}>
+                                {p.visits}
+                            </td>
+                            <td
+                                className={`${td} text-right font-semibold whitespace-nowrap text-slate-900`}
+                            >
+                                {formatRupiah(p.amount)}
+                            </td>
+                            <td className={td}>
+                                <Badge
+                                    variant={
+                                        p.status === 'paid' ? 'success' : 'info'
+                                    }
                                 >
-                                    Kunjungan
-                                </th>
-                                <th
-                                    scope="col"
-                                    className={cn(th, 'text-right')}
-                                >
-                                    Jumlah
-                                </th>
-                                <th scope="col" className={th}>
-                                    Status
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {payouts.map((p) => (
-                                <tr
-                                    key={p.nurse}
-                                    className="h-14 border-t border-slate-200"
-                                >
-                                    <th
-                                        scope="row"
-                                        className={`${td} text-left font-semibold whitespace-nowrap text-slate-900`}
-                                    >
-                                        {p.nurse}
-                                    </th>
-                                    <td
-                                        className={`${td} text-right text-slate-900`}
-                                    >
-                                        {p.visits}
-                                    </td>
-                                    <td
-                                        className={`${td} text-right font-semibold whitespace-nowrap text-slate-900`}
-                                    >
-                                        {formatRupiah(p.amount)}
-                                    </td>
-                                    <td className={td}>
-                                        <Badge
-                                            variant={
-                                                p.status === 'paid'
-                                                    ? 'success'
-                                                    : 'info'
-                                            }
-                                        >
-                                            {p.status === 'paid'
-                                                ? 'Sudah dibayar'
-                                                : 'Terjadwal'}
-                                        </Badge>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
+                                    {p.status === 'paid'
+                                        ? 'Sudah dibayar'
+                                        : 'Terjadwal'}
+                                </Badge>
+                            </td>
+                        </tr>
+                    ))}
+                </AdminTable>
             </section>
         </AdminLayout>
     );

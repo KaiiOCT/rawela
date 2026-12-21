@@ -1,13 +1,13 @@
 import { home } from '@/routes';
 import { Link } from '@inertiajs/react';
-import { ArrowLeft, Headset } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import type { ReactNode } from 'react';
-import AppLogo from '@/components/app-logo';
 import BookingStepper, {
     bookingSteps,
 } from '@/components/rawela/booking/booking-stepper';
+import HelpTopBar from '@/components/rawela/booking/help-top-bar';
 import SummaryCard from '@/components/rawela/booking/summary-card';
-import { Button } from '@/components/ui/button';
+import SkipLink from '@/components/rawela/skip-link';
 import { feesWithDiscount, sumFees } from '@/lib/booking';
 import { formatRupiah } from '@/lib/format';
 import type { BookingSummary } from '@/types/rawela';
@@ -40,32 +40,11 @@ export default function BookingLayout({
 
     return (
         <div className="min-h-screen bg-slate-50 pb-40 lg:pb-0">
+            <SkipLink />
             {/* Desktop: top bar + stepper */}
-            <header className="hidden border-b border-slate-200 bg-white lg:block">
-                <div className="mx-auto flex max-w-[1440px] items-center justify-between px-12 py-[18px] xl:px-[120px]">
-                    <Link
-                        href={home().url}
-                        className="flex items-center gap-1"
-                        aria-label="Rawela, ke beranda"
-                    >
-                        <AppLogo />
-                    </Link>
-                    <div className="flex items-center gap-6">
-                        <span className="flex items-center gap-2 text-sm text-slate-600">
-                            <Headset
-                                className="size-[18px]"
-                                aria-hidden="true"
-                            />
-                            Butuh bantuan? 0811-2233-4455
-                        </span>
-                        <Button asChild variant="outline" size="sm">
-                            <Link href={home().url}>Simpan &amp; keluar</Link>
-                        </Button>
-                    </div>
-                </div>
-            </header>
+            <HelpTopBar actionLabel="Keluar" actionHref={home().url} />
             <div className="hidden border-b border-slate-200 bg-white lg:block">
-                <div className="mx-auto max-w-[1440px] px-12 py-6 xl:px-[120px]">
+                <div className="mx-auto max-w-app px-12 py-6 xl:px-page-x">
                     <BookingStepper step={step} />
                 </div>
             </div>
@@ -76,14 +55,14 @@ export default function BookingLayout({
                     <Link
                         href={mobileBackHref}
                         aria-label="Kembali"
-                        className="flex size-11 items-center justify-center rounded-full text-slate-900 transition-colors hover:bg-slate-100 focus-visible:ring-4 focus-visible:ring-blue-500/40 focus-visible:outline-none"
+                        className="flex size-11 items-center justify-center rounded-full text-slate-900 focus-ring transition-colors hover:bg-slate-100 focus-visible:outline-none"
                     >
                         <ArrowLeft className="size-[22px]" aria-hidden="true" />
                     </Link>
-                    <h1 className="flex-1 font-heading text-[17px] font-semibold text-slate-900">
+                    <h1 className="flex-1 font-heading text-body-lg font-semibold text-slate-900">
                         {mobileTitle}
                     </h1>
-                    <p className="pr-2 text-[13px] font-medium text-slate-600">
+                    <p className="pr-2 text-caption font-medium text-slate-600">
                         Langkah {step} / {bookingSteps.length}
                     </p>
                 </div>
@@ -104,8 +83,12 @@ export default function BookingLayout({
                 </div>
             </header>
 
-            <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 pt-4 pb-6 lg:flex-row lg:gap-8 lg:px-12 lg:pt-10 lg:pb-24 xl:px-[120px]">
-                <main className="flex min-w-0 flex-1 flex-col gap-4 lg:gap-6">
+            <div className="mx-auto flex max-w-app flex-col gap-8 px-5 pt-4 pb-6 lg:flex-row lg:px-12 lg:pt-10 lg:pb-24 xl:px-page-x">
+                <main
+                    id="konten"
+                    tabIndex={-1}
+                    className="flex min-w-0 flex-1 flex-col gap-4 outline-none lg:gap-6"
+                >
                     {children}
                 </main>
                 <aside
@@ -119,7 +102,7 @@ export default function BookingLayout({
             </div>
 
             {/* Mobile: bar bawah (ringkasan ringkas + aksi) */}
-            <div className="fixed inset-x-0 bottom-0 z-40 flex flex-col gap-3 border-t border-slate-200 bg-white px-4 pt-3 pb-5 shadow-lg lg:hidden">
+            <div className="fixed inset-x-0 bottom-0 z-40 flex flex-col gap-3 border-t border-slate-200 bg-white px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-lg lg:hidden">
                 <div className="flex items-center justify-between gap-3">
                     <span className="text-sm text-slate-700">
                         {mobileBarCaption}

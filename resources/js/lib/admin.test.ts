@@ -1,7 +1,6 @@
 import { expect, test } from 'vite-plus/test';
 import {
     countBy,
-    countByStatus,
     filterNurses,
     filterOrders,
     filterPatients,
@@ -45,9 +44,9 @@ test('filterOrders: status dan kata kunci tak peka huruf besar', () => {
     expect(filterOrders(orders, 'paid', 'budi')).toEqual([]);
 });
 
-test('countByStatus: all + per status', () => {
-    expect(countByStatus(orders)).toMatchObject({ all: 3, paid: 2, done: 1 });
-    expect(countByStatus([]).all).toBe(0);
+test('countBy pesanan: all + per status', () => {
+    expect(countBy(orders)).toMatchObject({ all: 3, paid: 2, done: 1 });
+    expect(countBy([]).all).toBe(0);
 });
 
 test('visitsForDay: urut jam, tidak mengubah input', () => {

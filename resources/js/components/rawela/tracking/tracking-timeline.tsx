@@ -102,7 +102,7 @@ export default function TrackingTimeline({
                                     {step.description}
                                 </p>
                                 {step.state === 'current' && step.time && (
-                                    <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-info-bg px-2.5 text-[13px] font-semibold text-info">
+                                    <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-info-bg px-2.5 text-caption font-semibold text-info">
                                         <Navigation
                                             className="size-3.5"
                                             aria-hidden="true"

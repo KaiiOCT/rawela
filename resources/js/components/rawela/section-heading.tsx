@@ -18,11 +18,11 @@ export default function SectionHeading({
                     {eyebrow}
                 </span>
             )}
-            <h2 className="font-heading text-[26px] leading-[1.25] font-bold text-slate-900 md:text-4xl md:leading-[1.2]">
+            <h2 className="font-heading text-heading-sm leading-[1.25] font-bold text-slate-900 md:text-4xl md:leading-[1.2]">
                 {title}
             </h2>
             {description && (
-                <p className="max-w-2xl leading-[1.55] text-slate-600 md:text-[17px]">
+                <p className="max-w-2xl leading-[1.55] text-slate-600 md:text-body-lg">
                     {description}
                 </p>
             )}

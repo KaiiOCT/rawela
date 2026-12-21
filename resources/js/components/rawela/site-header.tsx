@@ -8,19 +8,17 @@ import {
     Sheet,
     SheetContent,
     SheetClose,
+    SheetDescription,
     SheetTitle,
     SheetTrigger,
 } from '@/components/ui/sheet';
 
-type NavItem = { label: string; href?: string };
+type NavItem = { label: string; href: string };
 
-// Tanpa href = belum ada tujuan; tampil sebagai teks biasa.
 export const navItems: NavItem[] = [
     { label: 'Layanan', href: '/#layanan' },
     { label: 'Tenaga medis', href: '/#tenaga-medis' },
     { label: 'Paket & harga', href: '/#harga' },
-    { label: 'Area layanan' },
-    { label: 'Artikel' },
 ];
 
 export default function SiteHeader() {
@@ -36,30 +34,21 @@ export default function SiteHeader() {
                 </Link>
 
                 <nav
-                    className="hidden items-center gap-8 md:flex"
+                    className="hidden items-center gap-8 lg:flex"
                     aria-label="Utama"
                 >
-                    {navItems.map((item) =>
-                        item.href ? (
-                            <a
-                                key={item.label}
-                                href={item.href}
-                                className="text-[15px] font-medium text-slate-900 transition-colors duration-200 hover:text-primary-800"
-                            >
-                                {item.label}
-                            </a>
-                        ) : (
-                            <span
-                                key={item.label}
-                                className="text-[15px] font-medium text-slate-900"
-                            >
-                                {item.label}
-                            </span>
-                        ),
-                    )}
+                    {navItems.map((item) => (
+                        <a
+                            key={item.label}
+                            href={item.href}
+                            className="text-body-sm font-medium text-slate-900 transition-colors duration-200 hover:text-primary-800"
+                        >
+                            {item.label}
+                        </a>
+                    ))}
                 </nav>
 
-                <div className="hidden items-center gap-2 md:flex">
+                <div className="hidden items-center gap-2 lg:flex">
                     <Button asChild variant="ghost">
                         <Link href={masuk().url}>Masuk</Link>
                     </Button>
@@ -73,37 +62,31 @@ export default function SiteHeader() {
                         <Button
                             variant="ghost"
                             size="icon"
-                            className="md:hidden"
+                            className="lg:hidden"
                             aria-label="Buka menu"
                         >
-                            <Menu className="size-6" />
+                            <Menu className="size-6" aria-hidden="true" />
                         </Button>
                     </SheetTrigger>
                     <SheetContent side="right" className="w-72 gap-0 p-6">
                         <SheetTitle className="sr-only">Menu</SheetTitle>
+                        <SheetDescription className="sr-only">
+                            Navigasi utama Rawela
+                        </SheetDescription>
                         <nav
                             className="mt-8 flex flex-col"
                             aria-label="Menu seluler"
                         >
-                            {navItems.map((item) =>
-                                item.href ? (
-                                    <SheetClose asChild key={item.label}>
-                                        <a
-                                            href={item.href}
-                                            className="py-3 text-base font-medium text-slate-900"
-                                        >
-                                            {item.label}
-                                        </a>
-                                    </SheetClose>
-                                ) : (
-                                    <span
-                                        key={item.label}
+                            {navItems.map((item) => (
+                                <SheetClose asChild key={item.label}>
+                                    <a
+                                        href={item.href}
                                         className="py-3 text-base font-medium text-slate-900"
                                     >
                                         {item.label}
-                                    </span>
-                                ),
-                            )}
+                                    </a>
+                                </SheetClose>
+                            ))}
                         </nav>
                         <div className="mt-6 flex flex-col gap-3">
                             <Button asChild variant="outline">

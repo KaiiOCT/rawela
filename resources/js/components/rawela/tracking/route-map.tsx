@@ -1,4 +1,4 @@
-import { House, LocateFixed, Minus, Plus } from 'lucide-react';
+import { House } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 type Block = {
@@ -121,9 +121,6 @@ function HomePin({ cx, cy, r }: { cx: number; cy: number; r: number }) {
     );
 }
 
-const mapButton =
-    'flex size-11 items-center justify-center text-slate-900 transition-colors duration-200 ease-out hover:bg-slate-100 focus-visible:ring-4 focus-visible:ring-blue-500/40 focus-visible:outline-none';
-
 /**
  * Peta ilustrasi (bukan peta sungguhan). Gambar `aria-hidden`; padanan teksnya
  * (ETA, jarak, alamat) ada di kartu ETA desktop dan sheet mobile.
@@ -160,7 +157,7 @@ export default function RouteMap({
                     <text
                         x={182}
                         y={172}
-                        className="fill-success font-sans text-[13px] font-medium"
+                        className="fill-success font-sans text-caption font-medium"
                     >
                         Taman Langsat
                     </text>
@@ -213,7 +210,7 @@ export default function RouteMap({
                         <text
                             x={384}
                             y={130}
-                            className="fill-slate-900 font-sans text-[13px] font-semibold"
+                            className="fill-slate-900 font-sans text-caption font-semibold"
                         >
                             Rumah pasien
                         </text>
@@ -230,37 +227,13 @@ export default function RouteMap({
                 </svg>
 
                 <div className="absolute top-6 left-6 flex flex-col gap-1 rounded-lg bg-white px-5 py-4 shadow-xl shadow-slate-900/10">
-                    <p className="text-[13px] font-medium text-slate-600">
+                    <p className="text-caption font-medium text-slate-600">
                         Perkiraan tiba
                     </p>
-                    <p className="font-heading text-[28px] leading-tight font-bold text-slate-900">
+                    <p className="font-heading text-heading leading-tight font-bold text-slate-900">
                         {eta}
                     </p>
-                    <p className="text-[13px] text-slate-600">{route}</p>
-                </div>
-
-                <div className="absolute right-6 bottom-6 flex flex-col divide-y divide-slate-300 overflow-hidden rounded-md border border-slate-300 bg-white">
-                    <button
-                        type="button"
-                        aria-label="Perbesar peta"
-                        className={mapButton}
-                    >
-                        <Plus className="size-5" aria-hidden="true" />
-                    </button>
-                    <button
-                        type="button"
-                        aria-label="Perkecil peta"
-                        className={mapButton}
-                    >
-                        <Minus className="size-5" aria-hidden="true" />
-                    </button>
-                    <button
-                        type="button"
-                        aria-label="Pusatkan ke perawat"
-                        className={mapButton}
-                    >
-                        <LocateFixed className="size-5" aria-hidden="true" />
-                    </button>
+                    <p className="text-caption text-slate-600">{route}</p>
                 </div>
             </div>
 
@@ -291,13 +264,6 @@ export default function RouteMap({
                     <HomePin cx={272} cy={68} r={20} />
                     <NursePin cx={96} cy={210} r={20} initials={initials} />
                 </svg>
-                <button
-                    type="button"
-                    aria-label="Pusatkan ke perawat"
-                    className="absolute right-3 bottom-3 flex size-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-900 shadow-md transition-colors duration-200 ease-out hover:bg-slate-100 focus-visible:ring-4 focus-visible:ring-blue-500/40 focus-visible:outline-none"
-                >
-                    <LocateFixed className="size-5" aria-hidden="true" />
-                </button>
             </div>
         </>
     );

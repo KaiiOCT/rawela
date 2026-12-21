@@ -1,10 +1,9 @@
 import { dashboard as akunDashboard } from '@/routes/akun';
-import { tracking } from '@/routes';
+import { masuk, tracking } from '@/routes';
 import { jadwal, pembayaran } from '@/routes/booking';
 import { Head, Link } from '@inertiajs/react';
 import {
     ArrowRight,
-    Bell,
     CalendarDays,
     CalendarPlus,
     ChevronRight,
@@ -12,8 +11,8 @@ import {
     Headset,
     History,
     Home,
+    LogOut,
     Plus,
-    UserRound,
     Users,
     Wallet,
 } from 'lucide-react';
@@ -22,14 +21,22 @@ import type { ReactNode } from 'react';
 import VisitStatusBadge from '@/components/rawela/dashboard/visit-status-badge';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { HELP_HREF } from '@/lib/contact';
 import { useInitials } from '@/hooks/use-initials';
 import DashboardLayout from '@/layouts/dashboard-layout';
-import { formatJam, formatTanggal } from '@/lib/format';
-import type { NavItem, Patient, Visit } from '@/types/rawela';
+import {
+    formatJam,
+    formatTanggal,
+    hariSingkat,
+    nurseInitials,
+    sapaan,
+} from '@/lib/format';
+import type { DashboardUser, NavItem, Patient, Visit } from '@/types/rawela';
 
 type Props = {
-    user: { name: string; subtitle: string };
+    user: DashboardUser;
     dateLine: string;
+    hour: number; // jam WIB dari server, untuk sapaan
     activeVisit: Visit | null;
     upcoming: Visit[];
     patients: Patient[];
@@ -44,36 +51,17 @@ const nav: NavItem[] = [
         href: tracking().url,
         badge: '2',
     },
-    { label: 'Riwayat', icon: History },
-    { label: 'Pasien', icon: Users, badge: '2' },
-    { label: 'Profil', icon: UserRound },
+    { label: 'Riwayat', icon: History, href: '#riwayat' },
+    { label: 'Pasien', icon: Users, href: '#pasien', badge: '2' },
 ];
 
 const mobileTabs: NavItem[] = [
     { label: 'Beranda', icon: Home, href: akunDashboard().url, active: true },
     { label: 'Pesanan', icon: CalendarDays, href: tracking().url },
-    { label: 'Riwayat', icon: History },
-    { label: 'Profil', icon: UserRound },
+    { label: 'Riwayat', icon: History, href: '#riwayat' },
 ];
 
-const HARI = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
-
 const cardClass = 'flex flex-col gap-4 rounded-lg bg-white p-5 lg:p-6';
-
-/** Nama perawat/dokter tanpa gelar depan dan belakang: "Ners Budi Santoso, S.Kep" → "Budi Santoso". */
-function nurseInitials(name: string) {
-    const words = name
-        .split(',')[0]
-        .replace(/^(Ners|dr\.)\s+/i, '')
-        .split(/\s+/)
-        .filter(Boolean);
-
-    const last = words[words.length - 1] ?? '';
-
-    return (
-        (words[0]?.[0] ?? '') + (words.length > 1 ? last[0] : '')
-    ).toUpperCase();
-}
 
 function SectionHead({
     id,
@@ -88,7 +76,7 @@ function SectionHead({
         <div className="flex items-center justify-between gap-3">
             <h2
                 id={id}
-                className="font-heading text-[17px] font-semibold text-slate-900 lg:text-lg"
+                className="font-heading text-body-lg font-semibold text-slate-900 lg:text-lg"
             >
                 {title}
             </h2>
@@ -112,16 +100,27 @@ const orderButton = (
     </Button>
 );
 
-function SeeAll({ label = 'Lihat semua' }: { label?: string }) {
+function SeeAll({
+    href,
+    label = 'Lihat semua',
+}: {
+    href: string;
+    label?: string;
+}) {
     return (
         <Button
-            type="button"
+            asChild
             variant="ghost"
             size="sm"
-            className="-mr-2 h-11 lg:h-9"
+            className="-mr-2 h-11 text-primary-700 lg:h-9"
         >
-            {label}
-            <ArrowRight className="size-4 max-lg:hidden" aria-hidden="true" />
+            <a href={href}>
+                {label}
+                <ArrowRight
+                    className="size-4 max-lg:hidden"
+                    aria-hidden="true"
+                />
+            </a>
         </Button>
     );
 }
@@ -171,11 +170,11 @@ function ActiveVisit({ visit }: { visit: Visit | null }) {
                         Kunjungan hari ini
                         <span className="max-lg:hidden"> · #{visit.code}</span>
                     </p>
-                    <p className="font-heading text-lg leading-snug font-bold text-white lg:text-[26px]">
+                    <p className="font-heading text-lg leading-snug font-bold text-white lg:text-heading-sm">
                         {visit.eta}
                         <span className="max-lg:hidden"> lagi</span>
                     </p>
-                    <p className="text-[13px] text-primary-100 lg:text-[15px]">
+                    <p className="text-caption text-primary-100 lg:text-body-sm">
                         {visit.service} ·{' '}
                         <span className="lg:hidden">{shortPatient}</span>
                         <span className="max-lg:hidden">{visit.patient}</span>
@@ -207,7 +206,7 @@ function QuickActions() {
         { label: 'Pesan', icon: CalendarPlus, href: jadwal().url },
         { label: 'Riwayat', icon: History, href: '#riwayat' },
         { label: 'Pasien', icon: Users, href: '#pasien' },
-        { label: 'Bantuan', icon: Headset, href: 'tel:081122334455' },
+        { label: 'Bantuan', icon: Headset, href: HELP_HREF },
     ];
 
     return (
@@ -219,7 +218,7 @@ function QuickActions() {
                 <a
                     key={label}
                     href={href}
-                    className="flex min-h-11 flex-col items-center gap-2 rounded-lg text-[13px] font-medium text-slate-900 outline-none focus-visible:ring-4 focus-visible:ring-blue-500/40"
+                    className="flex min-h-11 flex-col items-center gap-2 rounded-lg text-caption font-medium text-slate-900 focus-ring outline-none"
                 >
                     <span className="flex size-14 items-center justify-center rounded-lg bg-white">
                         <Icon
@@ -243,7 +242,7 @@ function Upcoming({ visits }: { visits: Visit[] }) {
             <SectionHead
                 id="mendatang"
                 title="Kunjungan mendatang"
-                action={<SeeAll />}
+                action={<SeeAll href="#riwayat" />}
             />
             {visits.length === 0 ? (
                 <EmptyState
@@ -253,8 +252,7 @@ function Upcoming({ visits }: { visits: Visit[] }) {
             ) : (
                 <ul className="flex flex-col gap-3 lg:gap-1">
                     {visits.map((v) => {
-                        const day =
-                            HARI[new Date(`${v.date}T00:00:00Z`).getUTCDay()];
+                        const day = hariSingkat(v.date);
                         const num = Number(v.date.split('-')[2]);
 
                         return (
@@ -263,10 +261,10 @@ function Upcoming({ visits }: { visits: Visit[] }) {
                                 className="flex items-start gap-4 rounded-md bg-white p-4 lg:bg-transparent lg:px-0"
                             >
                                 <div className="flex h-[60px] w-14 shrink-0 flex-col items-center justify-center rounded-md bg-primary-50 text-primary-800">
-                                    <span className="text-[13px] font-medium">
+                                    <span className="text-caption font-medium">
                                         {day}
                                     </span>
-                                    <span className="font-heading text-[22px] leading-none font-bold">
+                                    <span className="font-heading text-title leading-none font-bold">
                                         {num}
                                     </span>
                                 </div>
@@ -332,20 +330,7 @@ function Patients({ patients }: { patients: Patient[] }) {
             aria-labelledby="pasien-saya"
             className={`${cardClass} w-full scroll-mt-20 max-lg:bg-transparent max-lg:p-0 lg:w-[420px] lg:shrink-0`}
         >
-            <SectionHead
-                id="pasien-saya"
-                title="Pasien saya"
-                action={
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        className="-mr-2 h-11 lg:hidden"
-                    >
-                        Kelola
-                    </Button>
-                }
-            />
+            <SectionHead id="pasien-saya" title="Pasien saya" />
             {patients.length === 0 ? (
                 <EmptyState text="Belum ada pasien tersimpan." />
             ) : (
@@ -353,11 +338,11 @@ function Patients({ patients }: { patients: Patient[] }) {
                     {patients.map((p) => (
                         <li
                             key={p.id}
-                            className="flex items-center gap-3.5 rounded-lg bg-white p-3 lg:p-3"
+                            className="flex items-center gap-3.5 rounded-lg bg-white p-3"
                         >
                             <span
                                 aria-hidden="true"
-                                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-700"
+                                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-slate-100 font-heading text-sm font-bold text-slate-700"
                             >
                                 {getInitials(p.name)}
                             </span>
@@ -384,12 +369,14 @@ function Patients({ patients }: { patients: Patient[] }) {
                 </ul>
             )}
             <Button
-                type="button"
+                asChild
                 variant="outline"
                 className="self-start max-lg:hidden"
             >
-                <Plus aria-hidden="true" />
-                Tambah pasien
+                <Link href={jadwal().url}>
+                    <Plus aria-hidden="true" />
+                    Tambah pasien
+                </Link>
             </Button>
         </section>
     );
@@ -402,15 +389,7 @@ function HistoryList({ visits }: { visits: Visit[] }) {
             aria-labelledby="riwayat-kunjungan"
             className={`${cardClass} scroll-mt-20 max-lg:bg-transparent max-lg:p-0`}
         >
-            <SectionHead
-                id="riwayat-kunjungan"
-                title="Riwayat kunjungan"
-                action={
-                    visits.length > 0 ? (
-                        <SeeAll label="Lihat semua riwayat" />
-                    ) : undefined
-                }
-            />
+            <SectionHead id="riwayat-kunjungan" title="Riwayat kunjungan" />
             {visits.length === 0 ? (
                 <EmptyState
                     text="Belum ada riwayat kunjungan."
@@ -426,7 +405,7 @@ function HistoryList({ visits }: { visits: Visit[] }) {
                             <p className="text-sm font-medium text-slate-600 lg:w-[140px] lg:shrink-0">
                                 {formatTanggal(v.date)}
                             </p>
-                            <p className="font-heading text-[15px] font-semibold text-slate-900 lg:w-[200px] lg:shrink-0">
+                            <p className="font-heading text-body-sm font-semibold text-slate-900 lg:w-[200px] lg:shrink-0">
                                 {v.service}
                             </p>
                             <p className="text-sm text-slate-600 lg:min-w-0 lg:flex-1">
@@ -434,20 +413,8 @@ function HistoryList({ visits }: { visits: Visit[] }) {
                                     .filter(Boolean)
                                     .join(' · ')}
                             </p>
-                            <div className="flex items-center justify-between gap-3 lg:contents">
+                            <div className="flex lg:w-[150px] lg:justify-end">
                                 <VisitStatusBadge status={v.status} />
-                                <div className="lg:flex lg:w-[150px] lg:justify-end">
-                                    <Button
-                                        type="button"
-                                        variant="ghost"
-                                        size="sm"
-                                        className="h-11 lg:h-9"
-                                    >
-                                        {v.reviewed
-                                            ? 'Lihat laporan'
-                                            : 'Beri ulasan'}
-                                    </Button>
-                                </div>
                             </div>
                         </li>
                     ))}
@@ -460,53 +427,47 @@ function HistoryList({ visits }: { visits: Visit[] }) {
 export default function Dashboard({
     user,
     dateLine,
+    hour,
     activeVisit,
     upcoming,
     patients,
     history,
 }: Props) {
     const firstName = user.name.split(' ')[0];
+    const greeting = sapaan(hour);
 
     return (
         <DashboardLayout
             nav={nav}
             user={user}
-            greeting="Selamat pagi,"
+            greeting={`${greeting},`}
             mobileTabs={mobileTabs}
+            logout={{ href: masuk().url }}
             headerAction={
-                <button
-                    type="button"
-                    aria-label="Notifikasi"
-                    className="relative flex size-11 shrink-0 items-center justify-center rounded-full text-slate-900 transition-colors duration-200 ease-out outline-none hover:bg-slate-100 focus-visible:ring-4 focus-visible:ring-blue-500/40"
+                // Bar tab mobile tidak memuat sidebar, jadi "Keluar" ada di header.
+                <Link
+                    href={masuk().url}
+                    aria-label="Keluar"
+                    className="flex size-11 shrink-0 items-center justify-center rounded-full text-slate-900 focus-ring transition-colors duration-200 ease-out outline-none hover:bg-slate-100"
                 >
-                    <Bell className="size-5" aria-hidden="true" />
-                    <span className="absolute top-2.5 right-2.5 size-2 rounded-full bg-danger-solid" />
-                </button>
+                    <LogOut className="size-5" aria-hidden="true" />
+                </Link>
             }
         >
             <Head title="Dashboard" />
             <div className="hidden items-center justify-between gap-4 lg:flex">
                 <div className="flex flex-col gap-1">
-                    <h1 className="font-heading text-[32px] leading-tight font-bold text-slate-900">
-                        Selamat pagi, {firstName}
+                    <h1 className="font-heading text-heading leading-tight font-bold text-slate-900">
+                        {greeting}, {firstName}
                     </h1>
                     <p className="text-base text-slate-600">{dateLine}</p>
                 </div>
-                <div className="flex items-center gap-3">
-                    <button
-                        type="button"
-                        aria-label="Notifikasi"
-                        className="flex size-11 items-center justify-center rounded-full bg-white text-slate-900 transition-colors duration-200 ease-out outline-none hover:bg-slate-100 focus-visible:ring-4 focus-visible:ring-blue-500/40"
-                    >
-                        <Bell className="size-5" aria-hidden="true" />
-                    </button>
-                    <Button asChild>
-                        <Link href={jadwal().url}>
-                            Pesan kunjungan
-                            <ArrowRight aria-hidden="true" />
-                        </Link>
-                    </Button>
-                </div>
+                <Button asChild>
+                    <Link href={jadwal().url}>
+                        Pesan kunjungan
+                        <ArrowRight aria-hidden="true" />
+                    </Link>
+                </Button>
             </div>
 
             <ActiveVisit visit={activeVisit} />

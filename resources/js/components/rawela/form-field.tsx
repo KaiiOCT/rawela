@@ -1,3 +1,4 @@
+import { Children, cloneElement, isValidElement } from 'react';
 import type { ReactNode } from 'react';
 import InputError from '@/components/input-error';
 import { Label } from '@/components/ui/label';
@@ -32,11 +33,24 @@ export default function FormField({
                     </span>
                 )}
             </Label>
-            {children}
+            {Children.map(children, (child) =>
+                // Hanya kontrol dengan id yang sama; elemen pendamping (mis. penghitung) tidak disentuh.
+                required &&
+                isValidElement<{ id?: string; 'aria-required'?: boolean }>(
+                    child,
+                ) &&
+                child.props.id === id
+                    ? cloneElement(child, {
+                          'aria-required': true,
+                      })
+                    : child,
+            )}
             {error ? (
                 <InputError id={`${id}-error`} message={error} />
             ) : (
-                helper && <p className="text-[13px] text-slate-500">{helper}</p>
+                helper && (
+                    <p className="text-caption text-slate-500">{helper}</p>
+                )
             )}
         </div>
     );

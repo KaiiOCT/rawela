@@ -18,7 +18,7 @@ export default function FilterTabs<T extends string | number>({
         <div
             role="group"
             aria-label={label}
-            className="-mx-1 flex gap-2 overflow-x-auto px-1 py-1 lg:flex-wrap lg:overflow-visible"
+            className="-mx-1 scrollbar-none flex gap-2 overflow-x-auto px-1 py-1 lg:flex-wrap lg:overflow-visible"
         >
             {options.map((o) => (
                 <button
@@ -27,7 +27,7 @@ export default function FilterTabs<T extends string | number>({
                     aria-pressed={value === o.value}
                     onClick={() => onChange(o.value)}
                     className={cn(
-                        'inline-flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold whitespace-nowrap outline-none focus-visible:ring-4 focus-visible:ring-blue-500/40',
+                        'inline-flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold whitespace-nowrap focus-ring outline-none',
                         value === o.value
                             ? 'border-primary-800 bg-primary-800 text-white'
                             : 'border-slate-300 bg-white text-slate-900 hover:bg-slate-50',

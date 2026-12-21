@@ -23,6 +23,22 @@ export default defineConfig({
             formVariants: true,
         }),
     ]),
+    build: {
+        rolldownOptions: {
+            output: {
+                codeSplitting: {
+                    // Pustaka yang dipakai hampir semua halaman (React, Inertia, dst.) jadi satu chunk bernama jujur.
+                    groups: [
+                        {
+                            name: 'vendor',
+                            test: /node_modules[\\/](react|react-dom|scheduler|@inertiajs|axios|qs)[\\/]/,
+                            minShareCount: 2,
+                        },
+                    ],
+                },
+            },
+        },
+    },
     server: {
         watch: {
             ignored: [

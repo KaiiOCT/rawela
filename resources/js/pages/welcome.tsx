@@ -8,6 +8,7 @@ import PricingSection from '@/components/rawela/landing/pricing-section';
 import ServicesSection from '@/components/rawela/landing/services-section';
 import TestimonialsSection from '@/components/rawela/landing/testimonials-section';
 import TrustStrip from '@/components/rawela/landing/trust-strip';
+import SiteLayout from '@/layouts/site-layout';
 import type { Faq, Nurse, Service, Testimonial } from '@/types/rawela';
 
 export default function Welcome({
@@ -27,7 +28,7 @@ export default function Welcome({
             <Hero />
             <TrustStrip />
             <ServicesSection services={services} />
-            <HowItWorks service={services[0]} />
+            {services[0] && <HowItWorks service={services[0]} />}
             <NursesSection nurses={nurses} />
             <PricingSection services={services} />
             <TestimonialsSection testimonials={testimonials} />
@@ -36,3 +37,5 @@ export default function Welcome({
         </>
     );
 }
+
+Welcome.layout = SiteLayout;

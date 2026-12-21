@@ -3,13 +3,14 @@ import { home } from '@/routes';
 import { Head, Link } from '@inertiajs/react';
 import { ArrowRight, Package, Star } from 'lucide-react';
 import { useState } from 'react';
-import type { ReactNode } from 'react';
+import BookingCard from '@/components/rawela/booking/booking-card';
 import OptionCard from '@/components/rawela/booking/option-card';
+import RadioDot from '@/components/rawela/booking/radio-dot';
+import NurseAvatar from '@/components/rawela/nurse-avatar';
 import { Button } from '@/components/ui/button';
-import { useInitials } from '@/hooks/use-initials';
 import BookingLayout from '@/layouts/booking-layout';
 import { ringkasWaktu } from '@/lib/booking';
-import { formatJam, formatRating, formatTanggal } from '@/lib/format';
+import { formatJam, formatRating, hariSingkat } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type {
     BookingDate,
@@ -18,32 +19,8 @@ import type {
     TimeSlot,
 } from '@/types/rawela';
 
-const NEXT_HREF = pembayaran().url;
-
 // Nama di ringkasan tanpa gelar belakang ("Ners Budi Santoso, S.Kep" -> "Ners Budi Santoso").
 const shortName = (name: string) => name.split(',')[0];
-
-function Card({
-    title,
-    description,
-    children,
-}: {
-    title: string;
-    description: string;
-    children: ReactNode;
-}) {
-    return (
-        <section className="flex flex-col gap-5 rounded-lg border border-slate-200 bg-white p-5 lg:p-7">
-            <div className="flex flex-col gap-1">
-                <h2 className="font-heading text-lg font-semibold text-slate-900">
-                    {title}
-                </h2>
-                <p className="text-sm text-slate-600">{description}</p>
-            </div>
-            {children}
-        </section>
-    );
-}
 
 export default function Jadwal({
     dates,
@@ -56,23 +33,24 @@ export default function Jadwal({
     nurses: Nurse[];
     summary: BookingSummary;
 }) {
-    const getInitials = useInitials();
     const [date, setDate] = useState(summary.date);
     const [time, setTime] = useState(summary.time);
     const [nurseId, setNurseId] = useState(
-        () =>
-            (
-                nurses.find((n) => shortName(n.name) === summary.nurse) ??
-                nurses[0]
-            ).id,
+        () => (nurses.find((n) => n.id === summary.nurseId) ?? nurses[0])?.id,
     );
-    const selectedNurse = nurses.find((n) => n.id === nurseId) ?? nurses[0];
+    // Daftar perawat bisa kosong (mis. semua penuh): jatuh ke perawat di ringkasan server.
+    const selectedNurse: Nurse | undefined =
+        nurses.find((n) => n.id === nurseId) ?? nurses[0];
+
+    const nextHref = pembayaran({
+        query: { tanggal: date, jam: time, perawat: selectedNurse?.id },
+    }).url;
 
     const current: BookingSummary = {
         ...summary,
         date,
         time,
-        nurse: shortName(selectedNurse.name),
+        nurse: selectedNurse ? shortName(selectedNurse.name) : summary.nurse,
         address: '', // alamat baru diisi di langkah berikutnya
     };
 
@@ -92,9 +70,9 @@ export default function Jadwal({
             mobileBarCaption={ringkasWaktu(date, time)}
             mobileBar={
                 <Button asChild size="lg" className="w-full">
-                    <Link href={NEXT_HREF}>
-                        Lanjut ke alamat
-                        <ArrowRight />
+                    <Link href={nextHref}>
+                        Lanjut ke pembayaran
+                        <ArrowRight aria-hidden="true" />
                     </Link>
                 </Button>
             }
@@ -102,7 +80,7 @@ export default function Jadwal({
             <Head title="Pilih jadwal" />
 
             <div className="hidden flex-col gap-1.5 lg:flex">
-                <h1 className="font-heading text-[32px] font-bold text-slate-900">
+                <h1 className="font-heading text-heading-lg font-bold text-slate-900">
                     Pilih jadwal kunjungan
                 </h1>
                 <p className="text-base text-slate-600">
@@ -114,30 +92,28 @@ export default function Jadwal({
                     aria-hidden="true"
                     className="flex size-11 shrink-0 items-center justify-center rounded-md bg-primary-100 text-primary-800"
                 >
-                    <Package className="size-5" />
+                    <Package className="size-5" aria-hidden="true" />
                 </span>
                 <div className="flex min-w-0 flex-col gap-0.5">
-                    <p className="text-[15px] font-semibold text-slate-900">
+                    <p className="text-body-sm font-semibold text-slate-900">
                         {summary.service.name}
                     </p>
-                    <p className="text-[13px] text-slate-600">
+                    <p className="text-caption text-slate-600">
                         {summary.subtitleShort}
                     </p>
                 </div>
             </div>
 
-            <Card
+            <BookingCard
                 title="Tanggal kunjungan"
                 description="Desember 2026 · titik hijau berarti masih ada slot"
             >
                 <fieldset className="min-w-0">
                     <legend className="sr-only">Tanggal kunjungan</legend>
-                    <div className="-mx-1 flex [scrollbar-width:none] gap-3 overflow-x-auto px-1 py-1 lg:gap-3">
+                    <div className="-mx-1 scrollbar-none flex gap-3 overflow-x-auto px-1 py-1">
                         {dates.map((d) => {
                             const selected = date === d.date;
-                            const [weekday] = formatTanggal(d.date, {
-                                weekday: true,
-                            }).split(',');
+                            const weekday = hariSingkat(d.date);
 
                             return (
                                 <OptionCard
@@ -159,7 +135,7 @@ export default function Jadwal({
                                 >
                                     <span
                                         className={cn(
-                                            'text-[13px] font-medium',
+                                            'text-caption font-medium',
                                             selected
                                                 ? 'text-primary-100'
                                                 : d.available
@@ -207,9 +183,9 @@ export default function Jadwal({
                         })}
                     </div>
                 </fieldset>
-            </Card>
+            </BookingCard>
 
-            <Card
+            <BookingCard
                 title="Jam kedatangan"
                 description="Perawat tiba dalam rentang 30 menit dari jam yang dipilih"
             >
@@ -219,7 +195,7 @@ export default function Jadwal({
                         <div key={g.label} className="flex flex-col gap-2.5">
                             <p
                                 aria-hidden="true"
-                                className="text-[13px] font-semibold text-slate-600"
+                                className="text-caption font-semibold text-slate-600"
                             >
                                 {g.label}
                             </p>
@@ -237,7 +213,7 @@ export default function Jadwal({
                                         onChange={setTime}
                                         checkedClassName="border-primary-800 bg-primary-800 text-white"
                                         idleClassName="border-slate-300 bg-white text-slate-900 hover:border-slate-400"
-                                        className="flex h-12 min-w-0 flex-col items-center justify-center rounded-md text-[15px] leading-tight font-semibold"
+                                        className="flex h-12 min-w-0 flex-col items-center justify-center rounded-md text-body-sm leading-tight font-semibold"
                                     >
                                         <span
                                             className={
@@ -254,7 +230,7 @@ export default function Jadwal({
                                             })}
                                         </span>
                                         {!s.available && (
-                                            <span className="text-[13px] font-medium text-slate-400">
+                                            <span className="text-caption font-medium text-slate-400">
                                                 Penuh
                                             </span>
                                         )}
@@ -264,12 +240,22 @@ export default function Jadwal({
                         </div>
                     ))}
                 </fieldset>
-            </Card>
+            </BookingCard>
 
-            <Card
+            <BookingCard
                 title="Tenaga medis pilihan Anda"
-                description={`Jadwal di atas mengikuti ketersediaan ${shortName(selectedNurse.name).split(' ').slice(0, 2).join(' ')}. Ganti perawat jika jamnya tidak cocok.`}
+                description={
+                    selectedNurse
+                        ? `Jadwal di atas mengikuti ketersediaan ${shortName(selectedNurse.name).split(' ').slice(0, 2).join(' ')}. Ganti perawat jika jamnya tidak cocok.`
+                        : 'Tenaga medis dipilihkan admin sesuai jadwal Anda.'
+                }
             >
+                {nurses.length === 0 && (
+                    <p className="rounded-md bg-slate-50 p-4 text-sm text-slate-600">
+                        Belum ada tenaga medis yang bisa dipilih untuk jadwal
+                        ini.
+                    </p>
+                )}
                 <fieldset className="flex min-w-0 flex-col gap-3 lg:gap-4">
                     <legend className="sr-only">Tenaga medis</legend>
                     {nurses.map((n) => {
@@ -286,23 +272,21 @@ export default function Jadwal({
                                 checkedClassName="border-primary-800 bg-primary-50 ring-1 ring-primary-800"
                                 className="flex items-center gap-2.5 rounded-md p-3 lg:gap-4 lg:p-4"
                             >
-                                <span
-                                    aria-hidden="true"
-                                    className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-100 font-heading text-base font-bold text-primary-800 lg:size-[52px]"
-                                >
-                                    {getInitials(
-                                        shortName(n.name).replace(
-                                            /^(dr\.|Ners)\s+/,
-                                            '',
-                                        ),
-                                    )}
-                                </span>
+                                <NurseAvatar
+                                    nurse={n}
+                                    className="size-11 text-base lg:size-[52px]"
+                                />
                                 <span className="flex min-w-0 flex-1 flex-col gap-1">
-                                    <span className="text-[15px] font-semibold text-slate-900 lg:text-base">
+                                    <span className="text-body-sm font-semibold text-slate-900 lg:text-base">
                                         {n.name}
                                     </span>
-                                    <span className="text-sm text-slate-600 lg:hidden">
-                                        ★ {formatRating(n.rating)} · {n.title}
+                                    <span className="flex items-center gap-1 text-sm text-slate-600 lg:hidden">
+                                        <Star
+                                            className="size-3.5 fill-rating text-rating"
+                                            aria-hidden="true"
+                                        />
+                                        <span className="sr-only">Rating</span>
+                                        {formatRating(n.rating)} · {n.title}
                                     </span>
                                     <span className="hidden text-sm text-slate-600 lg:block">
                                         {n.title} · {n.experienceYears} tahun ·{' '}
@@ -314,38 +298,24 @@ export default function Jadwal({
                                         className="size-4 fill-rating text-rating"
                                         aria-hidden="true"
                                     />
+                                    <span className="sr-only">Rating</span>
                                     {formatRating(n.rating)} ({n.reviews})
                                 </span>
-                                <span
-                                    aria-hidden="true"
-                                    className={cn(
-                                        'flex size-[22px] shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-150',
-                                        selected
-                                            ? 'border-primary-800'
-                                            : 'border-slate-400',
-                                    )}
-                                >
-                                    <span
-                                        className={cn(
-                                            'size-2.5 rounded-full bg-primary-800 transition-transform duration-150 ease-out motion-reduce:transition-none',
-                                            selected ? 'scale-100' : 'scale-0',
-                                        )}
-                                    />
-                                </span>
+                                <RadioDot selected={selected} />
                             </OptionCard>
                         );
                     })}
                 </fieldset>
-            </Card>
+            </BookingCard>
 
             <div className="hidden items-center justify-between pt-2 lg:flex">
                 <Button asChild variant="outline" size="lg">
                     <Link href={home().url}>Kembali</Link>
                 </Button>
                 <Button asChild size="lg">
-                    <Link href={NEXT_HREF}>
-                        Lanjut ke alamat
-                        <ArrowRight />
+                    <Link href={nextHref}>
+                        Lanjut ke pembayaran
+                        <ArrowRight aria-hidden="true" />
                     </Link>
                 </Button>
             </div>

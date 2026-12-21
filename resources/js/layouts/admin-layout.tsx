@@ -8,8 +8,10 @@ import {
     Users,
     Wallet,
 } from 'lucide-react';
+import { usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
-import { dashboard } from '@/routes';
+import { dashboard, logout } from '@/routes';
+import { edit as editProfile } from '@/routes/profile';
 import {
     jadwal,
     keuangan,
@@ -19,6 +21,7 @@ import {
     ulasan,
 } from '@/routes/admin';
 import DashboardLayout from '@/layouts/dashboard-layout';
+import type { Auth } from '@/types';
 import type { NavItem } from '@/types/rawela';
 
 export type AdminKey =
@@ -28,10 +31,10 @@ export type AdminKey =
     | 'tenaga-medis'
     | 'pasien'
     | 'keuangan'
-    | 'ulasan';
+    | 'ulasan'
+    | 'pengaturan';
 
-// Item tanpa href belum punya halaman (tampil nonaktif).
-const items: (Omit<NavItem, 'active'> & { key?: AdminKey })[] = [
+const items: (Omit<NavItem, 'active'> & { key: AdminKey })[] = [
     {
         key: 'ringkasan',
         label: 'Ringkasan',
@@ -61,20 +64,29 @@ const items: (Omit<NavItem, 'active'> & { key?: AdminKey })[] = [
     { key: 'pasien', label: 'Pasien', icon: Users, href: pasien().url },
     { key: 'keuangan', label: 'Keuangan', icon: Wallet, href: keuangan().url },
     { key: 'ulasan', label: 'Ulasan', icon: Star, href: ulasan().url },
-    { label: 'Pengaturan', icon: Settings },
+    {
+        key: 'pengaturan',
+        label: 'Pengaturan',
+        icon: Settings,
+        href: editProfile().url,
+    },
 ];
 
+/** `title` = h1 (header mobile + kepala desktop), `subtitle` di bawahnya, `actions` di kanan kepala desktop. */
 export default function AdminLayout({
-    user,
     title,
+    subtitle,
+    actions,
     active,
     children,
 }: {
-    user: { name: string; subtitle: string };
     title: string;
+    subtitle?: ReactNode;
+    actions?: ReactNode;
     active: AdminKey;
     children: ReactNode;
 }) {
+    const { auth } = usePage<{ auth: Auth }>().props;
     const nav: NavItem[] = items.map(({ key, ...item }) => ({
         ...item,
         active: key === active,
@@ -83,13 +95,27 @@ export default function AdminLayout({
     return (
         <DashboardLayout
             nav={nav}
-            user={user}
+            user={{ name: auth.user.name, subtitle: 'Admin operasional' }}
             badge="Admin"
             title={title}
             showHelp={false}
+            logout={{ href: logout().url, method: 'post' }}
             navLabel="Menu admin"
             sidebarLabel="Navigasi admin"
         >
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-1">
+                    <h1 className="hidden font-heading text-heading leading-tight font-bold text-slate-900 lg:block">
+                        {title}
+                    </h1>
+                    {subtitle && (
+                        <p className="text-body-sm text-slate-600">
+                            {subtitle}
+                        </p>
+                    )}
+                </div>
+                {actions}
+            </div>
             {children}
         </DashboardLayout>
     );
