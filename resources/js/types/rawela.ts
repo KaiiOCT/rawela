@@ -80,6 +80,16 @@ export type TrackingStep = {
     time: string | null;
     state: 'done' | 'current' | 'upcoming';
 };
+export type TrackingTrip = {
+    route: string; // pen: "4,2 km lewat Jl. Ampera Raya"
+    vehicle: string;
+    patient: string;
+    address: string;
+    addressShort: string; // label di peta
+    notes: string;
+    payment: string;
+    etaChip: string;
+};
 export type AdminStat = {
     label: string;
     value: string;

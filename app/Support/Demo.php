@@ -115,4 +115,43 @@ final class Demo
             ['question' => 'Apakah biaya bisa diklaim ke asuransi?', 'answer' => 'Bisa klaim asuransi swasta. Kami kirim kuitansi dan laporan medis untuk reimbursement.'],
         ];
     }
+
+    /** Pesanan yang dilacak = pesanan RW-20512 dari Pembayaran (nominal setelah promo SEHAT15). */
+    public static function trackingOrder(): array
+    {
+        return ['code' => 'RW-20512', 'service' => 'Perawatan luka', 'nurse' => 'Ners Budi Santoso', 'date' => '2026-12-22', 'time' => '09.00', 'status' => 'on_the_way', 'amount' => 157250];
+    }
+
+    /** Teks ETA di frame tracking; versi mobile menghilangkan " lagi". */
+    public static function trackingEta(): string
+    {
+        return '09.00 · 18 menit lagi';
+    }
+
+    /** Info perjalanan & kunjungan yang tampil di frame tracking (bukan bagian Visit/Nurse). */
+    public static function trackingTrip(): array
+    {
+        return [
+            'route' => '4,2 km lewat Jl. Ampera Raya',
+            'vehicle' => 'Motor Honda Vario · B 4821 SKN',
+            'patient' => 'Hendra Wijaya, 64 th',
+            'address' => 'Jl. Kemang Raya No. 12, Jakarta Selatan',
+            'addressShort' => 'Jl. Kemang Raya No. 12',
+            'notes' => 'Pagar hitam, bel di sebelah kiri pintu',
+            'payment' => 'QRIS · Rp157.250 · Lunas',
+            'etaChip' => 'Tiba ± 18 menit',
+        ];
+    }
+
+    /** Lima langkah timeline; tepat satu `current`. Untuk step current, `time` = chip ETA. */
+    public static function trackingSteps(): array
+    {
+        return [
+            ['label' => 'Pembayaran berhasil', 'description' => 'Sen, 21 Des · 20.14', 'time' => null, 'state' => 'done'],
+            ['label' => 'Tenaga medis ditugaskan', 'description' => 'Ners Budi Santoso · 08.05', 'time' => null, 'state' => 'done'],
+            ['label' => 'Dalam perjalanan', 'description' => 'Berangkat 08.31', 'time' => self::trackingTrip()['etaChip'], 'state' => 'current'],
+            ['label' => 'Sedang berlangsung', 'description' => 'Perkiraan mulai 09.00', 'time' => null, 'state' => 'upcoming'],
+            ['label' => 'Selesai', 'description' => 'Laporan kunjungan dikirim via WhatsApp', 'time' => null, 'state' => 'upcoming'],
+        ];
+    }
 }

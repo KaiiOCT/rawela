@@ -30,6 +30,14 @@ Route::get('booking/pembayaran', fn () => Inertia::render('booking/pembayaran', 
     'holdSeconds' => 1721,
 ]))->name('booking.pembayaran');
 
+Route::get('tracking', fn () => Inertia::render('tracking', [
+    'order' => Demo::trackingOrder(),
+    'nurse' => Demo::nurses()[1],
+    'steps' => Demo::trackingSteps(),
+    'eta' => Demo::trackingEta(),
+    'trip' => Demo::trackingTrip(),
+]))->name('tracking');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
 });

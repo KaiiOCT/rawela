@@ -171,3 +171,30 @@
         scroll-behavior: auto !important;
     }
 }
+
+/* Halo penanda perawat di peta tracking: berdenyut pelan, diam bila reduced-motion. */
+@keyframes nurse-halo {
+    0% {
+        opacity: 0.7;
+        transform: scale(0.9);
+    }
+
+    70%,
+    100% {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+}
+
+.nurse-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nurse-halo 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nurse-halo {
+        animation: none;
+        opacity: 0;
+    }
+}
