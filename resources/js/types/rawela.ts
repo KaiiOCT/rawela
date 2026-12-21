@@ -1,0 +1,93 @@
+export type Service = {
+    slug: string;
+    name: string;
+    description: string;
+    icon: string;
+    duration: string;
+    price: number;
+};
+export type Nurse = {
+    id: number;
+    name: string;
+    title: string;
+    photo: string | null;
+    rating: number;
+    reviews: number;
+    experienceYears: number;
+    specialties: string[];
+};
+export type Testimonial = {
+    name: string;
+    city: string;
+    rating: number;
+    quote: string;
+};
+export type Faq = { question: string; answer: string };
+export type TimeSlot = {
+    time: string;
+    period: 'pagi' | 'siang';
+    available: boolean;
+};
+export type Fee = { label: string; amount: number | null; note?: string }; // amount null → tampil note ("Gratis"/"Termasuk")
+export type BookingSummary = {
+    service: Service;
+    patient: string;
+    date: string;
+    time: string;
+    nurse: string;
+    address: string;
+    fees: Fee[];
+};
+export type PaymentMethod = {
+    id: 'qris' | 'va' | 'card';
+    label: string;
+    description: string;
+};
+export type VisitStatus =
+    | 'scheduled'
+    | 'on_the_way'
+    | 'in_progress'
+    | 'done'
+    | 'cancelled';
+export type Visit = {
+    code: string;
+    service: string;
+    nurse: string;
+    date: string;
+    time: string;
+    status: VisitStatus;
+    amount: number;
+};
+export type Patient = {
+    id: number;
+    name: string;
+    age: number;
+    relation: string;
+};
+export type TrackingStep = {
+    label: string;
+    description: string;
+    time: string | null;
+    state: 'done' | 'current' | 'upcoming';
+};
+export type AdminStat = {
+    label: string;
+    value: string;
+    delta: string;
+    trend: 'up' | 'down';
+    icon: string;
+};
+export type AdminAlert = {
+    title: string;
+    description: string;
+    tone: 'warning' | 'danger' | 'info';
+};
+export type Order = {
+    code: string;
+    patient: string;
+    service: string;
+    nurse: string | null;
+    date: string;
+    status: VisitStatus;
+    amount: number;
+};

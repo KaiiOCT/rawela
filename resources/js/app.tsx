@@ -3,6 +3,7 @@ import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
+import SiteLayout from '@/layouts/site-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
@@ -12,6 +13,14 @@ void createInertiaApp({
     layout: (name) => {
         switch (true) {
             case name === 'welcome':
+                return SiteLayout;
+            case name === 'auth/masuk':
+            case name === 'auth/verifikasi-otp':
+            case name === 'auth/daftar':
+            case name === 'tracking':
+            case name.startsWith('booking/'):
+            case name.startsWith('akun/'):
+            case name.startsWith('admin/'):
                 return null;
             case name.startsWith('auth/'):
                 return AuthLayout;
