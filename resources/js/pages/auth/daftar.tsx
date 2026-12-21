@@ -7,8 +7,11 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import AuthBrandLayout from '@/layouts/auth-brand-layout';
+import { useInitials } from '@/hooks/use-initials';
 import { normalizePhone } from '@/lib/phone';
-import { masuk, otp } from '@/routes';
+import { masuk } from '@/routes';
+import { dashboard as akunDashboard } from '@/routes/akun';
+import type { GoogleAccount } from '@/types/rawela';
 
 type Errors = Partial<
     Record<'name' | 'age' | 'phone' | 'address' | 'consent', string>
@@ -16,8 +19,13 @@ type Errors = Partial<
 
 const ADDRESS_MAX = 500;
 
-export default function Daftar() {
-    const [name, setName] = useState('');
+export default function Daftar({
+    googleAccount,
+}: {
+    googleAccount: GoogleAccount;
+}) {
+    const getInitials = useInitials();
+    const [name, setName] = useState(googleAccount.name);
     const [age, setAge] = useState('');
     const [phone, setPhone] = useState('');
     const [address, setAddress] = useState('');
@@ -64,7 +72,7 @@ export default function Daftar() {
         }
 
         if (Object.keys(next).length === 0 && normalized) {
-            router.visit(otp({ query: { phone: normalized } }).url);
+            router.visit(akunDashboard().url);
         }
     };
 
@@ -73,16 +81,39 @@ export default function Daftar() {
 
     return (
         <AuthBrandLayout
-            title="Buat akun Rawela"
-            description="Isi data pemesan. Data pasien bisa ditambahkan nanti saat memesan."
+            title="Lengkapi profil Anda"
+            description="Satu langkah lagi. Data ini dipakai perawat untuk menghubungi dan mendatangi Anda."
             backHref={masuk().url}
         >
-            <Head title="Daftar" />
+            <Head title="Lengkapi profil" />
             <form
                 onSubmit={submit}
                 noValidate
                 className="flex flex-1 flex-col gap-5 lg:flex-none lg:gap-6"
             >
+                <div className="flex items-center gap-3 rounded-md bg-subtle px-3.5 py-3">
+                    <span
+                        aria-hidden="true"
+                        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-100 text-sm font-semibold text-primary-800"
+                    >
+                        {getInitials(googleAccount.name)}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                        <p className="text-xs text-slate-500">
+                            Masuk dengan Google
+                        </p>
+                        <p className="truncate text-sm font-semibold text-slate-900">
+                            {googleAccount.email}
+                        </p>
+                    </div>
+                    <Link
+                        href={masuk().url}
+                        className="text-sm font-semibold text-primary-800 hover:underline"
+                    >
+                        Ganti akun
+                    </Link>
+                </div>
+
                 <div className="flex flex-col gap-5 sm:flex-row sm:gap-4 lg:gap-4">
                     <FormField
                         id="name"
@@ -94,7 +125,6 @@ export default function Daftar() {
                         <Input
                             id="name"
                             autoComplete="name"
-                            autoFocus
                             placeholder="Contoh: Siti Rahmawati"
                             value={name}
                             aria-invalid={!!errors.name}
@@ -116,6 +146,7 @@ export default function Daftar() {
                             id="age"
                             type="number"
                             inputMode="numeric"
+                            autoFocus
                             min={1}
                             max={120}
                             placeholder="38"
@@ -134,7 +165,7 @@ export default function Daftar() {
                     id="phone"
                     label="Nomor HP"
                     required
-                    helper="Kode OTP dikirim ke nomor ini via WhatsApp"
+                    helper="Dipakai perawat untuk menghubungi Anda"
                     error={errors.phone}
                 >
                     <Input
@@ -204,17 +235,8 @@ export default function Daftar() {
 
                 <div className="mt-2 flex flex-col gap-3.5 lg:mt-0 lg:gap-6">
                     <Button type="submit" size="lg" className="w-full">
-                        Daftar & kirim OTP
+                        Simpan dan lanjutkan
                     </Button>
-                    <p className="flex justify-center gap-1 text-sm text-slate-600">
-                        Sudah punya akun?
-                        <Link
-                            href={masuk().url}
-                            className="font-semibold text-primary-800 hover:underline"
-                        >
-                            Masuk
-                        </Link>
-                    </p>
                 </div>
             </form>
         </AuthBrandLayout>

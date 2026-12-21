@@ -9,6 +9,12 @@ namespace App\Support;
 final class Demo
 {
     /** Urutan dan harga mengikuti "Harga Section" landing page. */
+    /** Akun Google yang baru saja masuk (sebelum ada Socialite). */
+    public static function googleAccount(): array
+    {
+        return ['name' => 'Rina Kartika', 'email' => 'rina.kartika@gmail.com'];
+    }
+
     public static function services(): array
     {
         return [

@@ -132,3 +132,4 @@ export type Order = {
     amount: number;
 };
 export type ChartBar = { label: string; amount: number };
+export type GoogleAccount = { name: string; email: string };

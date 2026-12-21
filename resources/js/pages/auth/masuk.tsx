@@ -1,84 +1,47 @@
-import { Head, Link, router } from '@inertiajs/react';
-import { useState } from 'react';
-import type { FormEvent } from 'react';
-import FormField from '@/components/rawela/form-field';
+import { Head, Link } from '@inertiajs/react';
+import { ShieldCheck } from 'lucide-react';
+import GoogleLogo from '@/components/rawela/google-logo';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import AuthBrandLayout from '@/layouts/auth-brand-layout';
-import { normalizePhone } from '@/lib/phone';
-import { daftar, otp } from '@/routes';
+import { daftar } from '@/routes';
 
 export default function Masuk() {
-    const [phone, setPhone] = useState('');
-    const [error, setError] = useState('');
-
-    const submit = (e: FormEvent) => {
-        e.preventDefault();
-        const normalized = normalizePhone(phone);
-
-        if (!normalized) {
-            setError('Nomor HP tidak valid');
-
-            return;
-        }
-
-        router.visit(otp({ query: { phone: normalized } }).url);
-    };
-
     return (
         <AuthBrandLayout
             title="Masuk ke Rawela"
-            description="Masukkan nomor HP yang terdaftar. Kami kirim kode OTP lewat WhatsApp."
+            description="Masuk atau daftar dengan akun Google. Tanpa kata sandi, tanpa kode OTP."
             showIllustration
         >
             <Head title="Masuk" />
-            <form
-                onSubmit={submit}
-                noValidate
-                className="flex flex-1 flex-col gap-5 lg:flex-none lg:gap-6"
-            >
-                <FormField
-                    id="phone"
-                    label="Nomor HP"
-                    helper="Pastikan nomor aktif di WhatsApp"
-                    error={error}
-                >
-                    <Input
-                        id="phone"
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        autoFocus
-                        placeholder="0812 3456 7890"
-                        value={phone}
-                        aria-invalid={!!error}
-                        aria-describedby={error ? 'phone-error' : undefined}
-                        onChange={(e) => {
-                            setPhone(e.target.value);
-                            setError('');
-                        }}
+            <div className="flex flex-1 flex-col gap-5 lg:flex-none lg:gap-6">
+                <p className="order-1 flex gap-2.5 rounded-md bg-primary-50 px-3.5 py-3 text-[13px] text-slate-600 lg:order-2">
+                    <ShieldCheck
+                        aria-hidden="true"
+                        className="mt-0.5 size-[18px] shrink-0 text-primary-800"
                     />
-                </FormField>
+                    Kami hanya memakai nama dan email dari akun Google Anda.
+                    Belum punya akun Rawela? Akun dibuat otomatis saat pertama
+                    kali masuk.
+                </p>
 
-                <div className="mt-auto flex flex-col gap-3.5 lg:mt-0 lg:gap-6">
-                    <Button type="submit" size="lg" className="w-full">
-                        Kirim kode OTP
-                    </Button>
-                    <p className="flex justify-center gap-1 text-sm text-slate-600">
-                        Belum punya akun?
-                        <Link
-                            href={daftar().url}
-                            className="font-semibold text-primary-800 hover:underline"
-                        >
-                            Daftar sekarang
-                        </Link>
-                    </p>
-                    <p className="text-[13px] text-slate-500">
-                        Dengan masuk, Anda menyetujui Syarat & Ketentuan dan
-                        Kebijakan Privasi Rawela.
-                    </p>
-                </div>
-            </form>
+                {/* shortcut: demo langsung ke Lengkapi profil; backend ganti dengan redirect Socialite ke Google. */}
+                <Button
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className="order-2 mt-auto w-full gap-3 lg:order-1 lg:mt-0"
+                >
+                    <Link href={daftar().url}>
+                        <GoogleLogo className="size-5" />
+                        Lanjutkan dengan Google
+                    </Link>
+                </Button>
+
+                <p className="order-3 text-center text-[13px] text-slate-500">
+                    Dengan masuk, Anda menyetujui Syarat & Ketentuan dan
+                    Kebijakan Privasi Rawela.
+                </p>
+            </div>
         </AuthBrandLayout>
     );
 }

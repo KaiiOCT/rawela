@@ -1,7 +1,6 @@
 <?php
 
 use App\Support\Demo;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -13,14 +12,9 @@ Route::get('/', fn () => Inertia::render('welcome', [
 ]))->name('home');
 
 Route::inertia('masuk', 'auth/masuk')->name('masuk');
-Route::get('verifikasi-otp', function (Request $request) {
-    $phone = $request->query('phone');
-
-    return Inertia::render('auth/verifikasi-otp', [
-        'phone' => is_string($phone) && preg_match('/^\+628\d{8,11}$/', $phone) ? $phone : '+6281234567890',
-    ]);
-})->name('otp');
-Route::inertia('daftar', 'auth/daftar')->name('daftar');
+Route::get('daftar', fn () => Inertia::render('auth/daftar', [
+    'googleAccount' => Demo::googleAccount(),
+]))->name('daftar');
 
 Route::get('booking/jadwal', fn () => Inertia::render('booking/jadwal', [
     'dates' => Demo::bookingDates(),

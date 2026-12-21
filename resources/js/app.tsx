@@ -15,7 +15,6 @@ void createInertiaApp({
             case name === 'welcome':
                 return SiteLayout;
             case name === 'auth/masuk':
-            case name === 'auth/verifikasi-otp':
             case name === 'auth/daftar':
             case name === 'tracking':
             case name.startsWith('booking/'):

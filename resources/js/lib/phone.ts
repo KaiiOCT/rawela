@@ -15,10 +15,3 @@ export function normalizePhone(input: string): string | null {
 
     return /^8\d{8,11}$/.test(national) ? `+62${national}` : null;
 }
-
-/** Tampilan lokal berkelompok, mis. `+6281288901123` → `0812-8890-1123`. */
-export function formatPhoneDisplay(phone: string): string {
-    const local = `0${phone.replace(/^\+62/, '')}`;
-
-    return local.replace(/^(\d{4})(\d{4})(\d+)$/, '$1-$2-$3');
-}
