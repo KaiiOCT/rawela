@@ -1,5 +1,5 @@
 import { expect, test } from 'vite-plus/test';
-import { formatJam, formatRupiah, formatTanggal } from './format';
+import { formatJam, formatRating, formatRupiah, formatTanggal } from './format';
 
 test('formatRupiah', () => {
     expect(formatRupiah(185000)).toBe('Rp185.000');
@@ -16,4 +16,9 @@ test('formatTanggal', () => {
 
 test('formatJam', () => {
     expect(formatJam('09:00')).toBe('09.00 WIB');
+});
+
+test('formatRating', () => {
+    expect(formatRating(4.9)).toBe('4,9');
+    expect(formatRating(5)).toBe('5,0');
 });

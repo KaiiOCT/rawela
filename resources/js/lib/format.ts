@@ -35,3 +35,7 @@ export function formatTanggal(
 export function formatJam(hhmm: string): string {
     return `${hhmm.replace(':', '.')} WIB`;
 }
+
+export function formatRating(rating: number): string {
+    return rating.toFixed(1).replace('.', ',');
+}

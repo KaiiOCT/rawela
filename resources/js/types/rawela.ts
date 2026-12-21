@@ -15,10 +15,14 @@ export type Nurse = {
     reviews: number;
     experienceYears: number;
     specialties: string[];
+    str: string;
+    area: string;
+    availability: string;
 };
 export type Testimonial = {
     name: string;
     city: string;
+    service: string;
     rating: number;
     quote: string;
 };

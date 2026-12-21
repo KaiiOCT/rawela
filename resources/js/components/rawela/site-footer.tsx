@@ -42,7 +42,7 @@ const socials = [Instagram, Facebook, Youtube, Linkedin];
 
 export default function SiteFooter() {
     return (
-        <footer className="mx-auto w-full max-w-7xl px-0 pb-0 md:px-6 md:pb-12">
+        <footer className="mx-auto w-full max-w-[1248px] px-0 pb-0 md:px-6 md:pb-12">
             <div className="flex flex-col gap-12 bg-inverse p-6 text-slate-300 md:rounded-xl md:p-16">
                 <div className="flex flex-col gap-10 md:flex-row md:gap-12">
                     <div className="flex flex-col gap-4 md:flex-1">

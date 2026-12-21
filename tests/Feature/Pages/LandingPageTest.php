@@ -1,0 +1,23 @@
+<?php
+
+namespace Tests\Feature\Pages;
+
+use Inertia\Testing\AssertableInertia as Assert;
+use Tests\TestCase;
+
+class LandingPageTest extends TestCase
+{
+    public function test_landing_renders_with_demo_data(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('welcome')
+                ->has('services', 7)
+                ->where('services.0.name', 'Perawatan luka')
+                ->where('services.0.price', 185000)
+                ->has('nurses', 3)
+                ->has('testimonials')
+                ->has('faqs'));
+    }
+}

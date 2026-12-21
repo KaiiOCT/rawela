@@ -23,7 +23,7 @@ export const navItems: NavItem[] = [
 
 export default function SiteHeader() {
     return (
-        <header className="sticky top-0 z-40 border-b border-slate-200 bg-white md:top-6 md:mx-auto md:mt-6 md:w-[calc(100%-3rem)] md:max-w-7xl md:rounded-full md:border">
+        <header className="sticky top-0 z-40 border-b border-slate-200 bg-white md:top-6 md:mx-auto md:mt-6 md:w-[calc(100%-3rem)] md:max-w-[1200px] md:rounded-full md:border">
             <div className="flex h-16 items-center justify-between px-4 md:h-[72px] md:px-6">
                 <Link
                     href="/"
