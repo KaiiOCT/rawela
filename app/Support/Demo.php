@@ -31,6 +31,59 @@ final class Demo
         ];
     }
 
+    /** Dua perawat pilihan di frame Jadwal berbeda dari kartu landing; Budi dipakai ulang dari nurses(). */
+    public static function scheduleNurses(): array
+    {
+        return [
+            self::nurses()[1],
+            ['id' => 4, 'name' => 'Ners Siti Aminah, S.Kep', 'title' => 'Perawat luka & lansia', 'photo' => null, 'rating' => 4.9, 'reviews' => 341, 'experienceYears' => 9, 'specialties' => ['Perawatan luka', 'Perawat lansia'], 'str' => 'STR 3171-2015-0921', 'area' => 'Jakarta Selatan', 'availability' => 'Tersedia hari ini'],
+            ['id' => 5, 'name' => 'Ners Dimas Pratama, A.Md.Kep', 'title' => 'Perawat umum', 'photo' => null, 'rating' => 4.7, 'reviews' => 96, 'experienceYears' => 4, 'specialties' => ['Perawatan luka'], 'str' => 'STR 3174-2021-0458', 'area' => 'Jakarta Selatan', 'availability' => 'Tersedia hari ini'],
+        ];
+    }
+
+    /** 7 hari di frame Jadwal: 21 Des = hari ini, 25 Des penuh. */
+    public static function bookingDates(): array
+    {
+        return array_map(
+            fn (int $day) => ['date' => sprintf('2026-12-%02d', $day), 'available' => $day !== 25, 'today' => $day === 21],
+            range(21, 27),
+        );
+    }
+
+    public static function timeSlots(): array
+    {
+        $open = ['07.00' => 'pagi', '08.00' => 'pagi', '09.00' => 'pagi', '10.00' => 'pagi', '13.00' => 'siang', '14.00' => 'siang'];
+        $full = ['15.00' => 'siang', '16.00' => 'siang'];
+
+        return [
+            ...array_map(fn ($t, $p) => ['time' => $t, 'period' => $p, 'available' => true], array_keys($open), $open),
+            ...array_map(fn ($t, $p) => ['time' => $t, 'period' => $p, 'available' => false], array_keys($full), $full),
+        ];
+    }
+
+    /** Biaya tanpa promo; Task Pembayaran menambah baris SEHAT15 lewat prop discount. */
+    public static function bookingSummary(): array
+    {
+        $service = self::services()[0];
+
+        return [
+            'service' => $service,
+            'serviceMeta' => '45–60 menit · alat steril',
+            'subtitle' => 'Bapak Hendra Wijaya (64 th) · Kemang, Jakarta Selatan',
+            'subtitleShort' => 'Bapak Hendra Wijaya · Kemang, Jaksel',
+            'patient' => 'Hendra Wijaya, 64 th',
+            'date' => '2026-12-22',
+            'time' => '09.00',
+            'nurse' => 'Ners Budi Santoso',
+            'address' => 'Jl. Kemang Raya No. 12, Jaksel',
+            'fees' => [
+                ['label' => 'Perawatan luka', 'amount' => $service['price']],
+                ['label' => 'Transport', 'amount' => null, 'note' => 'Gratis'],
+                ['label' => 'Alat medis dasar', 'amount' => null, 'note' => 'Termasuk'],
+            ],
+        ];
+    }
+
     public static function testimonials(): array
     {
         return [

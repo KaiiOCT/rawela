@@ -18,6 +18,13 @@ Route::get('verifikasi-otp', fn (Request $request) => Inertia::render('auth/veri
 ]))->name('otp');
 Route::inertia('daftar', 'auth/daftar')->name('daftar');
 
+Route::get('booking/jadwal', fn () => Inertia::render('booking/jadwal', [
+    'dates' => Demo::bookingDates(),
+    'timeSlots' => Demo::timeSlots(),
+    'nurses' => Demo::scheduleNurses(),
+    'summary' => Demo::bookingSummary(),
+]))->name('booking.jadwal');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
 });

@@ -33,8 +33,12 @@ export type TimeSlot = {
     available: boolean;
 };
 export type Fee = { label: string; amount: number | null; note?: string }; // amount null → tampil note ("Gratis"/"Termasuk")
+export type BookingDate = { date: string; available: boolean; today: boolean };
 export type BookingSummary = {
     service: Service;
+    serviceMeta?: string; // keterangan singkat di kartu ringkasan (pen: "45–60 menit · alat steril")
+    subtitle?: string; // konteks pesanan di kepala halaman (desktop)
+    subtitleShort?: string; // versi mobile
     patient: string;
     date: string;
     time: string;
